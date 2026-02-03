@@ -1,0 +1,923 @@
+
+{%- unless settings.subscription_product == blank -%}
+
+
+{%- style -%}
+    :root {
+      --color-background-cards: #ede8e5;
+      --border-radius-cards: 20px;
+    }
+
+{%- if section.settings.video.sources != blank -%}
+    #shopify-section-{{ section.id }} {
+        z-index: 0;
+    }
+{%- endif -%}
+
+  #shopify-section-{{ section.id }} .subscription-wrapper {
+    padding-top: {{ section.settings.padding_top | times: 0.50 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.50 | round: 0 }}px;
+  }
+
+    #shopify-section-{{ section.id }} .card-content * {
+        color: {{ section.settings.color_text }};
+    }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .subscription-wrapper {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+    {%- if section.settings.image != blank -%}
+        #shopify-section-{{ section.id }} .subscription-background {
+            background: url({{section.settings.image | image_url}}) top left no-repeat;
+            background-size: cover;
+        }
+    {%- else -%}
+        #shopify-section-{{ section.id }} .subscription-background {
+            background: {{section.settings.color_background}};
+        }
+    {%- endif -%}
+{%- endstyle -%}
+
+{%- assign sectionUID = section.id | split: "__" | first | handleize | replace: '-', '_' | append: '_' | append: section.index -%}
+
+
+{%- comment -%}
+<!-- check if there's already anything in the cart - needs to be only a single subscription or top up item /-->
+{%- endcomment -%}
+{%- assign canAddSubscriptions = true -%}
+{%- if cart.item_count > 0 -%}
+  {%- assign canAddSubscriptions = false -%}
+{%- endif -%}
+
+<div class="subscription-wrapper subscription-background {% if section.settings.dark_bg %}dark-bg{% endif %} {% if section.settings.dark_cards %}dark-card{% endif %}" id="{{sectionUID}}">
+    {%- unless section.settings.jumplink-target == blank -%}<div id="{{ section.settings.jumplink-target }}"></div>{%- endunless -%}
+   {%- if section.settings.video.sources != blank -%}
+   <video autoplay muted loop class="background-video">
+      {%- for source in section.settings.video.sources -%}
+      {%- if source.mime_type == "video/mp4" -%}
+      <source src="{{ source.url }}" type="{{ source.mime_type }}">
+      {%- endif -%}
+      {%- endfor -%}
+   </video>
+   {%- endif -%}
+   <div class="container--large">
+
+      {%- if section.settings.heading -%}
+      <{{ section.settings.heading_tag }} class="heading">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
+      {%- endif -%}
+
+      {%- if section.settings.show_subscriptions -%}
+
+
+      {%- assign activeTier = 'none' -%}
+      {%- if customer -%}
+        {%- unless customer.metafields.absolute.team.value.system.handle == blank -%}
+          {%- assign thisCustomersTeamReference = customer.metafields.absolute.team.value.system.handle -%}
+          {%- assign activeTier = shop.metaobjects.team[thisCustomersTeamReference].tier.value | downcase -%}
+        {%- endunless -%}
+      {%- endif -%}
+      {%- assign customerIsEnterprise = false -%}
+      {%- if activeTier contains 'enterprise' -%}
+        {%- assign customerIsEnterprise = true -%}
+      {%- endif -%}
+
+
+        {%- if section.settings.content -%}
+          {{ section.settings.content | metafield_tag  }}
+        {%- endif -%}
+        {%- comment -%}<!-- pull the subscription options to here /-->{%- endcomment -%}
+        <ul class="tier-button-toggles{% if customerIsEnterprise %} tier-button-toggles--left-align{% endif %}">
+
+
+          {%- assign buttonIsActive = true -%}
+          {%- assign buttonIsSolid = false -%}
+          {%- if customerIsEnterprise -%}
+          {%- assign buttonIsActive = false -%}
+          {%- endif -%}
+          {%- if buttonIsActive -%}
+            {%- assign buttonIsSolid = true -%}
+          {%- endif -%}
+          <li class="button__duration-toggle"><button class="button{% if buttonIsSolid %} button--solid{% endif %}" data-type="every-month"{% unless buttonIsActive %} disabled="disabled"{% endunless %}>{{ 'subscription_grid.monthly' | t }}</button></li>
+          {%- assign buttonIsActive = true -%}
+          {%- assign buttonIsSolid = false -%}
+          {%- if customerIsEnterprise -%}
+          {%- assign buttonIsSolid = true -%}
+          {%- endif -%}
+
+          <li class="button__duration-toggle"><button class="button{% if buttonIsSolid %} button--solid{% endif %}" data-type="every-year"{% unless buttonIsActive %} disabled="disabled"{% endunless %}>{{ 'subscription_grid.yearly' | t }}</button></li>
+          
+           {% if settings.topup_product %}
+           <li class="button__duration-toggle"><button class="button" data-value="topup">{{ 'token_management.product.one-off' | t }}</button></li>
+           {%- endif -%}
+           {%- unless customerIsEnterprise -%}
+            <li class="button__group-toggle button__group-toggle-license button__group-toggle--active button__group-toggle-license__first"><button class="button" data-value="individual">{{ 'token_management.product.individual' | t }}</button></li>
+            <li class="button__group-toggle button__group-toggle-license"><button class="button" data-value="enterprise">{{ 'token_management.product.enterprise' | t }}</button></li>
+           {%- endunless -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.show_subscriptions -%}
+
+
+      {%- assign costPerToken = 1 -%}
+      {%- comment -%}<!-- determine cost per token for pure top up to gauge savings on tiers /-->{%- endcomment -%}
+      {% if settings.topup_product %}
+        {%- assign tokensPerLowestTier = settings.topup_product.first_available_variant.metafields.absolute.tokens_granted -%}
+        {%- assign costPerLowestTier = settings.topup_product.first_available_variant.price | divided_by: 100 -%}
+        {%- assign costPerToken = costPerLowestTier | times: 100 | divided_by: tokensPerLowestTier -%}
+      {% endif %}
+
+
+      {%- assign gridRequired = "grid-3" -%}
+      {%- if customerIsEnterprise -%}
+        {%- assign gridRequired = "grid-2 enterprise" -%}
+      {%- endif -%}
+      <div id="tier-selection-subscription" class="grid grid--layout {{ gridRequired }} grid-portable-2 grid-lap-1 tier-selection-subscription">
+         {%- assign foundMatchingTier = false -%}
+         {%- for variant in settings.subscription_product.variants -%}
+
+
+
+           {%- assign handleizedTitle = variant.title | split: ' / ' | first | handleize -%}
+           {%- assign shouldHideThisCard = false -%}
+ 
+           {%- if customerIsEnterprise -%}
+              {%- if handleizedTitle != "enterprise" -%}
+                {%- assign shouldHideThisCard = true -%}
+              {%- endif -%}
+           {%- else -%}
+              {%- if handleizedTitle == "enterprise" -%}
+                {%- assign shouldHideThisCard = true -%}
+              {%- endif -%}
+           {%- endif -%}
+           <div class="card{% if handleizedTitle != "enterprise" %} card-has-frequency{% endif %} card-frequency--{{ variant.title | split: ' / ' | last | handleize }} card--animation card--{{ handleizedTitle }} {% if variant.metafields.absolute.popular.value == true %}popular{% endif %}"{% if shouldHideThisCard %} style="display:none"{% endif %}>
+           {%- if variant.metafields.absolute.popular.value == true -%}
+           <div class="most-popular">
+              <p>Most Popular</p>
+           </div>
+           {%- endif -%}
+           <div class="card__text gutter--regular spacing--custom text-align--left remove-empty-space{% if customerIsEnterprise %} showYearlyPricing{% endif %}">
+              <div class="card-header">
+                 <h3>{{variant.title | split: ' / ' | first | strip }}</h3>
+                 {%- if variant.metafields.absolute.tokens_granted -%}
+                 <div class="token">
+                    <p>{{ variant.metafields.absolute.tokens_granted }}</p>
+                 </div>
+                 {%- endif -%}
+              </div>
+               {%- if section.settings.hide_features == false -%}
+                  {%- if variant.metafields.absolute.features -%}
+                      <div class="features">
+                        {% capture 'features' %}
+                         {{ variant.metafields.absolute.features | metafield_tag }}
+                         {% endcapture %}
+
+                          {%- capture unitsOutput -%}
+                          {{ variant.metafields.absolute.tokens_granted }} {{ 'subscription_grid.units_per_month' | t }}
+                          {%- endcapture -%}
+
+                     
+                         
+
+                         {{ features }}
+                      </div>
+                  {%- endif -%}
+              {%- endif -%}
+              {%- unless customer.metafields.absolute.account_type == 'Viewer' or customer.metafields.absolute.account_type == 'Member' or customer.metafields.absolute.account_type == 'Removed' -%}
+              <div class="price-wrapper">
+                 {% for allocation in variant.selling_plan_allocations %}
+  
+                   {% if allocation.selling_plan.name contains 'Month' %}
+                   <p class="price-highlight"><span>{{ allocation.per_delivery_price | money | remove: '.00' }}</span>{{ 'token_management.product.short_monthly' | t }}<span class="taxes">Taxes included</span></p>
+                   {% endif %}
+                   {% if allocation.selling_plan.name contains 'Annual' %}
+                   <p class="price-highlight"><span>{{ allocation.per_delivery_price | money | remove: '.00' }}</span>{{ 'token_management.product.short_yearly' | t }}<span class="taxes">Taxes included</span></p>
+                   {% endif %}
+                 {% endfor %}
+                 <div id="product-item-{{ settings.subscription_product.id }}" class="product-item" data-js-product-item>
+                    <quick-buy>
+                       <div id="add-to-cart-{{ section.id }}-{{variant.id}}" class="product-form" data-js-quick-buy-form>
+                          <div class="tier-quick-add"></div>
+                          {%- assign product = settings.subscription_product -%}
+                          {%- assign product_form_id = 'product-form-' | append: section.id | append: '-' | append: variant.id -%}
+                          {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                            <template>
+                               <input type="hidden" name="id" value="{{ variant.id }}">
+                            </template>
+                            <input type="hidden" name="id" value="{{ variant.id }}">
+                            <input type="hidden" name="product-id" value="{{ settings.subscription_product.id }}">
+                            <input type="hidden" name="quantity" value="1">
+                            <select name="selling_plan" class="visually-hidden">
+                               {% for allocation in variant.selling_plan_allocations %}
+                               <option value="{{ allocation.selling_plan.id }}">{{ allocation.selling_plan.name | remove: "Delivery " | capitalize }}</otion>
+                                  {% endfor %}
+                            </select>
+
+                            <div class="primaryCTAWrapper">
+                            {%- if activeTier != 'free' and activeTier != 'none' -%}
+                              {%- assign variantTitleDowncase = variant.title | split: ' / ' | first | downcase -%}
+                              {%- if variantTitleDowncase == activeTier -%}
+                                {%- assign foundMatchingTier = true -%}
+                                <div class="button button--solid button--active">{{ 'token_management.product.subscribed' | t }}</div>
+                              {%- else -%}
+                                <a href="{{ settings.manage_subscriptions_url }}" class="button">
+                                {%- if foundMatchingTier -%}
+                                  {{ 'token_management.product.upgrade' | t }}
+                                {%- else -%}
+                                  {{ 'token_management.product.downgrade' | t }}
+                                {%- endif -%}
+                                </a>
+                                {%- if cart.item_count > 0 -%}
+                                    {%- comment -%}<!-- overlay the buy button with a mixed cart button /-->{%- endcomment -%}
+                                    <div class="savedMixedCart"></div>
+                                {%- endif -%}
+                              {%- endif -%}
+                            {%- else -%}
+                                  <button type="submit" name="add" class="add-to-cart button button--loader button--move" data-js-product-add-to-cart>
+                                     <span class="button__text" data-js-product-add-to-cart-text>{{ 'token_management.product.subscribe' | t }}</span>
+                                     <span class="button__preloader">
+                                        <svg class="button__preloader-element" viewBox="25 25 50 50">
+                                           <circle cx="50" cy="50" r="20" fill="none" stroke-width="4" style="fill:none!important"/>
+                                        </svg>
+                                     </span>
+                                     <div class="add_to_cart_terms_blocker{% if cart.item_count > 0 %} add_to_cart_terms_blocker_saved_mixed_cart{% endif %}"></div>
+                                  </button>                
+                            {%- endif -%}
+                        </div>
+                            
+
+                          {%- endform -%}
+                       </div>
+                    </quick-buy>
+                 </div>
+              </div>
+              {%- endunless -%}
+           </div>
+        </div>
+      {%- endfor -%}
+      {%- if section.settings.add_custom -%}
+      <div class="card card--animation card--custom"{% unless customerIsEnterprise %} style="display:none"{% endunless %}>
+
+          <div class="card__text gutter--regular spacing--custom text-align--left remove-empty-space">
+              <div class="card-header">
+                 <h3>{{section.settings.custom_heading}}</h3>
+                 <div class="token">
+                    <p><img src="{{ 'infinity.png' | asset_url }}" alt="infinity"></p>
+                 </div>
+               </div>
+               <div class="features">
+              {{section.settings.custom_content}}
+            </div>
+              {%- unless section.settings.custom_button_link == blank -%}
+                 <div class="price-wrapper">
+                  <p class="price-highlight"><span></span><span></span></p><div class="product-form text-align--right">
+                  <a class="button" href="{{ section.settings.custom_button_link }}">{{ section.settings.custom_button_text }}</a>
+                </div>
+                </div>
+                 {%- endunless -%}
+              </div>
+            
+
+      </div>
+      {%- endif -%}
+
+
+   </div>
+   {%- endif -%}
+   {% if settings.topup_product %}
+
+
+        {% for i in (1..2) %}
+
+    
+
+        {%- assign requiredTier = activeTier -%}
+        {%- if activeTier == 'none' -%}
+          {%- assign requiredTier = 'free' -%}
+        {%- endif -%}
+        {%- if i == 2 -%}
+          {%- assign requiredTier = 'enterprise' -%}
+        {%- endif -%}
+        {%- capture 'one-off-output' -%}
+
+
+          {%- assign oneOffProduct = settings.topup_product -%}
+
+        {%- assign numberOfCardsRequired = 1 -%}
+        {%- if oneOffProduct.options_by_name['pack size'] != blank -%}
+            {%- assign numberOfCardsRequired = oneOffProduct.options_by_name['pack size'].values | size -%}
+        {%- endif -%}
+
+       <div class="grid grid--layout {% if section.settings.is_single_card %}grid-3{% else %}grid-{{ numberOfCardsRequired }} grid-lap-1{% endif %} grid--justify-center tier-selection-one-off{% if i == 1 %} standardOneOffTier{% else %} enterpriseOneOffTier{% endif %}"{% if section.settings.show_subscriptions %} style="display:none;"{% endif %}>
+       
+       {%- if section.settings.show_subscriptions == false -%}
+           <div class="card card-content">
+               {%- if section.settings.content -%}
+                {{ section.settings.content }}
+              {%- endif -%}
+           </div>
+       {%- endif -%}
+
+        {%- comment -%}<!-- create a card for each 'pack size' option: /-->{%- endcomment -%}   
+
+        {%- assign topUpPackGroup = oneOffProduct.options -%}
+        {%- if numberOfCardsRequired > 1 -%}
+          {%- assign topUpPackGroup = oneOffProduct.options_by_name['pack size'].values -%}
+        {%- endif -%}
+
+
+        {%- for oneOffProductValue in topUpPackGroup %}
+       <div class="card card--animation">
+          <div class="card__text gutter--regular spacing--custom text-align--left remove-empty-space">
+             {%- assign oneOffVariant = oneOffProduct.selected_or_first_available_variant -%}
+
+
+
+
+    
+               {%- for variantLoop in oneOffProduct.variants -%}
+                   {%- assign variantLoopTitleDowncase = variantLoop.title | downcase | split: " / " | first | trim -%}
+                   {%- if requiredTier contains variantLoopTitleDowncase -%}
+                      {%- if variantLoop.options contains oneOffProductValue -%}
+                          {%- assign oneOffVariant = variantLoop -%}
+                      {%- endif -%}
+                   {%- endif -%}
+               {%- endfor -%}
+
+             
+
+             <div class="card-header">
+               <h3>{{ oneOffProductValue }}{{ 'subscription_grid.pack' | t }}</h3>
+               {%- if oneOffVariant.metafields.absolute.tokens_granted -%}
+               <div class="token">
+                  <p>{{ oneOffVariant.metafields.absolute.tokens_granted }}</p>
+               </div>
+               {%- endif -%}
+            </div>
+            {%- if section.settings.hide_features == false -%}
+                {%- if oneOffVariant.metafields.absolute.features -%}
+                    <div class="features">
+                       {{ oneOffVariant.metafields.absolute.features | metafield_tag }}
+                    </div>
+                {%- endif -%}
+            {%- endif -%}
+            {%- if numberOfCardsRequired > 1 -%}
+                <div class="card-variant-moved_quantity">
+                    <div class="card-variant-title">
+                        <p>{{ oneOffProductValue }} {{ 'subscription_grid.unit_pack' | t }}</p>
+                    </div>
+            {%- endif -%}
+
+        
+                    {%- unless customer.metafields.absolute.account_type == 'Viewer' or customer.metafields.absolute.account_type == 'Member' or customer.metafields.absolute.account_type == 'Removed' -%}
+                    <div class="price-wrapper" data-single-price="{{ oneOffVariant.price }}" data-single-tokens="{{ oneOffVariant.metafields.absolute.tokens_granted }}">
+                         <p class="price-highlight"><span>{{ oneOffVariant.price | money | remove: '.00' }}</span></p>
+                         <div id="product-item-{{ oneOffProduct.id }}" class="product-item" data-js-product-item>
+                            <quick-buy>
+                               <div id="add-to-cart-{{ section.id }}-{{oneOffVariant.id}}" class="product-form" data-js-quick-buy-form>
+                                  <div class="tier-quick-add"></div>
+                                  {%- assign product_form_id = 'product-form-' | append: section.id | append: '-' | append: oneOffVariant.id -%}
+                                  {%- form 'product', oneOffProduct, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                                  <template>
+                                     <input type="hidden" name="id" value="{{ oneOffVariant.id }}">
+                                  </template>
+                                  <input type="hidden" name="id" value="{{ oneOffVariant.id }}">
+                                  <input type="hidden" name="product-id" value="{{ settings.subscription_product.id }}">
+                                  <div class="flex-buttons">
+                                    
+                                     <product-quantity class="product-quantity quantity-selector-holder product-quantity--adjust-values
+                                        {% if default_to_first_variant %} hide {% endif %}"
+                                        >
+                                        <button class="qty-button qty-minus no-js-hidden" aria-label="{{ 'general.accessibility_labels.decrease_quantity' | t }}" role="button" controls="qty-oneoff-card-qty">
+                                        {%- render 'theme-symbols', icon: 'minus' -%}
+                                        </button>
+                                        <label for="qty-oneoff-card-qty" class="visually-hidden">{{ 'general.accessibility_labels.quantity' | t }}</label>
+                                        <input type="number" name="quantity" value="1" min="1" max="999" class="qty qty-selector product__quantity" id="qty-oneoff-card-qty" data-currency="{{ cart.currency.symbol }}">
+                                        <button class="qty-button qty-plus no-js-hidden" aria-label="{{ 'general.accessibility_labels.increase_quantity' | t }}" role="button" controls="qty-oneoff-card-qty">
+                                        {%- render 'theme-symbols', icon: 'plus' -%}
+                                        </button>
+                                     </product-quantity>
+                                     <div class="primaryCTAWrapper">
+                                     <button type="submit" name="add" class="add-to-cart button button--loader button--move"
+                                        data-js-product-add-to-cart
+                                        >
+                                        <span class="button__text" data-js-product-add-to-cart-text>{{ 'products.page.purchase_button' | t }}</span>
+                                        <span class="button__preloader">
+                                           <svg class="button__preloader-element" viewBox="25 25 50 50">
+                                              <circle cx="50" cy="50" r="20" fill="none" stroke-width="4" style="fill:none!important"/>
+                                           </svg>
+                                        </span>
+                                        <div class="add_to_cart_terms_blocker{% if cart.item_count > 0 %} add_to_cart_terms_blocker_saved_mixed_cart{% endif %}"></div>
+                                     </button>
+                                     {%- if cart.item_count > 0 -%}
+                                    {%- comment -%}<!-- overlay the buy button with a mixed cart button /-->{%- endcomment -%}
+                                    <div class="savedMixedCart"></div>
+                                {%- endif -%}
+                                 </div>
+                                     
+                                  </div>
+                                  {%- endform -%}
+                               </div>
+                            </quick-buy>
+                         </div>
+                     </div>
+                     {%- endunless -%}
+                  </div>
+          {%- if numberOfCardsRequired > 1 -%}
+            </div>
+          {%- endif -%}
+       </div>
+
+         {%- endfor %}
+
+    </div>
+    {%- endcapture -%}
+
+    {%- if i == 1 -%}
+      {{ one-off-output }}
+    {%- else -%}
+      {%- assign enterprise_output = one-off-output -%}
+    {%- endif -%}
+
+    {% endfor %}
+    
+    
+      {{ enterprise_output }}
+  
+
+
+
+{% endif %}
+{%- unless section.settings.under_content == blank -%}
+<div class="subscription-tiers-legal"><div class="rte">{{ section.settings.under_content }}</div></div>
+{%- endunless -%}
+</div>
+</div>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+  const durationToggleButtons = document.querySelectorAll('#{{sectionUID}} .tier-button-toggles button');
+  //let currentMode_{{sectionUID}} = 'individual';
+
+
+
+  {% if section.settings.add_custom %}
+    const hasCustomCard_{{sectionUID}} = true;
+  {% else %}
+    const hasCustomCard_{{sectionUID}} = false;
+  {% endif %}
+
+Array.from(durationToggleButtons).forEach(button => {
+    button.addEventListener('click', function(event) {
+       if(event) {
+          event.preventDefault();
+      }
+
+    const thisValue = event.target.getAttribute('data-value');
+    const innerDurationToggleButtons = document.querySelectorAll('#{{sectionUID}} .button__duration-toggle .button');
+    if(thisValue == "topup") {
+
+      // see if Enterprise or Individual is active and show the relevant card sets:
+      let whichOneOffSet = 'individual';
+      if(document.querySelector('.button__group-toggle.button__group-toggle--active button') !== null) {
+        whichOneOffSet = document.querySelector('.button__group-toggle.button__group-toggle--active button').getAttribute('data-value');
+      }
+
+      if(whichOneOffSet == 'individual') {
+        event.target.closest('.container--large').querySelector('.tier-selection-one-off.standardOneOffTier').style.display = 'grid';
+        event.target.closest('.container--large').querySelector('.tier-selection-one-off.enterpriseOneOffTier').style.display = 'none';
+      } else {
+        event.target.closest('.container--large').querySelector('.tier-selection-one-off.standardOneOffTier').style.display = 'none';
+        event.target.closest('.container--large').querySelector('.tier-selection-one-off.enterpriseOneOffTier').style.display = 'grid';
+      }
+      
+      event.target.closest('.container--large').querySelector('.tier-selection-subscription').style.display = 'none';
+       Array.from(innerDurationToggleButtons).forEach(button => {
+          button.classList.remove('button--solid');
+        });
+        event.target.classList.add('button--solid');
+    } else {
+      event.target.closest('.container--large').querySelector('.tier-selection-one-off.standardOneOffTier').style.display = 'none';
+      event.target.closest('.container--large').querySelector('.tier-selection-one-off.enterpriseOneOffTier').style.display = 'none';
+      event.target.closest('.container--large').querySelector('.tier-selection-subscription').style.display = 'grid';
+
+      // determine the current duration/one-off:
+        let whichDuration = document.querySelector('#{{sectionUID}} .button__duration-toggle .button.button--solid').getAttribute('data-value');
+        if(whichDuration == null) {
+            whichDuration = document.querySelector('#{{sectionUID}} .button__duration-toggle .button.button--solid').getAttribute('data-type');
+        }
+
+      const allCards_{{sectionUID}} = event.target.closest('.container--large').querySelectorAll('.tier-selection-subscription .card');
+      const allCardsWrapper_{{sectionUID}} = document.querySelector('#{{sectionUID}} #tier-selection-subscription');
+      
+
+
+      if(thisValue == "enterprise") {
+        //currentMode_{{sectionUID}} = 'enterprise';
+        document.querySelector('#{{sectionUID}} .button__group-toggle [data-value="individual"]').closest('li').classList.remove('button__group-toggle--active');
+        document.querySelector('#{{sectionUID}} .button__group-toggle [data-value="enterprise"]').closest('li').classList.add('button__group-toggle--active');
+      
+        
+
+        // disable monthly:
+        document.querySelector('.tier-button-toggles [data-type="every-month"]').setAttribute('disabled', 'disabled');
+        // if customer isn't Enterprise, then also grey out 'one-off':
+      
+        // update the duration buttons so monthly isn't visually active
+  
+        Array.from(innerDurationToggleButtons).forEach(button => {
+          button.classList.remove('button--solid');
+        });
+        
+
+        if(whichDuration == 'topup') {
+          document.querySelector('#{{sectionUID}} .button__duration-toggle [data-value="topup"]').classList.add('button--solid');
+        } else {
+          document.querySelector('#{{sectionUID}} .button__duration-toggle [data-type="every-year"]').classList.add('button--solid');
+        }
+
+
+        allCardsWrapper_{{sectionUID}}.classList.remove("grid-3");
+        allCardsWrapper_{{sectionUID}}.classList.add("grid-2", "enterprise");
+
+
+        // hide other cards:
+         Array.from(allCards_{{sectionUID}}).forEach(card => {
+          card.style.display = 'none';
+        });
+
+
+
+            // show enterprise:
+            event.target.closest('.container--large').querySelector('.tier-selection-subscription .card--enterprise').style.display = 'block';
+
+            if(hasCustomCard_{{sectionUID}}) {
+                event.target.closest('.container--large').querySelector('.tier-selection-subscription .card--custom').style.display = 'block';
+            }
+        
+
+        {% unless customerIsEnterprise %}
+        // document.querySelector('.tier-button-toggles [data-value="topup"]').setAttribute('disabled', 'disabled');
+        {% endunless %}
+
+         if(whichDuration == 'topup') {
+            // trigger one-off cards:
+            document.querySelector('#{{sectionUID}} .button__duration-toggle .button[data-value="topup"]').click();
+        }
+  
+
+      } else if (thisValue == "individual") {
+        //currentMode_{{sectionUID}} = 'individual';
+        document.querySelector('#{{sectionUID}} .button__group-toggle [data-value="individual"]').closest('li').classList.add('button__group-toggle--active');
+        document.querySelector('#{{sectionUID}} .button__group-toggle [data-value="enterprise"]').closest('li').classList.remove('button__group-toggle--active');
+
+        // re-enable monthly:
+        document.querySelector('#{{sectionUID}} .tier-button-toggles [data-type="every-month"]').removeAttribute('disabled');
+
+         Array.from(innerDurationToggleButtons).forEach(button => {
+          button.classList.remove('button--solid');
+        });
+        document.querySelector('#{{sectionUID}} .button__duration-toggle [data-type="every-month"]').classList.add('button--solid');
+
+        allCardsWrapper_{{sectionUID}}.classList.add("grid-3");
+        allCardsWrapper_{{sectionUID}}.classList.remove("grid-2", "enterprise");
+          // show all other cards:
+        Array.from(allCards_{{sectionUID}}).forEach(card => {
+          card.style.display = 'block';
+        });
+        // hide enterprise:
+        event.target.closest('.container--large').querySelector('.tier-selection-subscription .card--enterprise').style.display = 'none';
+        if(hasCustomCard_{{sectionUID}}) {
+          event.target.closest('.container--large').querySelector('.tier-selection-subscription .card--custom').style.display = 'none';
+        }
+        document.querySelector('.tier-button-toggles [data-value="topup"]').removeAttribute('disabled');
+
+
+
+        if(whichDuration == 'topup') {
+            // trigger one-off cards:
+            document.querySelector('#{{sectionUID}} .button__duration-toggle .button[data-value="topup"]').click();
+        } else if(whichDuration == 'every-year') {
+            // trigger annual
+            document.querySelector('#{{sectionUID}} .button__duration-toggle .button[data-type="every-year"]').click();
+        }
+
+      } else {
+
+        // just toggle the correct active button
+        
+        Array.from(innerDurationToggleButtons).forEach(button => {
+          button.classList.remove('button--solid');
+        });
+        event.target.classList.add('button--solid');
+
+ 
+        
+      }
+
+
+
+
+ if((thisValue != 'topup') && (thisValue != 'enterprise')) {
+
+
+
+/*
+      // find the correct subscription for each product:
+      var requiredDuration = thisValue;
+      if(thisValue == "enterprise") {
+        // force to annual
+        requiredDuration = 3061612614;
+      } else if(thisValue == "individual") {
+        // force to monthly
+        requiredDuration = 2945155142;
+      }
+
+
+
+      const allSubscriptionSellingPlans = document.querySelectorAll('#{{sectionUID}} .tier-selection-subscription select[name="selling_plan"]');
+      let i;
+      for(i=0;i<allSubscriptionSellingPlans.length;i++) {
+        allSubscriptionSellingPlans[i].value = requiredDuration;
+      }
+
+     
+      // toggle pricing:
+      const allPriceOptions = event.target.closest('.container--large').querySelectorAll('.price-every-unit');
+      Array.from(allPriceOptions).forEach(price => {
+        price.style.display = 'none';
+      });
+*/
+
+// toggle cards:
+const allMonthlyAndAnnualCards = event.target.closest('.container--large').querySelectorAll('.card-has-frequency');
+Array.from(allMonthlyAndAnnualCards).forEach(card => {
+        card.style.display = 'none';
+      });
+      
+       
+        if(thisValue == "enterprise") {
+          requiredClass = '.card-frequency--annual';
+        } else {
+          // find which duration button is active
+          if(document.querySelector('#{{sectionUID}} .button__duration-toggle [data-type="every-year"].button--solid') !== null) {
+            requiredClass = '.card-frequency--annual';
+          } else {
+            requiredClass = '.card-frequency--monthly';
+          }
+        }
+        requiredClass += '.card-has-frequency';
+
+        let whichOneOffSet = 'individual';
+        if(document.querySelector('.button__group-toggle.button__group-toggle--active button') !== null) {
+          whichOneOffSet = document.querySelector('.button__group-toggle.button__group-toggle--active button').getAttribute('data-value');
+        }
+        if(whichOneOffSet == 'enterprise') {
+          if(requiredClass == '.card-frequency--annual.card-has-frequency') {
+             // only show the enterprise annuals
+            requiredClass = '.card-frequency--annual.card--enterprise, .card-frequency--annual.card--custom'; 
+          }
+        }
+       
+        const requiredPriceOptions = event.target.closest('.container--large').querySelectorAll(requiredClass);
+        Array.from(requiredPriceOptions).forEach(card => {
+          card.style.display = 'block';
+        });
+    }
+      
+
+
+    }
+    });
+});
+
+});
+
+function setToOneOff() {
+    // set to Individual mode:
+    document.querySelector('#{{sectionUID}} .button__group-toggle .button[data-value="individual"]').click();
+    // set the cards to One-off:
+    document.querySelector('#{{sectionUID}} .button__duration-toggle .button[data-value="topup"]').click();
+}
+
+function setToEnterprise() {
+    document.querySelector('#{{sectionUID}} .button__group-toggle .button[data-value="enterprise"]').click();
+}
+
+function handleUserDefinedClick(whichEvent) {
+  // can be added in rich text links to allow the mode to be changed elsewhere on the page
+  if(whichEvent == 'toggleOneTime') {
+    setToOneOff();
+  }
+}
+</script>
+
+{%- assign additionalPageCheck = request.path | remove: page.url -%}
+
+{%- if additionalPageCheck == '/one-off' -%}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    setToOneOff();
+});
+</script>
+{%- endif -%}
+
+<script>
+      {%- if customer -%}
+        {%- if activeTier == 'free' -%}
+          {%- if customer.tags contains 'Enterprise' -%}
+            document.addEventListener("DOMContentLoaded", function() {
+              setToEnterprise();
+            });
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if activeTier == 'enterprise one-off' -%}
+        // set the cards to One-off:
+        document.addEventListener("DOMContentLoaded", function() {
+          document.querySelector('#{{sectionUID}} .button__duration-toggle .button[data-value="topup"]').click();
+        });
+      {%- endif -%}
+</script>
+
+
+ 
+
+{%- endunless -%}
+
+
+{% schema %}
+  {
+    "name": "Subscription tiers",
+    "tag": "div",
+    "class": "subscriber-section",
+    "settings": [
+    {
+    "type": "text",
+    "id": "jumplink-target",
+    "label": "Link target name",
+    "info": "Used if a link in another section needs to scroll to this"
+  },
+        {
+        "type": "checkbox",
+        "id": "show_subscriptions",
+        "label": "Show subscriptions",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "is_single_card",
+        "label": "Single Card",
+        "default": false
+      },
+     {
+        "type": "checkbox",
+        "id": "dark_bg",
+        "label": "Dark Background?",
+        "default": true
+      },
+    {
+        "type": "checkbox",
+        "id": "dark_cards",
+        "label": "Dark Cards?",
+        "default": false
+      },
+    {
+        "type": "checkbox",
+        "id": "hide_features",
+        "label": "Hide Features",
+        "default": false
+      },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+        {
+      "type": "richtext",
+      "id": "under_content",
+      "label": "Additional content",
+      "info": "Placed under the pricing cards"
+    },
+        {
+        "type": "checkbox",
+        "id": "add_custom",
+        "label": "Add custom card",
+        "default": false
+      },
+        {
+      "type": "text",
+      "id": "custom_heading",
+      "label": "Custom card heading"
+    },
+    {
+      "type": "richtext",
+      "id": "custom_content",
+      "label": "Custom card content"
+    },
+      {
+      "type": "url",
+      "id": "custom_button_link",
+      "label": "Custom card button link"
+    },
+          {
+      "type": "text",
+      "id": "custom_button_text",
+      "label": "Custom card button text"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading Tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ],
+      "default": "h2"
+    },
+      {
+        "type": "header",
+        "content": "Background"
+      },
+      {
+          "id": "image",
+          "type": "image_picker",
+          "label": "Image Background"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video Background"
+        },
+        {
+          "type": "color",
+          "id": "color_background",
+          "label": "Background Colour",
+          "default": "rgba(0,0,0,0)"
+        },
+        {
+          "type": "color",
+          "id": "color_text",
+          "label": "Text Colour",
+          "default": "rgba(0,0,0,0)"
+        },
+        {
+        "type": "header",
+        "content": "t:sections.bundle-extra-words.sections.headings.gutter.label"
+      },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 100
+    }
+      
+    ],
+    "blocks": [
+      
+    ],
+    "presets": [
+      {
+        "name": "Subscription tiers",
+        "blocks": [
+         
+        ]
+      }
+    ]
+  }
+{% endschema %}

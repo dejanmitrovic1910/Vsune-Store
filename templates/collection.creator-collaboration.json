@@ -1,0 +1,121 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "height": "small"
+      }
+    },
+    "rich_text_XV9PYN": {
+      "type": "rich-text",
+      "blocks": {
+        "title_R86CQz": {
+          "type": "title",
+          "settings": {
+            "title": "Visune X James Wolf",
+            "title_size": "heading-size--small",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_R4Hn6G": {
+          "type": "text",
+          "settings": {
+            "text": "<p>James is a designer with a passion for visualization. He is an alumnus of RIT and Offsite, programs that have significantly shaped his approach. His background allows him to <strong>bridge the gap between Industrial Design and Visualization</strong>, turning ideas and products into clear, compelling visuals and narratives. James is constantly collecting inspiration, seeing it as a crucial part of his creative process, drawing from hobbies and unassuming sources. </p><p>As part of the collaboration, we are launching<strong> five animated studio scenes for KeyShot and Blender</strong>. Each is built around one of James’ designs, which are included in the files, so you can see the scene in full motion. Opening the door to animated resources gave James a lot more space to explore. <strong>The resultant scenes utilise moving products, animated shadows and deformable meshes. <br/><br/></strong>Please note: The KeyShot files in this collaboration are made in KeyShot 2024 and are not backwards compatible.</p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "button_9YGMPG": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "",
+            "link": "",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_R86CQz",
+        "text_R4Hn6G",
+        "button_9YGMPG"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/James_Wolf_Headshot.jpg",
+        "image_position": "right",
+        "height": "small",
+        "image_crop": false,
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-left",
+        "spacing": 32,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "#000000",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": false,
+        "remove_bottom_margin": false,
+        "padding_top": 66,
+        "padding_bottom": 0
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "48576e37-74a8-4ac0-a148-9bc12dce10f4": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "quick_buy": {
+          "type": "quick_buy",
+          "settings": {
+            "show_only_available": true,
+            "variant_default": true,
+            "show_price": true,
+            "unavailable_variants": "disable"
+          }
+        }
+      },
+      "block_order": [
+        "48576e37-74a8-4ac0-a148-9bc12dce10f4",
+        "price",
+        "title",
+        "quick_buy"
+      ],
+      "settings": {
+        "products_number": 12,
+        "enable_filtering": false,
+        "enable_sorting": false,
+        "filters_position": "top"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "rich_text_XV9PYN",
+    "product-grid"
+  ]
+}

@@ -1,0 +1,93 @@
+{%- liquid
+
+  assign no_crop = true
+
+  if image.alt == blank
+    assign image_alt = alt
+  else
+    assign image_alt = image.alt
+  endif
+
+  if fit == true 
+    assign no_crop = true
+  elsif ratio == blank or ratio == 'natural'
+    assign ratio = image.aspect_ratio
+  else
+    assign divide_ratio = 1 | divided_by: ratio
+    assign height_240 = 240 | times: divide_ratio | round
+    assign height_360 = 360 | times: divide_ratio | round
+    assign height_420 = 420 | times: divide_ratio | round
+    assign height_480 = 480 | times: divide_ratio | round
+    assign height_640 = 640 | times: divide_ratio | round
+    assign height_840 = 840 | times: divide_ratio | round
+    assign height_1080 = 1080 | times: divide_ratio | round
+    assign height_1280 = 1280 | times: divide_ratio | round
+    assign height_1540 = 1540 | times: divide_ratio | round
+    assign height_1860 = 1860 | times: divide_ratio | round
+    assign height_2100 = 2100 | times: divide_ratio | round
+    assign height_2460 = 2460 | times: divide_ratio | round
+    assign height_2820 = 2820 | times: divide_ratio | round
+    assign height_3360 = 3360 | times: divide_ratio | round
+    assign height_3820 = 3820 | times: divide_ratio | round
+    assign no_crop = false
+  endif
+
+-%}
+
+{%- if no_crop -%}  
+  {%- capture srcset -%} 
+    srcset="
+      {{ image.src }} {{ image.width }}w
+    " 
+  {%- endcapture -%}
+{%- else -%}
+  {%- capture srcset -%} 
+    srcset="
+      {{ image.src }} {{ image.width }}w
+    " 
+  {%- endcapture -%}
+{%- endif -%}
+
+<figure 
+  class="lazy-image 
+    {% if type == 'background' %} lazy-image--background {% endif %}
+    {% if animation %} lazy-image--load-{{ animation }} {% endif %}
+    {% if fit %} lazy-image--fit {% endif %}
+    {{ class }}
+  " 
+  {% unless ratio == blank %} data-ratio="{{ ratio }}" style="padding-top: {{ 100 | divided_by: ratio }}%" {% endunless %}
+  data-crop="{{ no_crop }}"
+>
+
+  <img
+    src="{{ image.src }}" alt="{{ image_alt | strip_html | escape }}"
+    {{ srcset }}
+    class="img"
+    width="{{ image.width }}"
+    height="{{ image.height }}"
+    data-ratio="{{ ratio }}"
+    {{ sizes }}
+    {% unless preload %} loading="lazy" {% endunless %}
+    {% if image_alignment %} style="object-position: {{ image.presentation.focal_point }}" {% endif %}
+    {% if id %} id="responsive-background-{{ id }}" {% endif %}
+    onload="this.parentNode.classList.add('lazyloaded');
+      {%- if class contains 'lazy-image--to-reveal' -%}
+        imageReveal.observe(this.parentNode);
+      {%- endif -%}
+      {%- if overlay -%}
+        imageReveal.observe(this.parentNode.parentNode);
+      {%- endif -%}
+    "
+  />
+
+</figure>
+
+{%- assign ratio = blank -%}
+{%- assign fit = false -%}
+
+{%- if id -%}
+  <script>
+    rbi.push(document.getElementById('responsive-background-{{ id }}'));
+    rbiSetSize(document.getElementById('responsive-background-{{ id }}'));
+  </script>
+{%- endif -%}

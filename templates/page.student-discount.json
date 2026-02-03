@@ -1,0 +1,153 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "center": false,
+        "page_cover_metafield": "",
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "height": "small"
+      }
+    },
+    "5c261152-9ddc-42ae-8cce-bd28f67bcffe": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<iframe src=\"https://drive.google.com/file/d/1JFvoHclDSTKvG4q3IO5l-RjAyFZnOuWs/preview\" width=\"600\" height=\"750\" allow=\"autoplay\"></iframe>",
+        "full_width": false,
+        "remove_margin": false
+      }
+    },
+    "169104818118c0be4d": {
+      "type": "apps",
+      "settings": {
+        "full_width": false,
+        "remove_margin": false
+      }
+    },
+    "b03f91a5-d410-40c2-9dff-92338cef388c": {
+      "type": "slider",
+      "blocks": {
+        "template--16880107389173__b03f91a5-d410-40c2-9dff-92338cef388c-image-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune-PaintPack001_MAT013__Sphere_CarPaint001.3.jpg",
+            "link": "",
+            "offset_width": 25,
+            "offset_x": 15,
+            "offset_y": 20,
+            "hide_on_mobile": false,
+            "offset_width_mobile": 30,
+            "offset_x_mobile": 0,
+            "offset_y_mobile": 0,
+            "scroll_speed": 0
+          }
+        },
+        "template--16880107389173__b03f91a5-d410-40c2-9dff-92338cef388c-image-2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Momnt_-_Fireplace_Diroama_Promo_4.jpg",
+            "link": "",
+            "offset_width": 30,
+            "offset_x": 60,
+            "offset_y": 10,
+            "hide_on_mobile": false,
+            "offset_width_mobile": 65,
+            "offset_x_mobile": 30,
+            "offset_y_mobile": 35,
+            "scroll_speed": 0
+          }
+        },
+        "template--16880107389173__b03f91a5-d410-40c2-9dff-92338cef388c-image-3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune_-_Florence_Street_EXT001_Polestar.jpg",
+            "link": "",
+            "offset_width": 30,
+            "offset_x": 0,
+            "offset_y": 60,
+            "hide_on_mobile": false,
+            "offset_width_mobile": 35,
+            "offset_x_mobile": 15,
+            "offset_y_mobile": 90,
+            "scroll_speed": 0
+          }
+        },
+        "template--16880107389173__b03f91a5-d410-40c2-9dff-92338cef388c-image-4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Apple-Mac-Studio-Display-Set_17b45d81-c817-42b9-94b8-245b8405fe41.jpg",
+            "link": "",
+            "offset_width": 40,
+            "offset_x": 55,
+            "offset_y": 85,
+            "hide_on_mobile": false,
+            "offset_width_mobile": 50,
+            "offset_x_mobile": 65,
+            "offset_y_mobile": 120,
+            "scroll_speed": 0
+          }
+        }
+      },
+      "block_order": [
+        "template--16880107389173__b03f91a5-d410-40c2-9dff-92338cef388c-image-1",
+        "template--16880107389173__b03f91a5-d410-40c2-9dff-92338cef388c-image-2",
+        "template--16880107389173__b03f91a5-d410-40c2-9dff-92338cef388c-image-3",
+        "template--16880107389173__b03f91a5-d410-40c2-9dff-92338cef388c-image-4"
+      ],
+      "settings": {
+        "caption": "",
+        "title": "<p>Student Discount</p>",
+        "button_label": "",
+        "button_link": "",
+        "alignment": "horizontal-center align-content--vertical-middle",
+        "title_size": "heading-size--large",
+        "spacing": 32,
+        "button_style": "solid",
+        "blend_mode": "normal",
+        "color_background_main": "#ffffff",
+        "color_text_main": "#000000",
+        "border_radius": 0,
+        "add_top_margin": false,
+        "remove_inner_padding": true,
+        "seo_h_tag": "h3"
+      }
+    },
+    "16977204688bccb403": {
+      "type": "apps",
+      "blocks": {
+        "7a4ffe65-b211-412f-bba1-7bb0b3ce092b": {
+          "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/form-embed-block/2632fe16-c075-4321-a88b-50b567f42507",
+          "settings": {
+            "formId": "Xp25Qy"
+          }
+        }
+      },
+      "block_order": [
+        "7a4ffe65-b211-412f-bba1-7bb0b3ce092b"
+      ],
+      "settings": {
+        "full_width": false,
+        "remove_margin": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "5c261152-9ddc-42ae-8cce-bd28f67bcffe",
+    "169104818118c0be4d",
+    "b03f91a5-d410-40c2-9dff-92338cef388c",
+    "16977204688bccb403"
+  ]
+}

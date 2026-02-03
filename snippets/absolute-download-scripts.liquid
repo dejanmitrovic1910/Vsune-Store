@@ -1,0 +1,79 @@
+function forceDownload(url) {
+  var a = document.createElement('a');
+  a.href = url;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function getDownloadLink(e) {
+	if(e) {
+    	e.preventDefault();
+    	e.stopPropagation();
+  	}
+	const thisButton = e.target.closest('.button--download-asset');
+	thisButton.setAttribute('disabled','disabled');
+	thisButton.classList.add('working');
+
+	if(document.getElementById('downloadErrorWarning')) {
+		document.getElementById('downloadErrorWarning').style.display = 'none';
+	}
+
+	let config = {
+		method: 'POST',
+    	headers: {
+	    	'Content-Type': 'application/x-www-form-urlencoded',
+	    	'Accept': 'application/json',
+	    	'X-ABSOLUTE-HMAC': thisButton.getAttribute('data-hash'), 
+	    	'X-ABSOLUTE-SESSION': thisButton.getAttribute('data-session') 
+    	},
+    	body: 'variant_id='+thisButton.getAttribute('data-variant')+'&customer_id='+thisButton.getAttribute('data-customer')
+    }
+
+	fetch('https://{{settings.middleware_domain}}/api/S3/download.php', config)
+      .then((response) => response.json())
+      .then((response) => {
+        if(typeof response.status !== "undefined") {
+
+
+        console.log(response);
+
+        	if (response.status == 'success') {
+        		// start the download:
+        		forceDownload(response.file_url);
+        	} else {
+        		// error handling
+        		window.localStorage.setItem("download-error", response.reason);
+        		{%- comment -%}
+        		// needs a fresh page to get the latest token from the server
+        		{%- endcomment -%}
+        		window.location.reload();
+        	}
+        }
+        thisButton.removeAttribute('disabled');
+        thisButton.classList.remove('working');
+      })
+      .finally(() => {
+        // 
+    });
+}
+
+
+function initDownloadButtons() {
+console.log("init download");
+const allDownloadButtons = document.querySelectorAll('.button--download-asset');
+	if (allDownloadButtons.length > 0) {
+		for (i = 0; i < allDownloadButtons.length; i++) {
+			allDownloadButtons[i].onclick = getDownloadLink;
+		}
+	}	
+}
+
+
+if(window.localStorage.getItem('download-error') !== null) {
+	document.getElementById('downloadErrorWarningDynamic').innerHTML = window.localStorage.getItem('download-error');
+	document.getElementById('downloadErrorWarning').style.display = 'block';
+	localStorage.removeItem("download-error");
+}
+
+initDownloadButtons();

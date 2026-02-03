@@ -1,0 +1,27 @@
+{%- comment -%}
+  This snippet creates hidden inputs for products that don't have software variants
+  It should be included in the facets form to ensure these products are found when filtering by software
+{%- endcomment -%}
+
+{%- assign has_software_filters = false -%}
+{%- assign keyshot_param_name = '' -%}
+
+{%- for filter in results.filters -%}
+  {%- assign filter_downcased = filter.label | downcase -%}
+  {%- if filter_downcased contains 'software' -%}
+    {%- assign has_software_filters = true -%}
+    {%- for value in filter.values -%}
+      {%- if value.value == 'KeyShot' -%}
+        {%- assign keyshot_param_name = value.param_name -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if has_software_filters and keyshot_param_name != '' -%}
+  {%- comment -%}Add a direct hidden input to include products with no software variants{%- endcomment -%}
+  <input type="hidden" 
+         class="default-software-input" 
+         name="{{ keyshot_param_name }}" 
+         value="KeyShot">
+{%- endif -%}

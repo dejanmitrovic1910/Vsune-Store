@@ -1,0 +1,638 @@
+{%- assign thisCustomersTeamReference = customer.metafields.absolute.team.value.system.handle -%}
+
+
+
+{{ 'section-account.css' | asset_url | stylesheet_tag }}
+
+{%- render 'breadcrumb', container: 'large', vertical_space: 'vertical-space-xsmall', style: 'breadcrumb-main--margin' -%}
+
+{%- assign app_shared_secret = settings.app_shared_secret -%}
+
+
+
+{%- assign customersTierLower = 'free' -%}
+{%- unless shop.metaobjects.team[thisCustomersTeamReference].tier.value == blank -%}
+	{%- assign customersTierLower = shop.metaobjects.team[thisCustomersTeamReference].tier.value | downcase -%}
+{%- endunless -%}
+
+
+
+<div class="container--large container--vertical-space-small">
+	<div class="header-grid grid grid--layout grid-2 gutter-bottom--regular">
+		<h1 class="heading-size--page-title">{{ 'token_management.account.downloads' | t }}</h1>
+		<a class="text-link--has-icon" href="{{ routes.account_logout_url }}">
+			{% render 'theme-symbols' icon: 'close-small' %}
+			<span>{{ 'customers.login_page.form_logout_button' | t }}</span>
+		</a>
+	</div>
+
+
+	{% if customer.metafields.absolute.account_type == 'Viewer' %}
+		<span class="alert alert--error alert--icon">
+			<span class="alert__icon">
+				{%- render 'theme-symbols', icon: 'info' -%}
+			</span>
+			<span>{{ 'token_management.account.account_permission_level_blocked' | t }}</span>
+		</span>
+	{% elsif customer.metafields.absolute.account_type == 'Removed' %}
+		<span class="alert alert--error alert--icon">
+			<span class="alert__icon">
+				{%- render 'theme-symbols', icon: 'info' -%}
+			</span>
+			<span>{{ 'token_management.account.account_permission_level_removed_html' | t }}</span>
+		</span>
+	
+		
+
+	{% endif %}
+
+
+	{%- assign hasSuccessAttribute = false -%}
+	{%- assign successfulVariants = '' -%}
+	{%- for attribute in cart.attributes -%}
+		{%- if attribute.first == 'success' -%}
+			{%- assign hasSuccessAttribute = true -%}
+			{%- assign successfulVariants = attribute.last -%}
+		{%- endif -%}
+	{%- endfor -%}
+
+
+{%- assign foundADownloadThatIsntReadyYet = false -%}
+{%- assign processingDownloadsOutput = '' -%}
+{%- assign missingDownloadIDs = '' -%}
+	{%- comment -%}<!-- see if all of the recently added variants exist in this list, and add them as pending if not - the metafield can take a little while to update /-->{%- endcomment -%}
+					{%- if hasSuccessAttribute and successfulVariants != '' -%}
+						{%- assign successfulVariantsArray = successfulVariants | split: "___" -%}
+
+
+
+						{%- for thisVariantChunk in successfulVariantsArray -%}
+							{%- assign thisVariantValues = thisVariantChunk | split: "|||" -%}
+							{%- assign foundThisVariant = false -%}
+									{%- assign thisTitle = thisVariantValues[1] -%}
+									{%- assign thisImage = thisVariantValues[2] -%}
+							{% paginate shop.metaobjects.team[thisCustomersTeamReference].download_variants.value by 7 %}
+							{%- for thisDownload in shop.metaobjects.team[thisCustomersTeamReference].download_variants.value -%}
+								{%- assign thisVariantCheckID = thisVariantValues[0] | plus: 0 -%}
+								{%- if thisDownload.variant == thisVariantCheckID -%}
+									{%- assign foundThisVariant = true -%}
+									{%- break -%}
+								{%- endif -%}
+							{%- endfor -%}
+							{%- endpaginate -%}
+
+
+
+
+							{%- unless foundThisVariant -%}
+							{%- assign foundADownloadThatIsntReadyYet = true -%}
+								{%- unless missingDownloadIDs == '' -%}{%- assign missingDownloadIDs = missingDownloadIDs | append: ',' -%}{%- endunless -%}
+								{%- assign missingDownloadIDs = missingDownloadIDs | append: thisVariantCheckID -%}
+
+								{%- capture 'processingDownloadsOutput' -%}{{ processingDownloadsOutput }}
+								<li class="downloadRow td grid grid--layout grid-3" id="downloadsProcessingOutput_{{thisVariantCheckID}}"><img src="{{ thisImage | file_img_url: '128x' }}" alt="">
+									<p>{{ thisTitle }}</p>
+									<div class="buttons"><div class="button button--fake button--loader button--outline working">
+ <span class="button__preloader">
+                            <svg class="button__preloader-element" viewBox="25 25 50 50"><circle cx="50" cy="50" r="20" fill="none" stroke-width="4"/></svg>
+                          </span>
+										<span>{{ 'token_management.account.processing' | t }}</span></div></div></li>
+										{%- endcapture -%}
+							{%- endunless -%}
+
+
+
+						{%- endfor -%}					
+					{%- endif -%}
+
+
+
+
+
+
+
+
+
+
+{%- if hasSuccessAttribute -%}
+		<span class="alert alert--success alert--icon alert--wide"><span class="alert__icon">
+										{%- render 'theme-symbols', icon: 'alert-success' -%}
+									</span>
+			<span id="downloadNotification" data-thankyou="{{ 'token_management.account.thank_you' | t }}">
+				{%- if foundADownloadThatIsntReadyYet -%}
+				{{ 'token_management.account.thank_you_processing' | t }}
+				{%- else -%}
+				{{ 'token_management.account.thank_you' | t }}
+				{%- endif -%}
+			</span>
+		</span>
+		{%- endif -%}
+
+
+
+
+	{%- unless customer.metafields.absolute.account_type == 'Removed' -%}
+	{%- if shop.metaobjects.team[thisCustomersTeamReference].download_variants != blank or hasSuccessAttribute -%}
+		{%- assign numberOfDownloadsAllowed = settings.downloads_per_purchase | plus: 0 -%}
+		
+		
+
+		<span class="alert alert--error alert--icon" id="downloadErrorWarning" style="display:none;">
+			<span class="alert__icon">
+				{%- render 'theme-symbols', icon: 'alert-error' -%}
+			</span>
+			<span>{{ 'token_management.account.download_error' | t }} (<span id="downloadErrorWarningDynamic"></span>)</span>
+		</span>
+
+
+		<div id="downloadSinglePurchaseFailed" class="alert alert--error alert--icon" style="display:none;">
+                        <span class="alert__icon">
+                        {%- render 'theme-symbols', icon: 'alert-error' -%}
+                        </span>
+                        <span>{{ 'cart.downloads.single_failed' | t }}</span>
+                      </div>
+
+		<div class="account-table download-account-table">
+			<div class="thead">
+				<div class="tr orders">
+					<span class="th">Item</span>
+				</div>
+			</div>
+			<div class="tbody">
+				<ul class="downloadGroup tr" data-download="{{ 1 | pluralize: 'token_management.account.download_remaining', 'token_management.account.downloads_remaining' | t }}" data-downloads="{{ 2 | pluralize: 'token_management.account.download_remaining', 'token_management.account.downloads_remaining' | t }}">
+					{% assign duplicateHandleList = '' | split: ',' %}
+
+
+
+				{{ processingDownloadsOutput }}
+
+
+				{%- assign thisRemainingCredits = shop.metaobjects.team[thisCustomersTeamReference].credits.value | plus: 0 -%}
+				{%- assign thisRemainingCreditsMoney = thisRemainingCredits | times: 100 -%}
+
+
+				{%- assign downloadsArraySize = shop.metaobjects.team[thisCustomersTeamReference].download_variants.value.count -%}
+
+				{%- if downloadsArraySize > 0 -%}
+			
+					{% paginate shop.metaobjects.team[thisCustomersTeamReference].download_variants.value by 7 %}
+						{%- for thisDownload in shop.metaobjects.team[thisCustomersTeamReference].download_variants.value -%}
+							{%- assign thisProduct = nil -%}
+							
+							{%- assign productName = thisDownload.product.title -%}
+							{%- assign productHandle = thisDownload.product.handle -%}
+							{%- assign thisDownloadVariantString = thisDownload.id | append: '' -%}
+
+							{% unless duplicateHandleList contains thisDownloadVariantString %}
+
+								{% assign duplicateHandle = duplicateHandle | append: ',' | append: thisDownload.id %}
+								{% assign duplicateHandleList = duplicateHandle | split: ',' %}					
+
+								{%- assign thisProduct = thisDownload.product -%}
+								{%- if productName != "" and thisProduct -%}
+									{%- assign thisDownloadVariant = thisDownload.id -%}
+									{%- if thisDownloadVariant == blank or thisDownloadVariant == '' -%}
+										{%- comment -%}<!-- if variant isn't defined, look at the product for a KeyShot variant /-->{%- endcomment -%}
+										{%- for thisDownloadVariantCheck in thisProduct.variants -%}
+											{%- assign thisDownloadVariantCheckTitle = thisDownloadVariantCheck.title | downcase -%}
+											{%- if thisDownloadVariantCheckTitle contains 'keyshot' -%}
+												{%- assign thisDownloadVariant = thisDownloadVariantCheck.id -%}
+											{%- endif -%}
+										{%- endfor -%}
+									{%- endif -%}
+
+									{%- assign variantName = '' -%}
+									{%- assign allVariantsForThisProduct = '' -%}
+
+									{%- assign allPossibleVariants = '' -%}
+									{%- assign variantsAlreadyAccountedFor = '' -%}
+
+									{%- assign purchasedVariantsWithDownloads = '' -%}
+
+									{%- unless thisProduct.has_only_default_variant -%}
+										{%- for thisDownloadVariantCheck in thisProduct.variants -%}
+											
+											{%- assign thisDownloadVariantsSiblingCost = thisDownloadVariantCheck.metafields.absolute.token_cost -%}
+	  										{%- if thisDownloadVariantCheck.metafields.absolute.token_cost_if_another_variant_is_owned != blank and thisDownloadVariantCheck.metafields.absolute.token_cost_if_another_variant_is_owned != thisDownloadVariantCheck.metafields.absolute.token_cost -%}
+	  											{%- assign thisDownloadVariantsSiblingCost = thisDownloadVariantCheck.metafields.absolute.token_cost_if_another_variant_is_owned -%}
+	  										{%- endif -%}										
+
+											{%- unless allPossibleVariants == '' -%}{%- assign allPossibleVariants = allPossibleVariants | append: "|||" -%}{%- endunless -%}
+											{%- assign allPossibleVariants = allPossibleVariants | append: thisDownloadVariantCheck.id | append: "___" | append: thisDownloadVariantCheck.title | append: "___" | append: thisDownloadVariantsSiblingCost -%}
+
+											{%- if thisDownloadVariantCheck.id == thisDownload.id -%}
+												{%- assign variantName = thisDownloadVariantCheck.title -%}
+
+												{%- unless purchasedVariantsWithDownloads == '' -%}{%- assign purchasedVariantsWithDownloads = purchasedVariantsWithDownloads | append: "|||" -%}{%- endunless -%}
+												{%- assign purchasedVariantsWithDownloads = purchasedVariantsWithDownloads | append: thisDownload.variant | append: "___" | append: downloadsRemaining -%}
+																					
+												{%- unless variantsAlreadyAccountedFor == '' -%}{%- assign variantsAlreadyAccountedFor = variantsAlreadyAccountedFor | append: "|||" -%}{%- endunless -%}
+												{%- assign variantsAlreadyAccountedFor = variantsAlreadyAccountedFor | append: thisDownloadVariantCheck.id | append: "___" | append: thisDownloadVariantCheck.title -%}
+
+
+
+
+												{%- comment -%}<!-- check if any other variants of this product have been purchased /-->{%- endcomment -%}
+												
+
+												{%- comment -%}<!-- do this in a snippet though so we can paginate over the full 250 items instead of being restricted to the first 7 paginated from the outer loop /-->{%- endcomment -%}
+												{%- capture 'downloadInnerCheckPaginated' -%}
+												{%- render 'download-inner-paginate' | thisCustomersTeamReference: thisCustomersTeamReference, thisProduct: thisProduct, thisDownloadVariantCheck: thisDownloadVariantCheck, duplicateHandle: duplicateHandle, variantsAlreadyAccountedFor: variantsAlreadyAccountedFor, purchasedVariantsWithDownloads: purchasedVariantsWithDownloads -%}
+												{%- endcapture -%}
+
+												{%- assign innerDownloadResponse = downloadInnerCheckPaginated | split: ':::::' -%}
+												{%- assign variantsAlreadyAccountedFor = innerDownloadResponse[0] | strip -%}
+												{%- assign purchasedVariantsWithDownloads = innerDownloadResponse[1] -%}
+												{%- assign duplicateHandle = innerDownloadResponse[2] -%}
+												{% assign duplicateHandleList = duplicateHandle | split: ',' %}
+
+											
+											{%- endif -%}
+										{%- endfor -%}
+									{%- endunless -%}
+
+									<li class="downloadRow td grid grid--layout grid-3" id="downloadsOutput_{{ thisDownloadVariantString }}">
+										{{ thisProduct.featured_image | image_url: width: 128 | image_tag }}
+										<p>{{ productName }}</p>
+
+
+									
+
+										<div class="softwareSelection"><span>{{ 'token_management.account.software' | t }}</span>
+											
+											{%- assign allPossibleVariantsArray = allPossibleVariants | split: "|||" -%}
+											{%- assign variantsAlreadyAccountedForArray = variantsAlreadyAccountedFor | split: "|||" -%}
+											{%- assign purchasedVariantsWithDownloadsArray = purchasedVariantsWithDownloads | split: "|||" -%}
+
+											{%- assign buttonOutputMarkup = '' -%}
+
+											<select class="downloadVariantDropdown downloadVariantDropdown__{{ allPossibleVariantsArray | size }}">
+												{%- for thisVariantDropdown in allPossibleVariantsArray -%}
+													{%- assign thisVariantDropdownSplit = thisVariantDropdown | split: "___" -%}
+													{%- assign thisVariantTitle = thisVariantDropdownSplit[1] -%}
+													{%- assign thisVariantDropDownWithoutCost =  thisVariantDropdownSplit[0] | append: "___" | append: thisVariantDropdownSplit[1] -%}
+													{%- assign thisVariantDownloadRemaining = "-" -%}
+													{%- for thisVariantDownloadCheck in purchasedVariantsWithDownloadsArray -%}
+														{%- assign thisVariantDownloadCheckSplit = thisVariantDownloadCheck | split: "___" -%}
+														{%- if thisVariantDownloadCheckSplit[0] == thisVariantDropdownSplit[0] -%}
+															{%- assign thisVariantDownloadRemaining = thisVariantDownloadCheckSplit[1] -%}
+														{%- endif -%}
+													{%- endfor -%}
+													<option {% if variantsAlreadyAccountedForArray contains thisVariantDropDownWithoutCost %}data-purchased="true"{% else %}data-purchased="false"{% endif %} data-cost="{{ thisVariantDropdownSplit[2] }}" data-remaining="{{ thisVariantDownloadRemaining }}"{% if thisVariantTitle == variantName %} selected{% endif %} value="{{ thisVariantDropdownSplit[0] }}">{{ thisVariantTitle }}</option>
+
+
+
+
+													{%- capture 'buttonOutputMarkup' -%}
+
+														{{ buttonOutputMarkup }}
+													
+														<div class="downloadButtonGroup{% if thisVariantTitle == variantName %} active{% endif %}" data-variant="{{ thisVariantDropdownSplit[0] }}">
+														
+															{%- if variantsAlreadyAccountedForArray contains thisVariantDropDownWithoutCost -%}
+
+
+														
+
+																<a class="button button--solid button--download-asset button--loader" data-customer="{{ customer.id }}" data-variant="{{ thisVariantDropdownSplit[0] }}" data-session="{{ shop.metafields.absolute.middleware_session }}" data-hash="{{ customer.id | append: thisVariantDropdownSplit[0] | hmac_sha256: app_shared_secret | base64_encode }}">
+																	<span class="button__text">{{ 'token_management.account.download' | t }}</span><span class="button__preloader">
+																		  <svg class="button__preloader-element" viewBox="25 25 50 50">
+																			 <circle cx="50" cy="50" r="20" fill="none" stroke-width="4" style="fill:none!important"/>
+																		  </svg>
+																	</span>
+																</a>
+															{%- else -%}
+														
+
+																{%- assign tokenCost = thisVariantDropdownSplit[2] | times: 100 -%}
+																{% unless customer.metafields.absolute.account_type == 'Viewer' %}
+
+																	
+																	<button class="button button--solid button--loader downloadSingleProductItem" data-customer="{{ customer.id }}" data-session="{{ shop.metafields.absolute.middleware_session }}" data-variants="{{ thisVariantDropdownSplit[0] }}" data-hash="{{ customer.id | append: thisVariantDropdownSplit[0] | append: 'true' | hmac_sha256: settings.app_shared_secret | base64_encode }}">
+																		<span class="button__text">{{ 'token_management.account.buy_now' | t }} {% render 'token-price', price: tokenCost %}</span>
+													                    <span class="button__preloader">
+													                      <svg class="button__preloader-element" viewBox="25 25 50 50">
+													                       <circle cx="50" cy="50" r="20" fill="none" stroke-width="4" style="fill:none!important"/>
+													                      </svg>
+													                     </span>
+													                </button>   
+													                {%- if tokenCost > thisRemainingCreditsMoney -%}
+													                	<div class="inlineTopup">
+														                	{%- assign remaining = thisRemainingCredits | remove: '.00' | remove: ',00' | remove: '.0' | remove: ',0' -%}
+														                	{{ 'token_management.product.remaining_add_topup_html' | t: remaining: remaining }} - <a href="/pages/pricing/one-off">{{ 'token_management.product.top_up' | t }}</a>
+														                </div>
+													                {%- endif -%}   
+
+												                {% else %}
+
+
+												                	<button class="button button--solid button--disabled" disabled>
+																		<span class="button__text">{{ 'token_management.account.buy_now' | t }} {% render 'token-price', price: tokenCost %}</span>
+													            	</button>  
+																	
+												                {% endunless %}
+
+															{%- endif -%}
+														</div>
+
+													{%- endcapture -%}
+
+												{%- endfor -%}
+											</select>
+
+
+										</div>
+										<div class="buttons">
+											{{ buttonOutputMarkup }}
+										</div>
+									</li>
+								{%- endif -%}
+							{% endunless %}
+
+
+							
+
+						{%- endfor -%}
+						{% if paginate.pages > 1 %}
+							<li class="downloadGroup_pagination">
+								{% render 'pagination', paginate: paginate %}
+							</li>
+						{% endif %}
+					{%- endpaginate -%}
+		{%- endif -%}
+				</ul>
+			</div>
+		</div>
+		
+	{%- endif -%}
+	{%- endunless -%}
+
+
+
+	
+
+</div>
+
+<script>
+
+
+{%- render 'absolute-download-scripts' -%}
+
+
+
+function addAdditionalTeamMembers(e) {
+	if(e) {
+    	e.preventDefault();
+  	}
+
+	document.getElementById('addAdditionalTeamMembers').setAttribute('disabled','disabled');
+	document.getElementById('addAdditionalTeamMembers').classList.add('working');
+ 	const formData = new FormData(document.getElementById('form_update_team'));
+
+	// make sure there's no domains on the email addresses
+	for (const key_value of formData.entries()) {
+	  if(key_value[0].includes('email_')) {
+	  	if(key_value[1].includes('@')) {
+	  		formData.set(key_value[0], key_value[1].split("@")[0]);
+		}
+	  }
+	}
+
+
+
+
+    fetch('https://{{settings.middleware_domain}}/api/inviteTeamMember/index.php', {
+    	method: 'POST',
+    	headers: {
+    		'Content-Type': 'application/x-www-form-urlencoded',
+    		'Accept': 'application/json',
+    		'X-ABSOLUTE-SESSION': document.getElementById('teamListing').getAttribute('data-session') 
+		},
+      	body: new URLSearchParams(formData).toString()
+    })
+    .then(async (response) => {
+    	var result = await response.json();
+    	if(typeof result.response !== "undefined") {
+    		if(result.response == 'error') {
+    			document.getElementById('teamAdditionErrorWarning').style.display = 'block';
+    		} else {
+    			window.localStorage.setItem("team-success", 'true');
+        		{%- comment -%}
+        		// reload the page to populate the table
+        		{%- endcomment -%}
+        		window.location.reload();
+    		}
+    	}
+    	document.getElementById('addAdditionalTeamMembers').classList.remove('working');
+  		document.getElementById('addAdditionalTeamMembers').removeAttribute('disabled');   
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+    });
+    
+}
+
+function getTeamInformation() {
+ 
+	{%- unless allMemberIds == '' -%}
+		let config = {
+			method: 'POST',
+	    	headers: {
+		    	'Content-Type': 'application/x-www-form-urlencoded',
+		    	'Accept': 'application/json',
+		    	'X-ABSOLUTE-HMAC': '{{ allMemberIds | hmac_sha256: app_shared_secret | base64_encode }}', 
+		    	'X-ABSOLUTE-SESSION': document.getElementById('teamListing').getAttribute('data-session') 
+	    	},
+	    	body: 'team_member_ids={{ allMemberIds }}'
+	    }
+
+		fetch('https://{{settings.middleware_domain}}/api/getTeamMemberDetails/index.php', config)
+	      .then((response) => response.json())
+	      .then((response) => {
+	 
+	      if(typeof response.response !== "undefined") {
+	      	document.getElementById('form_update_team_loading').style.display = 'none';
+	      		if(response.response == 'error') {
+	      			// error handling
+	      		} else {
+	      			var i, j, thisElement;
+	      		
+	      			for (i in response.response) {
+	      			for (j in response.response[i]) {
+	      				thisElement = document.getElementById('teamListing').querySelector('.teamFormRow[data-id="'+j+'"]');
+	      				if(thisElement) {
+	      					thisElement.innerHTML = '<span>'+response.response[i][j].firstName+'</span><span>'+response.response[i][j].lastName+'</span><span>'+response.response[i][j].email+'</span>'
+	      				}
+	      			}
+	      			}
+	      		}
+	  		}
+	      });
+	{%- endunless -%}
+}
+
+if (document.getElementById('addAdditionalTeamMembers')) {
+	document.getElementById('addAdditionalTeamMembers').onclick = addAdditionalTeamMembers;
+	
+}
+if(document.getElementById('form_update_team')) {
+	getTeamInformation();
+}
+
+
+
+
+if(window.localStorage.getItem('team-success') !== null) {
+	document.getElementById('teamAdditionSuccess').style.display = 'block';
+	localStorage.removeItem("team-success");
+}
+
+
+// if redirected from an asset cart after success, just correct the UI
+if (window.localStorage.getItem("correctUnitsRemaining") != null) {
+	if(document.getElementById('desktopHeaderTokens')) {
+		document.getElementById('desktopHeaderTokens').innerHTML = window.localStorage.getItem("correctUnitsRemaining");
+	}
+	if(document.getElementById('mobileHeaderTokens')) {
+		document.getElementById('mobileHeaderTokens').innerHTML = window.localStorage.getItem("correctUnitsRemaining");
+	}
+	if(document.getElementById('cartItemCount')) {
+		document.getElementById('cartItemCount').innerHTML = "0";
+	}
+	window.localStorage.removeItem("correctUnitsRemaining");
+}
+
+
+
+
+{%- if hasSuccessAttribute -%}
+{%- comment -%}
+// clean up and remove the attribute
+// https://community.shopify.dev/t/get-query-params-in-liquid/1593/5:
+// maybe only clear this after the metafields have updated? #####
+{%- endcomment -%}
+
+
+fetch(window.Shopify.routes.root + 'cart/update.js', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ attributes: { 'success': '' } })
+})
+.then(response => response.json());
+
+
+
+
+{%- endif -%}
+
+let downloadUpdatedCheckTimer;
+
+
+
+function checkAndInjectLatestDownloadsResponse() {
+  	// inject the html from this as the loaded page may still lag behind this new requested page - even though they're the same URL and content in theory.
+  	var allDownloadsFound = true;
+  	var i, thisElementRequired, thisTargetElementRequired;
+  	const requiredVariantsArray = "{{ missingDownloadIDs }}".split(",");
+  	const parser = new DOMParser();
+  	const returnedHTMLContent = parser.parseFromString(this.responseText, "text/html");
+
+  	for(i=0;i<requiredVariantsArray.length;i++) {
+  		// look for downloadsOutput_{{ variant_id }}
+  		thisElementRequired = 'downloadsOutput_'+requiredVariantsArray[i];
+  		thisTargetElementRequired = 'downloadsProcessingOutput_'+requiredVariantsArray[i];
+  		if(returnedHTMLContent.getElementById(thisElementRequired)) {
+  			if(document.getElementById(thisTargetElementRequired)) {
+  				document.getElementById(thisTargetElementRequired).replaceWith(returnedHTMLContent.getElementById(thisElementRequired));
+  				initDownloadButtons();
+  				initDownloadDropdowns();
+  			} else {
+  				allDownloadsFound = false;
+  			}
+  		} else {
+  			allDownloadsFound = false;
+  		}
+  	}
+  	if(allDownloadsFound) {
+  		clearInterval(downloadUpdatedCheckTimer);
+  		if(document.getElementById('downloadNotification')) {
+  			document.getElementById('downloadNotification').innerHTML = document.getElementById('downloadNotification').getAttribute('data-thankyou');
+  		}
+  	}
+}
+
+
+/*
+function handleGetLatestDownloadsResponse() {
+
+	// kudos https://stackoverflow.com/questions/53606337/check-if-array-contains-all-elements-of-another-array
+	let checker = (arr, target) => target.every(v => arr.includes(v));
+  const valueSplit = this.responseText.split('|_|_|');
+  
+  let currentVariants = valueSplit[1];
+  
+ let currentVariantsArray = currentVariants.split(",");
+  const requiredVariantsArray = "{{ missingDownloadIDs }}".split(",");
+  if(checker(currentVariantsArray, requiredVariantsArray)) {
+  	clearInterval(downloadUpdatedCheckTimer);
+  	window.location.reload();
+  }	
+}
+*/
+
+function getLatestDownloads() {
+  const request = new XMLHttpRequest();
+  request.addEventListener('load', checkAndInjectLatestDownloadsResponse);
+  /* don't use the absolute-current-downloads section as they seem to be cached differently and metafields showing in one section aren't necessarily present in the other immediately */
+  /* additionally, don't use the sections api as those requests seem to be cached differently to the full page, so request the entire page */
+  request.open('GET', '/account.json', true);
+  request.send();
+}
+
+{%- if missingDownloadIDs != '' -%}
+{%- comment -%}<!-- check behind the scenes to see when the variants are ready /-->{%- endcomment -%}
+downloadUpdatedCheckTimer = setInterval(getLatestDownloads, 350);
+{%- endif -%}
+
+function updateDownloadDropdown(e) {
+	// hide all buttons in this row except the new active:
+	const allRowsButtons = e.target.closest('.downloadRow').querySelectorAll('.downloadButtonGroup');
+	if (allRowsButtons.length > 0) {
+		for (i = 0; i < allRowsButtons.length; i++) {
+			if(allRowsButtons[i].getAttribute('data-variant') == e.target.value) {
+				allRowsButtons[i].classList.add('active');
+			} else {
+				allRowsButtons[i].classList.remove('active');
+			}
+		}
+	}
+}
+
+function initDownloadDropdowns() {
+	const allDownloadDropdowns = document.querySelectorAll('.downloadVariantDropdown');
+	if (allDownloadDropdowns.length > 0) {
+		for (i = 0; i < allDownloadDropdowns.length; i++) {
+			allDownloadDropdowns[i].onchange = updateDownloadDropdown;
+		}
+	}
+}
+initDownloadDropdowns();
+
+</script>
+
+{% schema %}
+  {
+    "name": "t:sections.local-extra-words.sections.customers.account.name",
+    "class": "section--remove-bottom-margin-after",
+    "settings": [
+ {
+        "type": "textarea",
+        "id": "blocked_email_domains",
+        "label": "Email domains to block",
+        "info": "These won't see the Teams section"
+      }
+    ]
+  }
+{% endschema %}

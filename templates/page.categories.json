@@ -1,0 +1,465 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "center": false,
+        "page_cover_metafield": "",
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "height": "small"
+      }
+    },
+    "5c261152-9ddc-42ae-8cce-bd28f67bcffe": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<iframe src=\"https://drive.google.com/file/d/1JFvoHclDSTKvG4q3IO5l-RjAyFZnOuWs/preview\" width=\"600\" height=\"750\" allow=\"autoplay\"></iframe>",
+        "full_width": false,
+        "remove_margin": false
+      }
+    },
+    "169104818118c0be4d": {
+      "type": "apps",
+      "settings": {
+        "full_width": false,
+        "remove_margin": false
+      }
+    },
+    "collection_list_aMGYwM": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_hgBegp": {
+          "type": "collection",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "collection_fJBNdy": {
+          "type": "collection",
+          "settings": {
+            "collection": ""
+          }
+        },
+        "collection_rriwFq": {
+          "type": "collection",
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_hgBegp",
+        "collection_fJBNdy",
+        "collection_rriwFq"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Featured collections",
+        "subheading": "Share your <strong>best</strong> offers",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "show_view_all": true,
+        "style": "grid",
+        "layout": "grid-2 grid-lap-1",
+        "image_aspect_ratio": "1.33333",
+        "gutter_decrease": false,
+        "seo_h_tag": "h2"
+      }
+    },
+    "rich_text_UADCWw": {
+      "type": "rich-text",
+      "blocks": {
+        "title_DWrjtp": {
+          "type": "title",
+          "settings": {
+            "title": "Studios",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_AfxtwC": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Give your work the platform it deserves with our ready-to-render studio scenes. Made by designers who specialise in product visualisation.</p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "button_Q3EFKq": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Studios",
+            "link": "shopify://collections/studios",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_DWrjtp",
+        "text_AfxtwC",
+        "button_Q3EFKq"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Visune-GlassmorphicStudo_STU062_PROMODarkGreySetup3_a5bdbbfb-224c-421b-863b-3437b598b02c.jpg",
+        "image_position": "right",
+        "height": "small",
+        "image_crop": true,
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-center",
+        "spacing": 24,
+        "color_background_main": "#444340",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "#000000",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": true,
+        "remove_bottom_margin": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_WLYr4X": {
+      "type": "rich-text",
+      "blocks": {
+        "title_Vq9Cj6": {
+          "type": "title",
+          "settings": {
+            "title": "Interiors",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_LpE8yW": {
+          "type": "text",
+          "settings": {
+            "text": "<p>View your products in situ with our custom-made interior scenes. Our offering includes fully-furnished spaces to stripped-back diorama scenes - a huge variety of options to give your product a home.</p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "button_EJYQ9b": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Interiors",
+            "link": "shopify://collections/interior",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_Vq9Cj6",
+        "text_LpE8yW",
+        "button_EJYQ9b"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Visune-ModernLakehouse_INT067__Front.jpg",
+        "image_position": "left",
+        "height": "small",
+        "image_crop": true,
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-center",
+        "spacing": 24,
+        "color_background_main": "#e3ddd8",
+        "color_text_main": "#55412a",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": false,
+        "remove_bottom_margin": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_NdRiN9": {
+      "type": "rich-text",
+      "blocks": {
+        "title_KwAePT": {
+          "type": "title",
+          "settings": {
+            "title": "Elements",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_FhrqDK": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Elevate your product renders with our high quality Element packs; Curated sets of textured models, built for the power users who want to push their visuals further.</p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "button_ger6Wg": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Elements",
+            "link": "shopify://collections/elements",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_KwAePT",
+        "text_FhrqDK",
+        "button_ger6Wg"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Visune_Carved_Stone_Elements_Thumbnail_copy.jpg",
+        "image_position": "right",
+        "height": "small",
+        "image_crop": true,
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-center",
+        "spacing": 24,
+        "color_background_main": "#171616",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": false,
+        "remove_bottom_margin": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_HXYdX4": {
+      "type": "rich-text",
+      "blocks": {
+        "title_zCaYgD": {
+          "type": "title",
+          "settings": {
+            "title": "Decorations",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_cePVYh": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Complete your scenes with furnishings, products and decorative items, all ready to drag and drop into your scenes. </p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "button_GxbGH8": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Decorations",
+            "link": "shopify://collections/decorations",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_zCaYgD",
+        "text_cePVYh",
+        "button_GxbGH8"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Visune_Traditional_Kitchen_INT053__Google_Nest.jpg",
+        "image_position": "left",
+        "height": "small",
+        "image_crop": true,
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-center",
+        "spacing": 24,
+        "color_background_main": "#eceae4",
+        "color_text_main": "#000000",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": false,
+        "remove_bottom_margin": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_DbpdaR": {
+      "type": "rich-text",
+      "blocks": {
+        "title_BLtqVr": {
+          "type": "title",
+          "settings": {
+            "title": "Backplates",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_jjReFE": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Create hyper-realistic </p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "button_t9jXGb": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Backplates",
+            "link": "shopify://collections/backplates",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_BLtqVr",
+        "text_jjReFE",
+        "button_t9jXGb"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Visune-RedRock_BKPL018_-2.jpg",
+        "image_position": "right",
+        "height": "small",
+        "image_crop": true,
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-center",
+        "spacing": 24,
+        "color_background_main": "#745c48",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": false,
+        "remove_bottom_margin": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "promotion_cards_j66hCU": {
+      "type": "promotion-cards",
+      "blocks": {
+        "card_RETJdJ": {
+          "type": "card",
+          "settings": {
+            "caption": "Introducing",
+            "title": "Your best promotion yet",
+            "subtitle": "Write about it",
+            "button_label": "Show more",
+            "button_link": "",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "rgba(0,0,0,0)",
+            "color_borders_main": "rgba(0,0,0,0)",
+            "color_hide_borders": false,
+            "seo_h_tag": "h3"
+          }
+        },
+        "card_ttJmKm": {
+          "type": "card",
+          "settings": {
+            "caption": "Introducing",
+            "title": "Your best promotion yet",
+            "subtitle": "Write about it",
+            "button_label": "Show more",
+            "button_link": "",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "rgba(0,0,0,0)",
+            "color_borders_main": "rgba(0,0,0,0)",
+            "color_hide_borders": false,
+            "seo_h_tag": "h3"
+          }
+        },
+        "card_iPPegU": {
+          "type": "card",
+          "settings": {
+            "caption": "Introducing",
+            "title": "Your best promotion yet",
+            "subtitle": "Write about it",
+            "button_label": "Show more",
+            "button_link": "",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "rgba(0,0,0,0)",
+            "color_borders_main": "rgba(0,0,0,0)",
+            "color_hide_borders": false,
+            "seo_h_tag": "h3"
+          }
+        },
+        "card_9MGpcB": {
+          "type": "card",
+          "settings": {
+            "caption": "Introducing",
+            "title": "Your best promotion yet",
+            "subtitle": "Write about it",
+            "button_label": "Show more",
+            "button_link": "",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "rgba(0,0,0,0)",
+            "color_borders_main": "rgba(0,0,0,0)",
+            "color_hide_borders": false,
+            "seo_h_tag": "h3"
+          }
+        },
+        "card_3zhqCn": {
+          "type": "card",
+          "settings": {
+            "caption": "Introducing",
+            "title": "Your best promotion yet",
+            "subtitle": "Write about it",
+            "button_label": "Show more",
+            "button_link": "",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "rgba(0,0,0,0)",
+            "color_borders_main": "rgba(0,0,0,0)",
+            "color_hide_borders": false,
+            "seo_h_tag": "h3"
+          }
+        }
+      },
+      "block_order": [
+        "card_RETJdJ",
+        "card_ttJmKm",
+        "card_iPPegU",
+        "card_9MGpcB",
+        "card_3zhqCn"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Categories",
+        "subheading": "Everything you need to bring your designs to life",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "layout": "grid-2 grid-lap-1",
+        "image_aspect_ratio": "1.33333",
+        "text_alignment": "text-align--center",
+        "caption_size": "regular",
+        "title_size": "100%",
+        "subtitle_size": "regular",
+        "spacing": 18,
+        "button_style": "outline",
+        "border_radius": 0,
+        "gutter_decrease": true,
+        "seo_h_tag": "h2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "5c261152-9ddc-42ae-8cce-bd28f67bcffe",
+    "169104818118c0be4d",
+    "collection_list_aMGYwM",
+    "rich_text_UADCWw",
+    "rich_text_WLYr4X",
+    "rich_text_NdRiN9",
+    "rich_text_HXYdX4",
+    "rich_text_DbpdaR",
+    "promotion_cards_j66hCU"
+  ]
+}

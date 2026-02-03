@@ -1,0 +1,370 @@
+<div class="gutter-bottom--regular">
+		
+		{%- assign account_types = 'Admin|Member|Viewer' | split: '|' -%}
+
+
+		{%- unless customer.metafields.absolute.account_type == 'Viewer' or customer.metafields.absolute.account_type == 'Member' -%}
+            
+		{%- if shop.metaobjects.team[thisCustomersTeamReference].tier.value contains "Enterprise" -%}
+            
+			{%- if customer.tags contains 'primary' -%}
+
+				{%- assign email_domain = customer.email | split: '@' | last | downcase | strip -%}
+
+				{%- assign emailIsWhiteListed = true -%}
+				{%- unless section.settings.blocked_email_domains == blank -%}
+					{%- assign blockedEmailDomains = section.settings.blocked_email_domains | newline_to_br | split: "<br />" -%}
+					{%- for thisDomain in blockedEmailDomains -%}
+						{%- assign thisDomainLower = thisDomain | downcase | strip -%}
+						{%- if thisDomainLower == email_domain -%}
+							{%- assign emailIsWhiteListed = false -%}
+						{%- endif -%}
+					{%- endfor -%}
+				{%- endunless -%}
+
+
+
+				{%- if emailIsWhiteListed -%}
+
+				{%- assign allTeamMebersGID = shop.metaobjects.team[thisCustomersTeamReference].members | split: '","' -%}
+				{%- assign numberOfTeamMembers = allTeamMebersGID | size -%}
+				{%- assign maximumTeamNumber = settings.users_per_team | plus: 0 -%}
+				{%- unless shop.metaobjects.team[thisCustomersTeamReference].maximum_members == blank -%}
+					{%- assign maximumTeamNumber = shop.metaobjects.team[thisCustomersTeamReference].maximum_members | plus: 0 -%}
+				{%- endunless -%}
+				<h2 class="heading-size--xsmall gutter-bottom--small">{% unless shop.metaobjects.team[thisCustomersTeamReference].name == blank %}{{shop.metaobjects.team[thisCustomersTeamReference].name}}{% else %}{{ 'token_management.account.your_team' | t }}{% endunless %} ({{ numberOfTeamMembers }}/{{maximumTeamNumber}})</h2>
+				<div class="account-widget team-management-table">
+					<div class="account-widget__head">
+						<span class="account-widget__head__name name_col">{{ 'token_management.account.title_name' | t }}</span>
+						<span class="account-widget__head__name surname_col"></span>
+						<span class="account-widget__head__email email_col">{{ 'token_management.account.title_email' | t }}</span>
+						<span class="account-widget__head__type type_col">{{ 'token_management.account.title_account_type' | t }}</span>
+						<span class="account-widget__head__remove remove_col"></span>
+					</div>
+					<div class="account-widget__body remove-empty-space">
+
+						
+							{%- assign numberRemaining = maximumTeamNumber | minus: numberOfTeamMembers -%}
+
+							<form id="form_update_team">
+
+								 <div class="button--solid button--product button--loader button--move working" id="form_update_team_loading">
+                                   <span class="button__preloader">
+		                              <svg class="button__preloader-element" viewBox="25 25 50 50">
+		                                 <circle cx="50" cy="50" r="20" fill="none" stroke-width="4" style="fill:none!important"/>
+		                              </svg>
+		                           </span>
+		                        </div>
+
+		                    {%- assign allMemberIds = '' -%}
+							<ul id="teamListing" data-session="{{ shop.metafields.absolute.middleware_session }}">
+								{%- for thisTeamMember in allTeamMebersGID -%}
+								{%- assign memberID = thisTeamMember | remove: '[' | remove: ']' | remove: '"' | remove: 'gid://shopify/Customer/' -%}
+								<li class="teamFormRow teamFormRowFakeForm grid grid--layout grid-3 gutter-bottom--small{% if forloop.first %} primary{% endif %}" data-id="{{ memberID }}">
+									{%- unless allMemberIds == '' -%}{%- assign allMemberIds = allMemberIds | append: ',' -%}{%- endunless -%}
+									{%- assign allMemberIds = allMemberIds | append: memberID -%}
+								</li>
+								{%- endfor -%}
+
+
+
+
+									{%- assign team_name = '' -%}
+			{%- comment -%}<!--
+			{%- unless shop.metaobjects.team[thisCustomersTeamReference].name == blank -%}
+				{%- assign team_name = shop.metaobjects.team[thisCustomersTeamReference].name -%}
+			{%- endunless -%}
+			/-->{%- endcomment -%}
+									{%- comment -%}<!-- team name will be a number when automatically set /-->{%- endcomment -%}
+								<li>
+									{%- comment -%}<!--
+									<input type="{% if team_name == '' %}text{% else %}hidden{% endif %}" value="{{ team_name }}" placeholder="Team name" name="team_name">
+									/-->{%- endcomment -%}
+									<input type="hidden" value="{{ customer.first_name }}" placeholder="Owner's first name" name="owner_first_name">
+									<input type="hidden" value="{{ customer.id }}" placeholder="Owner's id" name="owner_id">
+								</li>
+
+
+
+
+
+									
+
+								{%- for i in (1..numberRemaining) -%}
+								<li class="teamFormRow grid grid--layout grid-3 gutter-bottom--small">
+									<div class="name_col"><input type="text" value="" placeholder="{{ 'customers.register_page.form.first_name_label' | t }}" name="first_name_{{i}}"></div>
+									<div class="surname_col"><input type="text" value="" placeholder="{{ 'customers.register_page.form.last_name_label' | t }}" name="last_name_{{i}}"></div>
+									<div class="email_with_domain email_col">
+										<input class="email_input" type="text" value="" placeholder="{{ 'customers.register_page.form.email_label' | t }}" name="email_{{i}}">
+										<span class="domain">@{{ email_domain }}</span>
+									</div>
+									<div class="type_col">
+										<select name="account_type_{{i}}">
+											{%- for this_type in account_types -%}
+												<option value="{{ this_type }}"{% if this_type == 'Member' %} selected{% endif %}>{{ this_type }}</option>
+											{%- endfor -%}
+										</select>
+									</div>
+									<div class="remove_col"></div>
+								</li>
+								{%- endfor -%}
+							</ul>
+
+							{%- if numberOfTeamMembers < maximumTeamNumber -%}
+								<span class="alert alert--error alert--icon" id="teamAdditionErrorWarning" style="display:none;">
+									<span class="alert__icon">
+										{%- render 'theme-symbols', icon: 'alert-error' -%}
+									</span>
+									<span>{{ 'token_management.account.team_error' | t }}</span>
+								</span>
+
+								<span class="alert alert--success alert--icon" id="teamAdditionSuccess" style="display:none;">
+									<span class="alert__icon">
+										{%- render 'theme-symbols', icon: 'alert-success' -%}
+									</span>
+									<span>{{ 'token_management.account.team_success' | t }}</span>
+								</span>
+
+								<button type="submit" id="addAdditionalTeamMembers" class="button button--solid button--loader">
+									<span class="button__text">{{ 'token_management.account.update' | t }}</span>
+									 <span class="button__preloader">
+			                              <svg class="button__preloader-element" viewBox="25 25 50 50">
+			                                 <circle cx="50" cy="50" r="20" fill="none" stroke-width="4" style="fill:none!important"/>
+			                              </svg>
+			                           </span>
+								</button>
+								
+							{%- endif -%}
+</form>
+					</div>
+				</div>
+				{%- else -%}
+
+
+				<span class="alert alert--error alert--icon">
+				<span class="alert__icon">
+				{%- render 'theme-symbols', icon: 'info' -%}
+				</span>
+				<span>{{ 'token_management.account.email_blacklisted' | t }}</span>
+				</span>
+
+					
+				{%- endif -%}
+			{%- endif -%}
+		{%- endif -%}
+		{%- endunless-%}
+
+		
+	</div>
+
+
+
+    <script>
+        
+function addAdditionalTeamMembers(e) {
+	if(e) {
+    	e.preventDefault();
+  	}
+
+	document.getElementById('addAdditionalTeamMembers').setAttribute('disabled','disabled');
+	document.getElementById('addAdditionalTeamMembers').classList.add('working');
+ 	const formData = new FormData(document.getElementById('form_update_team'));
+
+	// make sure there's no domains on the email addresses
+	for (const key_value of formData.entries()) {
+	  if(key_value[0].includes('email_')) {
+	  	if(key_value[1].includes('@')) {
+	  		formData.set(key_value[0], key_value[1].split("@")[0]);
+		}
+	  }
+	}
+
+    fetch('https://{{settings.middleware_domain}}/api/inviteTeamMember/index.php', {
+    	method: 'POST',
+    	headers: {
+    		'Content-Type': 'application/x-www-form-urlencoded',
+    		'Accept': 'application/json',
+    		'X-ABSOLUTE-SESSION': document.getElementById('teamListing').getAttribute('data-session') 
+		},
+      	body: new URLSearchParams(formData).toString()
+    })
+    .then(async (response) => {
+    	var result = await response.json();
+    	if(typeof result.response !== "undefined") {
+    		if(result.response == 'error') {
+    			document.getElementById('teamAdditionErrorWarning').style.display = 'block';
+    		} else {
+    			window.localStorage.setItem("team-success", 'true');
+        		{%- comment -%}
+        		// reload the page to populate the table
+        		{%- endcomment -%}
+        		window.location.reload();
+    		}
+    	}
+    	document.getElementById('addAdditionalTeamMembers').classList.remove('working');
+  		document.getElementById('addAdditionalTeamMembers').removeAttribute('disabled');   
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+    });
+    
+}
+
+function initUpdateRoleSelects() {
+	 
+	const all_update_role_selects = document.querySelectorAll('.updateMemberRole');
+	if(all_update_role_selects) {
+		all_update_role_selects.forEach(this_select=>{
+			this_select.addEventListener('change', (e) => {
+				if(e) {
+					e.preventDefault();
+				}
+
+				let config = {
+					method: 'POST',
+						headers: {
+						'Content-Type': 'application/x-www-form-urlencoded',
+						'Accept': 'application/json',
+						'X-ABSOLUTE-SESSION': document.getElementById('teamListing').getAttribute('data-session') 
+					},
+					body: 'id='+e.target.getAttribute('data-id')+'&val='+e.target.value
+				}
+
+				fetch('https://{{settings.middleware_domain}}/api/updateTeamMemberRole/index.php', config)
+				.then((response) => response.json())
+				.then((response) => {
+					if(typeof response.response !== "undefined") {
+						if(response.response == 'error') {
+							// error handling
+						} else {
+							// no need for visual change
+						}
+					}	
+				});
+
+
+
+
+			});
+		});
+	}
+}
+
+function initRemoveButtons() {
+const all_remove_buttons = document.querySelectorAll('.removeMember');
+if(all_remove_buttons) {
+all_remove_buttons.forEach(this_button=>{
+this_button.addEventListener('click', (e) => {
+if(e) {
+	e.preventDefault();
+}
+
+e.target.closest('.removeMember').classList.add('working');
+
+const this_account_id = e.target.closest('.removeMember').getAttribute('data-id');
+let config = {
+	method: 'POST',
+		headers: {
+		'Content-Type': 'application/x-www-form-urlencoded',
+		'Accept': 'application/json',
+		'X-ABSOLUTE-SESSION': document.getElementById('teamListing').getAttribute('data-session') 
+	},
+	body: 'id='+this_account_id
+}
+
+fetch('https://{{settings.middleware_domain}}/api/removeTeamMember/index.php', config)
+.then((response) => response.json())
+.then((response) => {
+	if(typeof response.response !== "undefined") {
+		if(response.response == 'error') {
+			// error handling
+		} else {
+			const target_row = document.querySelector('.teamFormRow[data-id="'+this_account_id+'"]');
+			if(target_row) {
+				target_row.remove();
+			}
+		}
+	}	
+});
+
+
+
+});
+});
+}
+}
+
+function getTeamInformation() {
+
+	{%- unless allMemberIds == '' -%}
+		let config = {
+			method: 'POST',
+	    	headers: {
+		    	'Content-Type': 'application/x-www-form-urlencoded',
+		    	'Accept': 'application/json',
+		    	'X-ABSOLUTE-HMAC': '{{ allMemberIds | hmac_sha256: settings.app_shared_secret | base64_encode }}', 
+		    	'X-ABSOLUTE-SESSION': document.getElementById('teamListing').getAttribute('data-session') 
+	    	},
+	    	body: 'team_member_ids={{ allMemberIds }}'
+	    }
+
+		fetch('https://{{settings.middleware_domain}}/api/getTeamMemberDetails/index.php', config)
+	      .then((response) => response.json())
+	      .then((response) => {
+	 
+	      if(typeof response.response !== "undefined") {
+	      	document.getElementById('form_update_team_loading').style.display = 'none';
+	      		if(response.response == 'error') {
+	      			// error handling
+	      		} else {
+	      			var i, j, thisElement, thisRemove;
+	      		
+	      			for (i in response.response) {
+		      			for (j in response.response[i]) {
+		      				thisElement = document.getElementById('teamListing').querySelector('.teamFormRow[data-id="'+j+'"]');
+		      				if(thisElement) {
+		      					thisRemove = '';
+		      					if(response.response[i][j].account_type != 'Admin') {
+		      						thisRemove = '<button class="removeMember button--loader" data-id="'+j+'"><span class="button__text">{{ "token_management.account.account_management_remove" | t }}</span><span class="button__preloader"><svg class="button__preloader-element" viewBox="25 25 50 50"><circle cx="50" cy="50" r="20" fill="none" stroke-width="4" style="fill:none!important"/></svg></span></button>';
+		      					}
+		      					thisAccountType = '<select class="updateMemberRole" data-id="'+j+'">';
+
+											{%- for this_type in account_types -%}
+												thisAccountType += '<option value="{{ this_type }}"';
+												if(response.response[i][j].account_type == "{{ this_type }}") {
+													thisAccountType += ' selected';
+												}
+												thisAccountType += '>{{ this_type }}</option>';
+
+											{%- endfor -%}
+										thisAccountType += '</select>';
+
+		      					thisElement.innerHTML = '<span class="name_col">'+response.response[i][j].firstName+'</span><span class="surname_col">'+response.response[i][j].lastName+'</span><span class="email_col">'+response.response[i][j].email+'</span><div class="type_col">'+thisAccountType+'</div><div class="remove_col">'+thisRemove+'</div>';
+		      				}
+		      			}
+	      			}
+	      			initRemoveButtons();
+	      			initUpdateRoleSelects();
+	      		}
+
+	  		}
+	      });
+	{%- endunless -%}
+}
+
+if (document.getElementById('addAdditionalTeamMembers')) {
+	document.getElementById('addAdditionalTeamMembers').onclick = addAdditionalTeamMembers;
+	
+}
+if(document.getElementById('form_update_team')) {
+	getTeamInformation();
+}
+
+
+
+
+if(window.localStorage.getItem('team-success') !== null) {
+	document.getElementById('teamAdditionSuccess').style.display = 'block';
+	localStorage.removeItem("team-success");
+}
+    </script>

@@ -1,0 +1,9 @@
+{%- comment -%}<!-- copy and pasted from the Wizard app on live /-->{%- endcomment -%}
+{%- comment -%}
+<a href="https://momnt-design-visualisation.myshopify.com/apps/download?t=invoice&public_key=5e6eda66654df2e17f1bc2d6b73ef245_7eaf8f3a357081eaf22e15d0fb6f1de9&secret_key={{ '113555e6eda66654df2e17f1bc2d6b73ef24511357' | append: id | md5 }}&source=shopify_notification_email&ids={{ id }}" target="_blank" class="button button--solid">
+	{{ 'token_management.account.download_invoice' | t }}
+</a>
+{%- endcomment -%}
+{%- comment -%}<!-- replaced with Sufio - https://sufio.com/articles/shopify/include-links-invoices/customer-account-page/ /-->{%- endcomment -%}
+<a target="_blank" href="{{ shop.url }}/apps/sufio/invoice/print/?id={{ order.id }}&number={{ order.order_number }}" class="button button--solid">{{ 'token_management.account.download_invoice' | t }}</a>
+

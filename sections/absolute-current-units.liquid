@@ -1,0 +1,5 @@
+{%- if customer -%}
+	{%- assign thisCustomersTeamReference = customer.metafields.absolute.team.value.system.handle -%}
+	{%- assign thisRemainingCredits = shop.metaobjects.team[thisCustomersTeamReference].credits.value | plus: 0 -%}
+	|||{{ thisRemainingCredits }}|||
+{%- endif -%}

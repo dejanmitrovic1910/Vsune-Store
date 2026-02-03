@@ -1,0 +1,283 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-cart.css' | asset_url | stylesheet_tag }}
+
+{%- render 'breadcrumb' container: 'large', vertical_space: 'vertical-space-xsmall', style: 'breadcrumb-main--margin' -%}
+
+<div class="container container--large container--vertical-space-small">
+
+  <h1 class="title heading-size--page-title">{{ 'cart.title' | t }}</h1>
+
+  <div id="downloadPurchaseFailed" class="alert alert--error alert--icon" style="display:none;">
+    <span class="alert__icon">
+    {%- render 'theme-symbols', icon: 'alert-error' -%}
+    </span>
+    <span>{{ 'cart.downloads.some_failed' | t }}</span>
+  </div>
+
+
+  <div id="itemsInCartRemovedAfterLogin" class="alert alert--error alert--icon alert--wide" style="display: none;">
+    <span class="alert__icon">
+    {%- render 'theme-symbols', icon: 'alert-error' -%}
+    </span>
+    <span>{{ 'cart.some_items_removed_html' | t: link: '/account/' }}</span>
+  </div>
+
+{%- unless cart.empty? -%}
+    {%- comment -%}<!-- if the customer added items that they've already purchased, and then logged in, need to check for these and remove them: /-->{%- endcomment -%}
+    {%- if customer -%}
+        {%- assign thisCustomersTeamReference = customer.metafields.absolute.team.value.system.handle -%}
+        {%- for thisDownload in shop.metaobjects.team[thisCustomersTeamReference].download_variants.value -%}
+            {%- assign downloadsVariantNumeric = thisDownload.id | plus: 0 -%}
+            {%- for itemCheck in cart.items -%}
+                {%- if downloadsVariantNumeric == itemCheck.variant_id -%}
+                    
+                        <script>
+                        let updates = {
+                          {{ itemCheck.variant_id }}: 0
+                        };
+
+
+                        fetch(window.Shopify.routes.root + 'cart/update.js', {
+                          method: 'POST',
+                          headers: {
+                            'Content-Type': 'application/json'
+                          },
+                          body: JSON.stringify({ updates })
+                        })
+                        .then(response => {
+                          return response.json();
+                        })
+                        .catch((error) => {
+                          console.error('Error:', error);
+                        })
+                        .finally(() => {
+                          // show a message letting them know though:
+                          window.sessionStorage.setItem("already_purchased_cleared", "true");
+                          window.location.reload();
+                        });
+
+                        </script>
+                    
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endfor -%}
+    {%- endif -%}
+{%- endunless -%}
+
+
+
+
+  <div class="cart-section {% if cart.items.size == 0 %} cart-section--empty {% endif %}">
+    <div>
+
+      {%- for block in section.blocks -%}
+
+        {%- case block.type -%}
+
+          {%- when '@app' -%}
+            <div class="margin-bottom--regular" {{ block.shopify_attributes }}>
+              {%- render block -%}
+            </div>
+
+          {%- when 'cart-items' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- render 'cart-form-page' -%}
+            </div>
+          
+          {%- when 'shipping-calculator' -%}
+
+            <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+            <script src="{{ 'component-shipping-calculator.js' | asset_url }}" defer></script>
+            {{ 'component-shipping-calculator.css' | asset_url | stylesheet_tag }}
+            
+            <shipping-calculator {{ block.shopify_attributes }}>
+
+              <div class="shipping-calculator cart-block element--has-border--body margin-bottom--regular margin-top--regular">
+                <div class="cart-block__head">
+                  <span>{{ 'cart.shipping_calculator.title' | t }}</span>
+                </div>
+
+                <div class="shipping-calculator__content cart-block__content">
+
+                  <div class="shipping-calculator__cell">
+                    <label for="country">{{ 'customers.addresses_page.form.country_label' | t }}</label>
+                    <select name="country" id="shipping-estimator-country" data-default="{{ customer.default_address.country | default: section.settings.shipping_estimator_default_country }}" required>
+                      {{- country_option_tags -}}
+                    </select>
+                  </div>
+
+                  <div class="shipping-calculator__cell" id="address_province_container" style="display: none">
+                    <label for="province">{{ 'customers.addresses_page.form.province_label' | t }}</label>
+                    <select name="province" id="shipping-estimator-province" data-default="{{ customer.default_address.province }}"></select>
+                  </div>
+
+                  <div class="shipping-calculator__cell">
+                    <label for="zip">{{ 'customers.addresses_page.form.zip_label' | t }}</label>
+                    <input type="text" name="zip" id="shipping-estimator-zip" class="form__field form__field--text" value="{{ customer.default.address.zip }}" required>
+                  </div>
+
+                  <div class="shipping-calculator__cell">
+                    {%- render 'button', style: 'outline js-estimate-shipping', label: 'cart.shipping_calculator.form_button_label', label_is_translation: true, is_submit: true, type: 'button', attribute: 'data-action="estimate-shipping"' -%}
+                  </div>
+
+                </div>
+
+                <div class="gutter--regular shipping-estimator__results" style="display: none;">
+                  <div class="alert alert--error"></div>
+
+                  <div class="shipping-estimator__results-content" style="display: none;">
+                    <span class="shipping-estimator__results-content-heading text-size--regular"></span>
+                    <ul class="shipping-estimator__results-content-list"></ul>
+                  </div>
+                </div>
+                
+              </div>
+
+            </shipping-calculator>
+
+          {%- endcase -%}
+
+      {%- endfor -%}
+      
+    </div>
+
+    <div>
+      {%- render 'cart-subtotal', type: 'page' -%}
+    </div>
+
+  </div>  
+</div>
+
+<script>
+let unitUpdatedCheckTimer;
+let shopifyUnits;
+
+function handleGetLatestUnitsResponse() {
+
+    const parser = new DOMParser();
+    const returnedHTMLContent = parser.parseFromString(this.responseText, "text/html");
+    const ajaxSummaryUnitsAvailable = returnedHTMLContent.querySelector('#AjaxCartSubtotal #unitsRemaining');
+    if(ajaxSummaryUnitsAvailable != null) {
+      let currentValue = parseFloat(ajaxSummaryUnitsAvailable.getAttribute('data-remaining'));
+
+      if(currentValue > shopifyUnits) {
+        // must have updated
+        clearInterval(unitUpdatedCheckTimer);
+        window.localStorage.removeItem('savedCartUnitsBefore');
+
+        // inject this updated side bar html from this response
+        document.getElementById('AjaxCartSubtotal').replaceWith(returnedHTMLContent.getElementById('AjaxCartSubtotal'));
+        // button is on global event so shouldn't need re-initialising
+      }
+
+    }
+
+
+  
+}
+
+function getLatestUnits() {
+  const request = new XMLHttpRequest();
+  request.addEventListener('load', handleGetLatestUnitsResponse);
+  // don't get a different section as it'll potentially be cached differently:
+  //request.open('GET', '/?sections=absolute-current-units&timestamp='+Date.now(), true);
+  request.open('GET', '/cart', true);
+  request.send();
+}
+
+
+
+// check for previous Unit amount - if the customer did go through the checkout
+if(window.sessionStorage.getItem('checkout_visit') == 'true') {
+  if(window.localStorage.getItem('savedCartUnitsBefore') != null) {
+      {%- if customer -%}
+          {%- assign thisCustomersTeamReference = customer.metafields.absolute.team.value.system.handle -%}
+          {%- assign thisRemainingCredits = shop.metaobjects.team[thisCustomersTeamReference].credits.value | plus: 0 -%}
+          shopifyUnits = '{{ thisRemainingCredits }}';
+          if(shopifyUnits == window.localStorage.getItem('savedCartUnitsBefore')) {
+              // metafield probably hasn't updated yet, so notify the user:
+              // ############## john
+              //console.log("on load - "+shopifyUnits);
+              unitUpdatedCheckTimer = setInterval(getLatestUnits, 350);
+
+              // update UI
+              if(document.getElementById('saveMixedCart')) {
+                document.getElementById('saveMixedCart').closest('p').innerHTML = '<div class="buttons"><div class="button button--fake button--loader button--outline working"><span class="button__preloader"><svg class="button__preloader-element" viewBox="25 25 50 50"><circle cx="50" cy="50" r="20" fill="none" stroke-width="4"/></svg></span><span>{{ 'token_management.account.processing_units' | t }}</span></div></div>';
+              }
+
+
+          } else {
+            window.localStorage.removeItem('savedCartUnitsBefore');
+          }
+      {%- endif -%}
+      window.sessionStorage.removeItem("checkout_visit");
+  }
+}
+
+function checkForErroredDownloadPurchases() {
+
+  if (window.localStorage.getItem("correctUnitsRemaining") != null) {
+    const unitsAvailable = window.localStorage.getItem("correctUnitsRemaining");
+
+    if(unitsAvailable == 'session error') {
+      // just show the generic error message:
+    } else {
+
+    {%- comment -%}// update the token price based on what was purchaed in case the metafield hasn't updated:{%- endcomment -%}
+    if(document.getElementById('unitsRemaining')){
+      document.getElementById('unitsRemaining').querySelector('.inline-token-price__value').innerHTML = unitsAvailable;
+    }
+    {%- comment -%}// do the same for the remaining price:{%- endcomment -%}
+    
+  {%- assign tokenCost = 0 -%}
+        {%- for innerCartItems in cart.items -%}
+          {%- if innerCartItems.variant.metafields.absolute.token_cost != blank -%}
+            {%- assign tokenCost = tokenCost | plus: innerCartItems.variant.metafields.absolute.token_cost -%}
+          {%- endif -%}
+        {%- endfor -%}
+     
+
+        if(document.getElementById('remainingAfter')){
+      document.getElementById('remainingAfter').querySelector('.inline-token-price__value').innerHTML = (unitsAvailable - {{ tokenCost }});
+    }
+
+}
+
+
+    if(document.getElementById('downloadPurchaseFailed')){
+      document.getElementById('downloadPurchaseFailed').style.display = 'block';
+    }
+    window.localStorage.removeItem("correctUnitsRemaining");
+  }
+}
+
+if(window.sessionStorage.getItem('already_purchased_cleared') == 'true') {
+  if(document.getElementById('itemsInCartRemovedAfterLogin')) {
+    document.getElementById('itemsInCartRemovedAfterLogin').style.display = 'block';
+    window.sessionStorage.removeItem("already_purchased_cleared");
+  }
+}
+
+checkForErroredDownloadPurchases();
+</script>
+
+{% schema %}
+{
+  "name": "t:settings_schema.cart-page.name",
+  "blocks": [
+    {
+      "type": "cart-items",
+      "limit": 1,
+      "name": "t:sections.main-cart-items.name"
+    },
+    {
+      "type": "shipping-calculator",
+      "limit": 1,
+      "name": "t:sections.local-extra-words.sections.main-cart.blocks.shipping-calculator.name"
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

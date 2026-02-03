@@ -1,0 +1,194 @@
+<div class="modal__wrapper" aria-hidden="true" id="licenseModalWrapper">
+    <div class="modal__overlay">
+        <div class="modal__content">
+            <div class="modal__inner">
+                {{ section.settings.modal_content }}
+                <hr>
+                <div class="modal__form">
+                    <div class="modal__checkbox">
+                        
+                        <input type="checkbox" value="accepted" id="modalAgreed">
+                        <label for="modalAgreed">{{ 'token_management.agreement.understand_and_agree' | t }}
+                            <span class="not_checked"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path d="M32.1 5.7c-3.9-1.8-8.3-2.2-12.5-1.2-4.2 1-8 3.2-10.8 6.5C6 14.3 4.3 18.4 4 22.7c-.3 4.3.8 8.6 3.2 12.2s5.8 6.4 9.8 7.9c4 1.5 8.5 1.6 12.6.4 4.1-1.2 7.8-3.7 10.3-7.2 2.6-3.5 4-7.7 4-12v-1.8m-28 20.1c3.9 1.8 8.3 2.2 12.5 1.2 4.2-1 8-3.2 10.8-6.5 2.8-3.3 4.5-7.4 4.8-11.7.3-4.3-.8-8.6-3.2-12.2S35 6.7 31 5.2c-4-1.5-8.5-1.6-12.6-.4C14.3 6 10.6 8.5 8.1 12c-2.6 3.5-4 7.7-4 12" style="fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px"/></svg></span>
+                            <span class="is_checked"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none"><path stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M44 22.16V24A20 20 0 1 1 32.14 5.72M44 8 24 28.02l-6-6"/></svg></span>
+                        </label>
+                    </div>
+                    <button disabled class="button" id="licenceModalButton">{{ 'token_management.agreement.continue_to_purchase' | t }}</button>
+                </div>
+            </div>
+        </div>
+
+
+        <button class="popup-close" id="licenseModalclose">
+          <span class="visually-hidden">Close</span>
+          <span aria-hidden="true" class="exit"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5.90405" y="5.19678" width="14" height="1" transform="rotate(45 5.90405 5.19678)" fill="black"></rect><rect x="15.8035" y="5.90381" width="14" height="1" transform="rotate(135 15.8035 5.90381)" fill="black"></rect></svg></span>
+        </button>
+
+    </div>
+</div>
+<script>
+
+    let storedReferenceToOriginalButton = null;
+    let needsAMixedCartCheck = false;
+
+
+    function acceptAndCloseLicenceModal() {
+        licenceAccepted();
+        closeLicenceModal();
+    }
+
+    function toggleButtonDisabled(e) {
+        if(document.getElementById('modalAgreed')) {
+            if(document.getElementById('licenceModalButton')) {
+                if(document.getElementById('modalAgreed').checked) {
+                    document.getElementById('licenceModalButton').removeAttribute('disabled');
+                } else {
+                    document.getElementById('licenceModalButton').setAttribute('disabled','disabled');
+                }
+            }
+        }    
+    }
+
+    function openLicenceModal() {
+        if(document.getElementById('licenseModalWrapper')) {
+            document.getElementById('licenseModalWrapper').classList.add('active');
+            document.documentElement.classList.add('modal-scroll-locked');
+        }
+    }
+
+    function cancelLicenceModel(e) {
+        if(e) {
+            e.preventDefault();
+        }
+        closeLicenceModal();
+    }
+
+    function closeLicenceModal() {
+        if(document.getElementById('licenseModalWrapper')) {
+            document.getElementById('licenseModalWrapper').classList.remove('active');
+            document.documentElement.classList.remove('modal-scroll-locked');
+        }
+    }
+
+
+    function licenceAccepted() {
+        {% if customer %}
+            let config = {
+                method: 'POST',
+                headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Accept': 'application/json',
+                'X-ABSOLUTE-HMAC': '{{ customer.id | hmac_sha256: settings.app_shared_secret | base64_encode }}', 
+                'X-ABSOLUTE-SESSION': '{{ shop.metafields.absolute.middleware_session }}' 
+                },
+                body: 'c_id={{ customer.id }}'
+            }
+
+            fetch('https://{{settings.middleware_domain}}/api/acceptTerms/index.php', config)
+            .then((response) => response.json())
+            .then((response) => {
+           
+                if(typeof response.response !== "undefined") {
+                    // set it in storage so it doesn't show immediately while the metafield updates or if it failed, it's good for the time being
+                    window.sessionStorage.setItem("accepted_terms_modal", "true");
+                }
+
+                // click the original button:
+                if(storedReferenceToOriginalButton != null) {
+                    if(needsAMixedCartCheck) {
+                        topupSubscriptionSavedMixedCart();
+                    } else {
+                        storedReferenceToOriginalButton.closest('.button').click();
+                    }
+                }
+            
+
+            });
+        {% else %}
+            window.sessionStorage.setItem("accepted_terms_modal", "true");
+            if(storedReferenceToOriginalButton != null) {
+                if(needsAMixedCartCheck) {
+                    topupSubscriptionSavedMixedCart();
+                } else {
+                    storedReferenceToOriginalButton.closest('.button').click();
+                }
+            }
+        {% endif %}
+    }
+
+    function checkIfTermsAcceptedButNotSet() {
+        // check if the sessionStorage is set but not the metafield (from customer registration) and set the metafield if so now the customer id can be determined
+        {% if customer %}
+        if(window.sessionStorage.getItem("accepted_terms_modal") == "true") {
+            {% unless customer.metafields.absolute.accepted_terms %}
+                licenceAccepted();
+            {% endunless %}
+        }
+        {% endif %}
+    }
+
+    if(document.getElementById('licenseModalclose')) {
+        document.getElementById('licenseModalclose').onclick = cancelLicenceModel;
+    }
+
+    if(document.getElementById('licenceModalButton')) {
+        document.getElementById('licenceModalButton').onclick = acceptAndCloseLicenceModal;
+    }
+
+    if(document.getElementById('modalAgreed')) {
+        document.getElementById('modalAgreed').onclick = toggleButtonDisabled;
+    }
+
+    document.querySelectorAll('.add_to_cart_terms_blocker').forEach(link=>{
+        link.addEventListener("click", (event) => {
+            
+                if(event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                
+                if(event.target.classList.contains('add_to_cart_terms_blocker_saved_mixed_cart')) {
+                    needsAMixedCartCheck = true;
+                }
+                let terms_agreed = false;
+                {%- if customer -%}
+                    {%- if customer.metafields.absolute.accepted_terms -%}
+                        terms_agreed = true;
+                    {%- endif -%}
+                {%- endif -%}
+                if (window.sessionStorage.getItem("accepted_terms_modal") !== null) {
+                   terms_agreed = true;
+                }
+                if(!terms_agreed) {
+                    storedReferenceToOriginalButton = event.target;
+                    openLicenceModal();
+                } else {
+                    // check for mixed cart first:
+                    if(needsAMixedCartCheck) {
+                        topupSubscriptionSavedMixedCart(event);
+                    } else {
+                       // click button underneath:
+                        event.target.closest('.button').click(); 
+                    }                   
+                }
+        });
+    });
+
+    checkIfTermsAcceptedButNotSet();
+    
+
+</script>
+{% schema %}
+  {
+    "name": "Licence Modal",
+    "settings": [
+
+    {
+"type": "richtext",
+"id": "modal_content",
+"label": "Modal content"
+
+}
+    ]
+    }
+    {% endschema %}

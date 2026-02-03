@@ -1,0 +1,683 @@
+{% doc %}
+  @prompt
+    Scrolling section which showcases images with captions
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-scrolling-gallery-{{ ai_gen_id }} {
+    width: 100%;
+    overflow: hidden;
+    background-color: {{ block.settings.background_color }};
+    padding: {{ block.settings.section_padding }}px 0;
+  }
+
+  .ai-scrolling-gallery__container-{{ ai_gen_id }} {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-scrolling-gallery__header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: {{ block.settings.header_spacing }}px;
+  }
+
+  .ai-scrolling-gallery__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 16px;
+    font-weight: 600;
+  }
+
+  .ai-scrolling-gallery__subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;opacity: 0.8;
+  }
+
+  .ai-scrolling-gallery__scroll-container-{{ ai_gen_id }} {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 20px;
+  }
+
+  .ai-scrolling-gallery__scroll-container-{{ ai_gen_id }}::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ai-scrolling-gallery__track-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ block.settings.image_spacing }}px;
+    padding: 0 20px;
+    width: max-content;
+  }
+
+  .ai-scrolling-gallery__item-{{ ai_gen_id }} {
+    flex-shrink: 0;
+    width: {{ block.settings.image_width }}px;
+    background-color: {{ block.settings.card_background }};
+    border-radius: {{ block.settings.border_radius }}px;
+    overflow: hidden;
+    {% if block.settings.show_shadow %}
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    {% endif %}
+  }
+
+  .ai-scrolling-gallery__image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: {{ block.settings.image_height }}px;
+    overflow: hidden;
+  }
+
+  .ai-scrolling-gallery__image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .ai-scrolling-gallery__item-{{ ai_gen_id }}:hover .ai-scrolling-gallery__image-{{ ai_gen_id }} {
+    transform: scale(1.05);
+  }
+
+  .ai-scrolling-gallery__image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;}
+
+  .ai-scrolling-gallery__image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-scrolling-gallery__caption-{{ ai_gen_id }} {
+    padding: {{ block.settings.caption_padding }}px;
+  }
+
+  .ai-scrolling-gallery__caption-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.caption_title_size }}px;
+    color: {{ block.settings.caption_color }};
+    margin: 0 0 8px;font-weight: 600;
+  }
+
+  .ai-scrolling-gallery__caption-text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.caption_text_size }}px;
+    color: {{ block.settings.caption_color }};
+    margin: 0;
+    opacity: 0.8;
+    line-height: 1.4;
+  }
+
+  .ai-scrolling-gallery__controls-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .ai-scrolling-gallery__control-btn-{{ ai_gen_id }} {
+    background-color: {{ block.settings.control_color }};
+    color: {{ block.settings.control_text_color }};
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .ai-scrolling-gallery__control-btn-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.control_hover_color }};
+    transform: translateY(-2px);box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-scrolling-gallery__control-btn-{{ ai_gen_id }}:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .ai-scrolling-gallery__control-btn-{{ ai_gen_id }} svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-scrolling-gallery__item-{{ ai_gen_id }} {
+      width: {{ block.settings.image_width | times: 0.8 }}px;
+    }
+
+    .ai-scrolling-gallery__image-wrapper-{{ ai_gen_id }} {
+      height: {{ block.settings.image_height | times: 0.8 }}px;
+    }
+
+    .ai-scrolling-gallery__track-{{ ai_gen_id }} {
+      gap: {{ block.settings.image_spacing | times: 0.7 }}px;
+    }
+  }
+{% endstyle %}
+
+<scrolling-gallery-{{ ai_gen_id }}
+  class="ai-scrolling-gallery-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-scrolling-gallery__container-{{ ai_gen_id }}">
+    {% if block.settings.title != blank or block.settings.subtitle != blank %}
+      <div class="ai-scrolling-gallery__header-{{ ai_gen_id }}">
+        {% if block.settings.title != blank %}
+          <h2 class="ai-scrolling-gallery__title-{{ ai_gen_id }}">{{ block.settings.title }}</h2>
+        {% endif %}
+        {% if block.settings.subtitle != blank %}
+          <p class="ai-scrolling-gallery__subtitle-{{ ai_gen_id }}">{{ block.settings.subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-scrolling-gallery__scroll-container-{{ ai_gen_id }}" data-scroll-container>
+      <div class="ai-scrolling-gallery__track-{{ ai_gen_id }}">
+        {% for i in (1..8) %}
+          {% liquid
+            assign image_key = 'image_' | append: i
+            assign caption_title_key = 'caption_title_' | append: i
+            assign caption_text_key = 'caption_text_' | append: i
+            
+            assign image = block.settings[image_key]
+            assign caption_title = block.settings[caption_title_key]
+            assign caption_text = block.settings[caption_text_key]
+          %}
+
+          {% if image != blank or caption_title != blank or caption_text != blank %}
+            <div class="ai-scrolling-gallery__item-{{ ai_gen_id }}">
+              <div class="ai-scrolling-gallery__image-wrapper-{{ ai_gen_id }}">
+                {% if image %}
+                  <img
+                    src="{{ image | image_url: width: 600 }}"
+                    alt="{{ image.alt | escape }}"
+                    class="ai-scrolling-gallery__image-{{ ai_gen_id }}"loading="lazy"
+                    width="{{ block.settings.image_width }}"
+                    height="{{ block.settings.image_height }}"
+                  >
+                {% else %}
+                  <div class="ai-scrolling-gallery__image-placeholder-{{ ai_gen_id }}">
+                    {{ 'image' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+              </div>
+
+              {% if caption_title != blank or caption_text != blank %}
+                <div class="ai-scrolling-gallery__caption-{{ ai_gen_id }}">
+                  {% if caption_title != blank %}
+                    <h3 class="ai-scrolling-gallery__caption-title-{{ ai_gen_id }}">{{ caption_title }}</h3>
+                  {% endif %}
+                  {% if caption_text != blank %}
+                    <p class="ai-scrolling-gallery__caption-text-{{ ai_gen_id }}">{{ caption_text }}</p>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if block.settings.show_controls %}
+      <div class="ai-scrolling-gallery__controls-{{ ai_gen_id }}">
+        <button
+          class="ai-scrolling-gallery__control-btn-{{ ai_gen_id }}"
+          data-scroll-left
+          aria-label="Scroll left"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+        </button>
+        <button
+          class="ai-scrolling-gallery__control-btn-{{ ai_gen_id }}"
+          data-scroll-right
+          aria-label="Scroll right"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9,18 15,12 9,6"></polyline>
+          </svg>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</scrolling-gallery-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ScrollingGallery{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.scrollContainer = this.querySelector('[data-scroll-container]');
+        this.leftBtn = this.querySelector('[data-scroll-left]');
+        this.rightBtn = this.querySelector('[data-scroll-right]');
+        
+        if (this.leftBtn && this.rightBtn) {
+          this.setupControls();
+          this.updateControlStates();
+        }
+      }
+
+      setupControls() {
+        this.leftBtn.addEventListener('click', () => {
+          this.scrollContainer.scrollBy({
+            left: -{{ block.settings.image_width | plus: block.settings.image_spacing }},
+            behavior: 'smooth'
+          });
+        });
+
+        this.rightBtn.addEventListener('click', () => {
+          this.scrollContainer.scrollBy({
+            left: {{ block.settings.image_width | plus: block.settings.image_spacing }},
+            behavior: 'smooth'
+          });
+        });
+
+        this.scrollContainer.addEventListener('scroll', () => {
+          this.updateControlStates();
+        });
+      }
+
+      updateControlStates() {
+        const { scrollLeft, scrollWidth, clientWidth } = this.scrollContainer;
+        this.leftBtn.disabled = scrollLeft <= 0;
+        this.rightBtn.disabled = scrollLeft >= scrollWidth - clientWidth - 1;
+      }
+    }
+
+    customElements.define('scrolling-gallery-{{ ai_gen_id }}', ScrollingGallery{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Scrolling image gallery",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section header"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Image Gallery"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Discover our latest collection"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "header_spacing",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Header spacing",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Gallery layout"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "min": 200,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "label": "Image width",
+      "default": 280
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 200,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "label": "Image height",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "image_spacing",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Image spacing",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shadow",
+      "label": "Show card shadow",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Caption style"
+    },
+    {
+      "type": "range",
+      "id": "caption_padding",
+      "min": 8,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "label": "Caption padding",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "caption_title_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Caption title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "caption_text_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Caption text size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_controls",
+      "label": "Show scroll controls",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "caption_color",
+      "label": "Caption color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "control_color",
+      "label": "Control button color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "control_text_color",
+      "label": "Control button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "control_hover_color",
+      "label": "Control button hover",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "caption_title_1",
+      "label": "Caption title",
+      "default": "Image Title 1"
+    },
+    {
+      "type": "textarea",
+      "id": "caption_text_1",
+      "label": "Caption text",
+      "default": "Beautiful image description goes here"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "caption_title_2",
+      "label": "Caption title",
+      "default": "Image Title 2"
+    },
+    {
+      "type": "textarea",
+      "id": "caption_text_2",
+      "label": "Caption text",
+      "default": "Beautiful image description goes here"
+    },
+    {
+      "type": "header",
+      "content": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "caption_title_3",
+      "label": "Caption title",
+      "default": "Image Title 3"
+    },
+    {
+      "type": "textarea",
+      "id": "caption_text_3",
+      "label": "Caption text",
+      "default": "Beautiful image description goes here"
+    },
+    {
+      "type": "header",
+      "content": "Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "caption_title_4",
+      "label": "Caption title",
+      "default": "Image Title 4"
+    },
+    {
+      "type": "textarea",
+      "id": "caption_text_4",
+      "label": "Caption text",
+      "default": "Beautiful image description goes here"
+    },
+    {
+      "type": "header",
+      "content": "Image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "caption_title_5",
+      "label": "Caption title"
+    },
+    {
+      "type": "textarea",
+      "id": "caption_text_5",
+      "label": "Caption text"
+    },
+    {
+      "type": "header",
+      "content": "Image 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "caption_title_6",
+      "label": "Caption title"
+    },
+    {
+      "type": "textarea",
+      "id": "caption_text_6",
+      "label": "Caption text"
+    },
+    {
+      "type": "header",
+      "content": "Image 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "caption_title_7",
+      "label": "Caption title"
+    },
+    {
+      "type": "textarea",
+      "id": "caption_text_7",
+      "label": "Caption text"
+    },
+    {
+      "type": "header",
+      "content": "Image 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "caption_title_8",
+      "label": "Caption title"
+    },
+    {
+      "type": "textarea",
+      "id": "caption_text_8",
+      "label": "Caption text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scrolling image gallery"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

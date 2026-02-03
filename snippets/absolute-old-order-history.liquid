@@ -1,0 +1,106 @@
+<main>
+
+
+			{%- unless customer.metafields.absolute.account_type == 'Viewer' or customer.metafields.absolute.account_type == 'Member' -%}
+
+			<h2 class="heading-size--xsmall gutter-bottom--small">{{ 'customers.account_page.subtitle' | t }}</h2>
+				
+			{% paginate customer.orders by 7 %}
+
+				{% if customer.orders.size != 0 %}
+
+					<div class="account-table account-table-orders">
+						<div class="thead">
+							<div class="tr orders">
+								<span class="th">{{ 'customers.account_page.orders_table.order' | t }}</span>
+								<span class="th">{{ 'customers.account_page.orders_table.date' | t }}</span>
+							{%- comment -%}	<span class="th">{{ 'customers.account_page.orders_table.payment_status' | t }}</span>
+								<span class="th">{{ 'customers.account_page.orders_table.fulfillment_status' | t }}</span> {%- endcomment -%}
+								<span class="th text-align--right">{{ 'customers.account_page.orders_table.total' | t }}</span>
+							</div>
+						</div>
+						<div class="tbody">
+							{% for order in customer.orders %}
+
+
+							{%- assign isAnOldStyleOrder = false -%}
+							{%- assign orderNumber = order.name | remove: '#' | plus: 0 -%}
+							{%- if orderNumber < 16347 -%}
+								{%- assign isAnOldStyleOrder = true -%}
+							{%- endif -%}
+
+								<div class="tr orders">
+									<div class="td">
+										<span class="label">{{ 'customers.account_page.orders_table.order' | t }}</span>
+										<span>{{ order.name | link_to: order.customer_url }}</span>
+									</div>
+									<div class="td">
+										<span class="label hideForMobile">{{ 'customers.account_page.orders_table.date' | t }}</span>
+										<span>{{ order.created_at | date: "%b %d, %Y" }}</span>
+									</div>
+							{%- comment -%}			<div class="td">
+										<span class="label">{{ 'customers.account_page.orders_table.payment_status' | t }}</span>
+										<span>{{ order.financial_status_label }}</span>
+									</div>
+									<div class="td">
+										<span class="label">{{ 'customers.account_page.orders_table.fulfillment_status' | t }}</span>
+										{{ order.fulfillment_status_label }}</span>
+									</div>
+
+{%- endcomment -%}	
+
+									{%- comment -%}<!-- look through the items and see if they were cash purchases /-->{%- endcomment -%}
+									{%- assign hasCashItem = false -%}
+									{%- for thisOrderLineItem in order.line_items -%}
+										{%- if thisOrderLineItem.product.tags contains 'add_tokens' -%}
+											{%- assign hasCashItem = true -%}
+										
+										{%- endif -%}
+									{%- endfor -%}
+									<div class="td hideForMobile text-align--right{% if hasCashItem or isAnOldStyleOrder %} td--button{% endif %}">
+										<span class="label">{{ 'customers.account_page.orders_table.total' | t }}</span>
+
+
+										{%- if hasCashItem or isAnOldStyleOrder -%}
+										<span>{{ order.total_price | money }}</span>
+										{% render 'wizard-app-invoices', order: order %}
+                  
+                    
+
+										{%- else -%}
+										
+										{%- assign tokenCost = 0 -%}
+										 {% for line_item in order.line_items %}
+										 {%- unless line_item.product.tags contains 'add_tokens' -%}
+										  {%- assign tokenCost = tokenCost | plus: line_item.variant.metafields.absolute.token_cost -%}
+										 {%- endunless -%}
+										 {%- endfor -%}
+											{%- assign tokenCost = tokenCost | times: 100 -%}
+						                    {% render 'token-price', price: tokenCost %}
+						  					
+
+										
+										{%- endif -%}
+									</div>
+									<div class="td mobile-cta">
+										<a href="{{  order.customer_url }}" class="button button--outline button--regular" >View Order</a>
+									</div>
+								</div>
+							{% endfor %}
+						</div>
+						
+					</div>
+
+				{% else %}
+
+					<p>{{ 'customers.account_page.no_orders_message' | t }}</p>
+
+				{% endif %}		
+			
+				{% if paginate.pages > 1 %}
+					{% render 'pagination', paginate: paginate %}
+				{% endif %}
+
+			{% endpaginate %}
+			{% endunless %}
+		</main>

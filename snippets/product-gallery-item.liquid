@@ -1,0 +1,45 @@
+{%- assign product_variant = product.selected_or_first_available_variant -%}
+
+<div id="product-item-{{ product.id }}" class="product-item" data-js-product-item>
+  <a class="product-item__title" href="{{ product.url }}" title="{{ product.title | escape }}">
+    <img src="{{ product.featured_image | img_url: '500x500' }}" alt="{{ product.title }}" />
+  </a>
+</div>
+
+<style>
+  /* Default styles for smaller screens */
+  .collection-gallery .product-item {
+    width: 100%;
+    max-width: 300px; /* Default width for smaller screens */
+    aspect-ratio: 4 / 3; /* Maintain 4:3 aspect ratio */
+    overflow: hidden;
+  }
+
+  .collection-gallery .product-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensure images fill the container without distortion */
+  }
+
+  /* Adjusted size for desktop */
+  @media (min-width: 1024px) {
+    .collection-gallery .product-item {
+      width: 408px; /* 10% smaller than 453px */
+      height: 306px; /* 10% smaller than 340px */
+      max-width: none; /* Remove max-width restriction */
+    }
+
+    .collection-gallery .product-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+</style>
+
+
+
+
+
+
+

@@ -1,0 +1,89 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:sections.refactor_words.labels.footer_group",
+  "sections": {
+    "bestsellers_Ye7AzA": {
+      "type": "bestsellers",
+      "blocks": {
+        "price_7gHNBT": {
+          "type": "price",
+          "settings": {}
+        },
+        "title_KjwFMK": {
+          "type": "title",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "price_7gHNBT",
+        "title_KjwFMK"
+      ],
+      "disabled": true,
+      "name": "Best Sellers of Same Type",
+      "settings": {
+        "heading": "Designer favourites this week",
+        "subheading": "",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "show_view_all": true,
+        "layout": "grid-4 grid-portable-3 grid-lap-2 grid-tiny-1",
+        "products_number": 4,
+        "gutter_decrease": false,
+        "seo_h_tag": "h2"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "8d1e886f-3742-49a3-a7fb-2512e3c8fec6": {
+          "type": "text",
+          "settings": {
+            "title": "About Visune",
+            "image_heading_size": 40,
+            "content": "<p>Visune provides professional 3D assets to support designers with digital product renderings. Our offering includes ready-to-render interior and studio scenes, and drag-and-drop material and decorative resources. </p><p>Our team of 3D Artists are all trained designers who specialise in product visualisation. We aim to enhance the quality and efficiency of product visualisation industry-wide. </p>",
+            "show_social_icons": true
+          }
+        },
+        "menu": {
+          "type": "menu",
+          "settings": {
+            "title": "Quick Links",
+            "menu": "footer",
+            "menu_target": false,
+            "menu_style": true
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Newsletter"
+          }
+        }
+      },
+      "block_order": [
+        "8d1e886f-3742-49a3-a7fb-2512e3c8fec6",
+        "menu",
+        "newsletter"
+      ],
+      "settings": {
+        "layout": "grid-3 grid-lap-1",
+        "show_locale_selector": false,
+        "show_country_selector": false,
+        "seo_h_tag": "h2"
+      }
+    }
+  },
+  "order": [
+    "bestsellers_Ye7AzA",
+    "footer"
+  ]
+}

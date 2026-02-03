@@ -1,0 +1,427 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "9accd3a0-8e66-45cc-b806-a34e962a537d": {
+      "type": "slideshow",
+      "blocks": {
+        "a32ea60b-dbd7-4d1e-91c2-83f0125c6d4d": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "visible": "all",
+            "caption": "Limited time deal",
+            "title": "3 for 2 on KeyShot scenes",
+            "content": "",
+            "link": "https://visune.io/collections/scenes?sort_by=created-descending",
+            "button_label": "Explore our scenes",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "image_wRp798": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "visible": "all",
+            "caption": "Limited time deal",
+            "title": "3 for 2 on KeyShot scenes",
+            "content": "",
+            "link": "https://visune.io/collections/scenes?sort_by=created-descending",
+            "button_label": "Explore our scenes",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "8f96dfa6-012c-4757-a04a-96bb4fd501d0": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "visible": "all",
+            "caption": "Our newest collaboration is live",
+            "title": "The Dan Valentine Collection",
+            "content": "",
+            "link": "shopify://collections/the-dan-valentine-collection",
+            "button_label": "Learn more",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "c136c07f-b1f4-4a91-b84d-d7465f155190": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "visible": "all",
+            "caption": "Our latest KeyShot materials bundle",
+            "title": "Packaging Materials for KeyShot",
+            "content": "",
+            "link": "shopify://products/packaging-pack",
+            "button_label": "Shop Pack",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "template--16768939557109__9accd3a0-8e66-45cc-b806-a34e962a537d-1687360033875d0b48-0": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "visible": "all",
+            "caption": "Our most detailed resources yet",
+            "title": "Exterior Scenes for KeyShot",
+            "content": "",
+            "link": "shopify://collections/exterior",
+            "button_label": "Shop Exteriors",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "template--16768939557109__9accd3a0-8e66-45cc-b806-a34e962a537d-1687360033875d0b48-1": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "visible": "all",
+            "caption": "Visualise your products in situ",
+            "title": "Visune KeyShot interiors",
+            "content": "",
+            "link": "shopify://collections/interior",
+            "button_label": "Shop Interiors",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "a32ea60b-dbd7-4d1e-91c2-83f0125c6d4d",
+        "image_wRp798",
+        "8f96dfa6-012c-4757-a04a-96bb4fd501d0",
+        "c136c07f-b1f4-4a91-b84d-d7465f155190",
+        "template--16768939557109__9accd3a0-8e66-45cc-b806-a34e962a537d-1687360033875d0b48-0",
+        "template--16768939557109__9accd3a0-8e66-45cc-b806-a34e962a537d-1687360033875d0b48-1"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "* {font-family: \"Saans\", sans-serif !important;}"
+      ],
+      "settings": {
+        "enable_frosted_glass": true,
+        "frosted_blur": 8,
+        "frosted_line_width": 2,
+        "desktop_height": "100vh",
+        "mobile_height": "80vh",
+        "is_fullwidth": true,
+        "alignment": "horizontal-left align-content--vertical-bottom",
+        "caption_size": "text-size--larger",
+        "title_size": "heading-size--regular",
+        "spacing": 18,
+        "width": "100%",
+        "button_style": "solid",
+        "remove_margin": false
+      }
+    },
+    "1662457498c47086cb": {
+      "type": "rich-text",
+      "blocks": {
+        "html_NJBdVR": {
+          "type": "html",
+          "settings": {
+            "svg_icon": "<svg id=\"a\" data-name=\"Layer_1\" xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 400 400\">\n  <defs>\n    <style>\n      .b {\n        fill: #fff;\n      }\n    </style>\n  </defs>\n  <path class=\"b\" d=\"M123.33,276.42c0,17.16-5.67,32.99-15.23,45.73-37.04-27.82-60.99-72.11-61-122,42.1.02,76.23,34.16,76.23,76.27ZM275.86,123.88c0-41.08-32.48-74.55-73.15-76.19-1.04-.02-2.07-.04-3.12-.04-84.22,0-152.49,68.27-152.49,152.49h152.49c42.12,0,76.27-34.15,76.27-76.27ZM291.09,78.15c-9.56,12.74-15.23,28.58-15.23,45.73,0,42.11,34.12,76.24,76.23,76.27,0-49.89-23.96-94.18-61-122ZM123.33,276.42c0,41.08,32.48,74.55,73.15,76.19,1.04.02,2.07.04,3.12.04,84.22,0,152.49-68.27,152.49-152.49h-152.49c-42.12,0-76.27,34.15-76.27,76.27ZM197.04,391.26c-105.63-1.64-189.93-88.59-188.29-194.22C10.38,91.41,97.34,7.11,202.96,8.74c105.63,1.64,189.93,88.59,188.29,194.22-1.64,105.63-88.59,189.93-194.22,188.29ZM197.34,371.42c45.79.71,89.11-16.45,121.99-48.33,32.88-31.88,51.38-74.65,52.09-120.43.71-45.79-16.45-89.11-48.33-121.99-31.87-32.88-74.65-51.38-120.43-52.09-45.79-.71-89.11,16.45-121.99,48.33-32.88,31.87-51.38,74.65-52.09,120.43-.71,45.79,16.45,89.11,48.33,121.99,31.88,32.88,74.65,51.38,120.43,52.09Z\"></path>\n</svg>",
+            "svg_colour": "#ffffff",
+            "svg_width": 66,
+            "svg_height": 100
+          }
+        },
+        "166245749775e9bb81-0": {
+          "type": "title",
+          "settings": {
+            "title": "Add another dimension to your visualisation workflow with the ultimate resource library for designers.",
+            "title_size": "heading-size--small",
+            "seo_h_tag": "h2"
+          }
+        },
+        "166245749775e9bb81-2": {
+          "type": "button",
+          "settings": {
+            "button_label": "Subscribe and save",
+            "link": "#unit-summary",
+            "button_style": "outline"
+          }
+        },
+        "text_8gq8hr": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Don't want to subscribe? <a href=\"#unit-summary\" title=\"#unit-summary\"><strong>Purchase one-off Units</strong></a></p>",
+            "text_size": "regular",
+            "onclickevent": "toggleOneTime"
+          }
+        }
+      },
+      "block_order": [
+        "html_NJBdVR",
+        "166245749775e9bb81-0",
+        "166245749775e9bb81-2",
+        "text_8gq8hr"
+      ],
+      "custom_css": [
+        ".button {background: rgba( 255, 255, 255, 0 ); /* Semi-transparent background for glass effect */ backdrop-filter: blur(10px); /* Apply 10px blur filter */ -webkit-backdrop-filter: blur(10px); /* Safari support */}"
+      ],
+      "settings": {
+        "image_position": "top no-image",
+        "height": "regular",
+        "image_crop": false,
+        "is_fullwidth": false,
+        "text_alignment": "horizontal-center",
+        "spacing": 38,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": false,
+        "remove_bottom_margin": false,
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "collection_gallery_YCnHBc": {
+      "type": "collection-gallery",
+      "settings": {
+        "is_fullwidth": true,
+        "heading": "",
+        "subheading": "",
+        "seo_h_tag": "h2",
+        "collection": "asset-grid",
+        "pause_on_hover": true,
+        "gutter_decrease": false,
+        "color_background_main": "#000000",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_rRWYff": {
+      "type": "rich-text",
+      "blocks": {
+        "title_kUTcef": {
+          "type": "title",
+          "settings": {
+            "title": "A vast collection of 3D resources, meticulously crafted by designers, for designers.",
+            "title_size": "heading-size--small",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_TqAkMU": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our resources are there to accelerate your workflow and help you create the renders your designs deserve. Whether that's CMF exploration for a client project or photo-realistic in situ renders for product marketing, we're here to support you.<br/><br/>We use our experience as industrial and furniture designers alongside years operating as a visualisation agency to create professional, user-friendly, resources. We're in constant communication with our community, using their feedback to influence everything from the software we support to the product categories we offer. </p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        }
+      },
+      "block_order": [
+        "title_kUTcef",
+        "text_TqAkMU"
+      ],
+      "settings": {
+        "image_position": "top no-image",
+        "height": "small",
+        "image_crop": false,
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-center",
+        "spacing": 24,
+        "color_background_main": "#000000",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": false,
+        "gutter_decrease": true,
+        "remove_margin": true,
+        "remove_bottom_margin": false,
+        "padding_top": 36,
+        "padding_bottom": 56
+      }
+    },
+    "inline_video_qDBM7N": {
+      "type": "Inline_Video",
+      "settings": {
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/11160bb9d0da4946bc9153097b359efe.mp4",
+        "mobile_video_url": "https://cdn.shopify.com/videos/c/o/v/affb93961695465db3b755798a961374.mp4",
+        "thumbnail": "shopify://shop_images/Visune_Video_Thumbnail_TOFU_Evergreen_Landscape.jpg",
+        "mobile_thumbnail": "shopify://shop_images/Visune_Video_Thumbnail_TOFU_Evergreen_Portrait.jpg",
+        "is_fullwidth": false,
+        "background": "",
+        "gutter_decrease": false,
+        "remove_margin": true,
+        "remove_bottom_margin": false,
+        "padding_top": 44,
+        "padding_bottom": 38
+      }
+    },
+    "absolute_subscribe_tiers_ammw43": {
+      "type": "absolute-subscribe-tiers",
+      "settings": {
+        "jumplink-target": "unit-summary",
+        "show_subscriptions": true,
+        "is_single_card": false,
+        "dark_bg": true,
+        "dark_cards": false,
+        "hide_features": false,
+        "heading": "Units",
+        "content": "",
+        "under_content": "<p>Individual licenses are suitable for students, freelancers, and organisations where there is only one Software (e.g. KeyShot, Blender) user. For organisations where there is more than one Software user, or annual revenue &gt;£2m, you must select Enterprise.</p><p>All Assets can be used for commercial and non-commercial purposes. However, only Enterprise licenses permit using Assets to create visuals for e-commerce, packaging, retail displays, paid advertising and marketing collateral.</p><p>Learn more on our <a href=\"/pages/license\" target=\"_blank\" title=\"Licensing\">License page</a> or see our full <a href=\"/policies/terms-of-service\" target=\"_blank\" title=\"Terms of Service\">Terms & Conditions</a>.</p>",
+        "add_custom": true,
+        "custom_heading": "Custom",
+        "custom_content": "<p>If you require a custom Enterprise plan, please email us for a quote.</p>",
+        "custom_button_link": "mailto:sales@visune.io",
+        "custom_button_text": "Contact Sales",
+        "heading_tag": "h2",
+        "video": "shopify://files/videos/20281028_Visune_Pillars_Sequence_Stabalised.mp4",
+        "color_background": "rgba(0,0,0,0)",
+        "color_text": "rgba(0,0,0,0)",
+        "padding_top": 42,
+        "padding_bottom": 38
+      }
+    },
+    "absolute_subscribe_grid_RijEaJ": {
+      "type": "absolute-subscribe-grid",
+      "settings": {
+        "dark_bg": false,
+        "heading": "",
+        "content": "<h2>Find the perfect <br/>plan for you</h2>",
+        "heading_tag": "h2",
+        "color_background": "rgba(0,0,0,0)",
+        "color_text": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 44
+      }
+    },
+    "16644327731b38e13b": {
+      "type": "testimonials",
+      "blocks": {
+        "fed47e56-3bc9-450a-99c7-bab328520049": {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "James Melia",
+            "author_title": "Creative Director, Blond",
+            "quote": "<p>Visune's assets allow the team to contextualise their designs with ease and efficiency. We would highly recommend to freelance industrial designers, studios and art directors working in Keyshot. <br/><br/></p>"
+          }
+        },
+        "testimonial_VGU9EH": {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "Mark Reilly",
+            "author_title": "Creative Director, Beta Design Office",
+            "quote": "<p>Visune scenes and assets have been extremely valuable to our process at beta. It saves time and cost which allows us to work more efficiently and to a higher standard.<br/><br/></p>"
+          }
+        },
+        "testimonial_NpCNpm": {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "Steve Purvey",
+            "author_title": "Senior Industrial Designer, Kenwood",
+            "quote": "<p>The Keyshot scenes from Visune have proved invaluable in improving our team's workflow. Creating engaging assets is made easy, captures the attention of our internal stakeholders and most of all, frees up our time to focus on what matters.<br/></p>"
+          }
+        },
+        "testimonial_nBfKkK": {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "Alex D'Souza",
+            "author_title": "Independent Designer",
+            "quote": "<p>Visune's diverse product range lets me adapt quickly to different projects. I employ complete scenes to save time and budget, while pushing the boundaries with advanced materials and assets.<br/><br/></p>"
+          }
+        },
+        "testimonial_z9Awzp": {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "McKay Nilson",
+            "author_title": "Industrial Designer, Smart Design",
+            "quote": "<p>Visune’s assets allow us to create more impactful images in less time. This translates into better storytelling, increased client understanding, and confident buy-in from stakeholders which are all fundamental to the business of design and make the investment worthwhile.<strong> </strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "fed47e56-3bc9-450a-99c7-bab328520049",
+        "testimonial_VGU9EH",
+        "testimonial_NpCNpm",
+        "testimonial_nBfKkK",
+        "testimonial_z9Awzp"
+      ],
+      "settings": {
+        "heading": "We support professionals",
+        "subheading": "Here’s what they have to say",
+        "section_heading_size": "text-size--large",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "layout_mode": "slider",
+        "content_alignment": "left",
+        "color_background_container": "#000000",
+        "color_text_container": "#ffffff",
+        "color_background_main": "#000000",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "#ffffff",
+        "border_radius": 30,
+        "color_hide_borders": false,
+        "gutter_decrease": false,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "seo_h_tag": "h2"
+      }
+    },
+    "absolute_subscribe_tiers_pXQRyp": {
+      "type": "absolute-subscribe-tiers",
+      "disabled": true,
+      "custom_css": [
+        "* {color: #fff;}"
+      ],
+      "settings": {
+        "jumplink-target": "",
+        "show_subscriptions": false,
+        "is_single_card": true,
+        "dark_bg": false,
+        "dark_cards": true,
+        "hide_features": true,
+        "heading": "",
+        "content": "<h2>Don’t want to subscribe?</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>",
+        "under_content": "",
+        "add_custom": false,
+        "custom_heading": "",
+        "custom_content": "",
+        "custom_button_link": "",
+        "custom_button_text": "",
+        "heading_tag": "h2",
+        "color_background": "#ffffff",
+        "color_text": "#000000",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "9accd3a0-8e66-45cc-b806-a34e962a537d",
+    "1662457498c47086cb",
+    "collection_gallery_YCnHBc",
+    "rich_text_rRWYff",
+    "inline_video_qDBM7N",
+    "absolute_subscribe_tiers_ammw43",
+    "absolute_subscribe_grid_RijEaJ",
+    "16644327731b38e13b",
+    "absolute_subscribe_tiers_pXQRyp"
+  ]
+}

@@ -1,0 +1,29 @@
+
+{%- comment -%}<!-- customer should only directly go to checkout with subscription or top up - never see them in the cart /-->{%- endcomment -%}
+{%- assign needToClearCart = false -%}
+{%- unless template.name == 'login' or template.name == 'register' or template.suffix == 'process-login' -%}
+  {%- unless cart.empty? -%}
+    {%- for cartItem in cart.items -%}
+      {%- if cartItem.product.template_suffix == "subscription" -%}
+        {%- assign needToClearCart = true -%} 
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+{%- endunless -%}
+
+{%- if needToClearCart -%}
+  <script>
+    fetch(window.Shopify.routes.root + 'cart/clear.js', {
+      method: 'POST'
+    })
+    .then(response => response.json())
+    .then(response => {
+    })
+    .catch(e => {
+      console.log(e);
+    })
+    .finally(() => {
+      window.location = '/';
+    });
+  </script>
+{%- endif -%}

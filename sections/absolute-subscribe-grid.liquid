@@ -1,0 +1,280 @@
+{%- unless settings.subscription_product == blank -%}
+
+{%- style -%}
+
+    {%- if section.settings.video.sources != blank -%}
+        #shopify-section-{{ section.id }} {
+            z-index: 0;
+        }
+    {%- endif -%}
+
+  #shopify-section-{{ section.id }} .subscription-wrapper {
+    padding-top: {{ section.settings.padding_top | times: 0.50 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.50 | round: 0 }}px;
+  }
+
+  #shopify-section-{{ section.id }} .subscription-background * {
+    color: {{ section.settings.color_text }};
+  }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .subscription-wrapper {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+    {%- if section.settings.image != blank -%}
+        #shopify-section-{{ section.id }} .subscription-background {
+            background: url({{section.settings.image | image_url}}) top left no-repeat;
+            background-size: cover;
+        }
+    {%- else -%}
+        #shopify-section-{{ section.id }} .subscription-background {
+            background: {{section.settings.color_background}};
+        }
+    {%- endif -%}
+{%- endstyle -%}
+
+<div class="subscription-wrapper subscription-background {% if section.settings.dark_bg %}dark-bg{% endif %}">
+   {%- if section.settings.video.sources != blank -%}
+   <video autoplay muted loop class="background-video">
+      {%- for source in section.settings.video.sources -%}
+      {%- if source.mime_type == "video/mp4" -%}
+      <source src="{{ source.url }}" type="{{ source.mime_type }}">
+      {%- endif -%}
+      {%- endfor -%}
+   </video>
+   {%- endif -%}
+   <div class="container--large">
+
+      {%- if section.settings.heading -%}
+      <{{ section.settings.heading_tag }} class="heading">{{ section.settings.heading }}</{{ section.settings.heading_tag }}>
+      {%- endif -%}
+
+      {%- if section.settings.content -%}
+        <div class="heading">
+            {{ section.settings.content }}
+        </div>
+      {%- endif -%}
+
+        {% capture tick %}
+          <img src="{{ 'list-tick.png' | asset_url }}" alt="included" class="tick">
+        {% endcapture %}
+
+       <div class="subscription-grid-scroller">
+           <div class="subscription-grid">
+               <div class="column left">
+                   <div></div>
+                   <div><p>{{ 'subscription_grid.price_monthly' | t }}</p></div>
+                   <div><p>{{ 'subscription_grid.price_yearly' | t }}</p></div>
+                   <div><p>{{ 'subscription_grid.units' | t }}</p></div>
+                   {%- comment -%}<!--<div><p>{{ 'subscription_grid.discount' | t }}</p></div>/-->{%- endcomment -%}
+                   <div><p>{{ 'subscription_grid.unit_rollover' | t }}</p></div>
+                   <div><p>{{ 'subscription_grid.exclusive_resources' | t }}</p></div>
+                   <div><p>{{ 'subscription_grid.monthly_gift' | t }}</p></div>
+                   <div><p>{{ 'subscription_grid.live_chat' | t }}</p></div>
+                   <div><p>{{ 'subscription_grid.multi_user' | t }}</p></div>
+               </div>
+
+
+
+               <div class="column">
+                <div><p>{{ 'subscription_grid.tier_free' | t }}</p></div>
+                <div>-</div>
+                <div>-</div>
+                <div>0</div>
+                <div>{{ tick }}</div>
+                <div>-</div>
+                <div>-</div>
+                <div>-</div>
+                <div>-</div>
+              </div>
+
+               {%- assign columnsAdded = '|||' -%}
+              {%- for variant in settings.subscription_product.variants -%}
+              {%- assign thisColumnTitle = variant.title | split: ' / ' | first | strip -%}
+              {%- assign thisColumnTitleCheck = thisColumnTitle | append: '|||' | prepend: '|||' -%}
+              {%- unless columnsAdded contains thisColumnTitleCheck -%}
+              {%- assign columnsAdded = columnsAdded | append: thisColumnTitle | append: '|||' -%}
+               <div class="column {% if variant.metafields.absolute.popular.value == true %}most-popular-col{% endif %}">
+                   {%- if variant.metafields.absolute.popular.value == true -%}
+                         <span class="most-popular">
+                            <p>Most Popular</p>
+                         </span>
+                     {%- endif -%}
+                   <div><p>{{thisColumnTitle}}</p></div>
+                   <div>
+                    {%- assign foundAnEntry = false -%}
+                    {% for allocation in variant.selling_plan_allocations %}
+                        {% if allocation.selling_plan.name contains 'Month' %}
+                       <p>
+
+                          {% if variant.title == "Enterprise / Annual" %}
+                              -
+                          {% else %}
+
+                             {% if allocation.per_delivery_price == "0.00" %}
+                                  Free
+                             {% elsif allocation.per_delivery_price %}
+                                  {{ allocation.per_delivery_price | money | remove: '.00' }}/mo.
+                             {% else %}
+                                  -
+                             {% endif %}
+                           {% endif %}
+                       </p>
+                       {%- assign foundAnEntry = true -%}
+                       {% endif %}
+                    {% endfor %}
+                    {% unless foundAnEntry %}-{% endunless %}
+                    </div>
+                    <div>
+                      {%- for inner_variant in settings.subscription_product.variants -%}
+                      {%- assign thisInnerColumnTitle = inner_variant.title | split: ' / ' | first | strip -%}
+                      {% if thisInnerColumnTitle == thisColumnTitle %}
+                    {% for allocation in inner_variant.selling_plan_allocations %}
+                
+                        {% if allocation.selling_plan.name contains 'Annual' %}
+                       <p>
+
+
+
+                           {% if allocation.per_delivery_price == "0.00" %}
+                                Free
+                           {% elsif allocation.per_delivery_price %}
+                            
+                                {{ allocation.per_delivery_price | money | remove: '.00' }}/yr.
+                           {% else %}
+                                -
+                           {% endif %}
+                       </p>
+                       {% endif %}
+                    {% endfor %}
+                    {% endif %}
+                    {% endfor %}
+                    </div>
+
+                    <div><p>{{ variant.metafields.absolute.tokens_granted }}</p></div>
+                    {%- comment -%}<!--<div><p>10%</p></div>/-->{%- endcomment -%}
+                    <div>{{ tick }}</div>
+                    <div>{{ tick }}</div>
+                    <div>{%- unless variant.title contains 'Lite' -%}{{ tick }}{%- else -%}-{%- endunless -%}</div>
+                    <div>{%- if variant.title contains 'Pro' or variant.title contains 'Enterprise' -%}{{ tick }}{%- else -%}-{%- endif -%}</div>
+                    <div>{%- if variant.title contains 'Enterprise' -%}{{ tick }}{%- else -%}-{%- endif -%}</div>
+               </div>
+               {%- endunless -%}
+              {%- endfor -%}
+           </div>
+        </div>
+    </div>
+</div>
+
+{%- endunless -%}
+
+
+{% schema %}
+  {
+    "name": "Subscription grid",
+    "settings": [
+     {
+        "type": "checkbox",
+        "id": "dark_bg",
+        "label": "Dark Background?",
+        "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading Tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ],
+      "default": "h2"
+    },
+      {
+        "type": "header",
+        "content": "Background"
+      },
+      {
+          "id": "image",
+          "type": "image_picker",
+          "label": "Image Background"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video Background"
+        },
+        {
+          "type": "color",
+          "id": "color_background",
+          "label": "Background Colour",
+          "default": "rgba(0,0,0,0)"
+        },
+        {
+          "type": "color",
+          "id": "color_text",
+          "label": "Text Colour",
+          "default": "rgba(0,0,0,0)"
+        },
+        {
+        "type": "header",
+        "content": "t:sections.bundle-extra-words.sections.headings.gutter.label"
+      },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 100
+    }
+      
+    ],
+    "blocks": [
+      
+    ],
+    "presets": [
+      {
+        "name": "Subscription grid",
+        "blocks": [
+         
+        ]
+      }
+    ]
+  }
+{% endschema %}

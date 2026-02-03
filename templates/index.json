@@ -1,0 +1,816 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_VCBUEi": {
+      "type": "slideshow",
+      "blocks": {
+        "image_bxJNab": {
+          "type": "image",
+          "settings": {
+            "visible": "all",
+            "image": "shopify://shop_images/Osterbro_Townhouse_Website_Banner.jpg",
+            "caption": "Take your scenes to the heart of Copenhagen",
+            "title": "New Interior: Østerbro Townhouse",
+            "content": "",
+            "link": "https://visune.io/collections/interior/products/osterbro-townhouse",
+            "button_label": "Explore the scene",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "image_zDHqiT": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "visible": "all",
+            "image": "shopify://shop_images/Automotive_Gen2_Website_Banner_2.jpg",
+            "caption": "New styles, new scenes. A customer favourite, updated for 2025.",
+            "title": "Automotive Studio Collection (Gen2) Now Available",
+            "content": "",
+            "link": "shopify://collections/automotive-studio-collection-gen2",
+            "button_label": "Shop now",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "image_Gfe6bi": {
+          "type": "image",
+          "settings": {
+            "visible": "all",
+            "image": "shopify://shop_images/Visune_-_Essential_Studio_Collection_Banner.jpg",
+            "caption": "What should you buy first?",
+            "title": "Our recommended KeyShot resources for industrial designers",
+            "content": "",
+            "link": "shopify://collections/top-picks-for-industrial-designers",
+            "button_label": "Browse the resources",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "image_RRQ9r7": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "visible": "all",
+            "image": "shopify://shop_images/Automotive_Gen2_Website_Banner.jpg",
+            "caption": "New styles, new scenes. A customer favourite, updated for 2025.",
+            "title": "Automotive Studio Collection (Gen2) Now Available",
+            "content": "",
+            "link": "shopify://collections/automotive-studio-collection-gen2",
+            "button_label": "Shop now",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "video_GfJFfF": {
+          "type": "video",
+          "disabled": true,
+          "settings": {
+            "visible": "guest",
+            "video": "shopify://files/videos/20281028_Visune_Pillars_Sequence_Stabalised.mp4",
+            "image": "shopify://shop_images/Visune_Pillars_2.png",
+            "caption": "",
+            "title": "Visualisation Resources. <br>\nBy Designers, for designers",
+            "content": "<p>Join thousands of designers and get access to the ultimate resource library. </p>",
+            "link": "shopify://pages/subscription",
+            "button_label": "Subscribe & save",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        },
+        "video_ddBJdk": {
+          "type": "video",
+          "disabled": true,
+          "settings": {
+            "visible": "all",
+            "video": "shopify://files/videos/Visune X James Wolf - Showreel.mp4",
+            "image": "shopify://shop_images/VisuneXJamesWolf-BendStudio_STU117__Beige_ee3dad6d-3b12-44f3-93ad-01b993708895.jpg",
+            "caption": "Animated Resources have landed",
+            "title": "New Collaboration: Visune X James Wolf",
+            "content": "",
+            "link": "shopify://collections/the-james-wolf-collection",
+            "button_label": "Explore the collection",
+            "color_background_main": "rgba(0,0,0,0)",
+            "color_text_main": "#ffffff",
+            "seo_h_tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "image_bxJNab",
+        "image_zDHqiT",
+        "image_Gfe6bi",
+        "image_RRQ9r7",
+        "video_GfJFfF",
+        "video_ddBJdk"
+      ],
+      "settings": {
+        "enable_frosted_glass": true,
+        "frosted_blur": 15,
+        "frosted_line_width": 3,
+        "desktop_height": "95vh",
+        "mobile_height": "60vh",
+        "is_fullwidth": true,
+        "alignment": "horizontal-left align-content--vertical-bottom",
+        "caption_size": "text-size--large",
+        "title_size": "heading-size--small",
+        "spacing": 18,
+        "width": "100%",
+        "button_style": "solid",
+        "remove_margin": false
+      }
+    },
+    "1664890690ce59ddd2": {
+      "type": "promotion-cards",
+      "blocks": {
+        "1664890690c0b1684f-0": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Visune_-_Sofa_Fabrics_MAT026_-_Modern_Lakehouse_PROMO-Web_JPEG-2.jpg",
+            "caption": "",
+            "title": "Interiors",
+            "subtitle": "View your products in situ with our custom-made interior scenes. We did the hard work so you don’t have to.",
+            "button_label": "Shop interiors",
+            "button_link": "shopify://collections/interior",
+            "color_background_main": "#ede8e5",
+            "color_text_main": "#36302b",
+            "color_borders_main": "#ffffff",
+            "color_hide_borders": true,
+            "seo_h_tag": "h3"
+          }
+        },
+        "1664890690c0b1684f-2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Visune-GlassmorphicStudo_STU062_PROMODarkGreySetup3_a5bdbbfb-224c-421b-863b-3437b598b02c.jpg",
+            "caption": "",
+            "title": "Studios",
+            "subtitle": "Save time and visualise your product in our studio scenes. Made by designers who specialise in visualisation.",
+            "button_label": "Shop studios",
+            "button_link": "shopify://collections/studios",
+            "color_background_main": "#383630",
+            "color_text_main": "#ffffff",
+            "color_borders_main": "#ffffff",
+            "color_hide_borders": true,
+            "seo_h_tag": "h3"
+          }
+        },
+        "1664890690c0b1684f-1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Visune_Traditional_Kitchen_INT053__Mitsubishi_Toaster-2.jpg",
+            "caption": "",
+            "title": "Decorations",
+            "subtitle": "Complete your scenes with furnishings, products and decorative items, all ready to drag and drop into your scenes.",
+            "button_label": "Shop decorations",
+            "button_link": "shopify://collections/decorations",
+            "color_background_main": "#ede8e5",
+            "color_text_main": "#000000",
+            "color_borders_main": "#ffffff",
+            "color_hide_borders": true,
+            "seo_h_tag": "h3"
+          }
+        },
+        "11a6ba0d-ee97-49bf-8406-caf85c8658ec": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Visune_Boucle.jpg",
+            "caption": "",
+            "title": "Materials",
+            "subtitle": "Dress your products and scenes with our photo-realistic material packages, constructed using 4K textures.",
+            "button_label": "Shop materials",
+            "button_link": "shopify://collections/materials",
+            "color_background_main": "#3a4436",
+            "color_text_main": "#ffffff",
+            "color_borders_main": "#ffffff",
+            "color_hide_borders": true,
+            "seo_h_tag": "h3"
+          }
+        }
+      },
+      "block_order": [
+        "1664890690c0b1684f-0",
+        "1664890690c0b1684f-2",
+        "1664890690c0b1684f-1",
+        "11a6ba0d-ee97-49bf-8406-caf85c8658ec"
+      ],
+      "custom_css": [],
+      "settings": {
+        "heading": "Professional 3D Resources",
+        "subheading": "Everything you need to bring your designs to life",
+        "section_heading_size": "text-size--large",
+        "section_heading_layout": "section-heading--left section-heading--two-rows",
+        "cta_label": "",
+        "cta_url": "",
+        "layout": "grid-4 grid-portable-2 grid-lap-1",
+        "image_aspect_ratio": "0.83333",
+        "text_alignment": "text-align--left",
+        "caption_size": "regular",
+        "title_size": "100%",
+        "subtitle_size": "regular",
+        "spacing": 22,
+        "button_style": "outline",
+        "border_radius": 20,
+        "gutter_decrease": true,
+        "seo_h_tag": "h2"
+      }
+    },
+    "1664349396209e8e9d": {
+      "type": "collection-list",
+      "blocks": {
+        "16643493964f1b2d77-0": {
+          "type": "collection",
+          "settings": {
+            "collection": "interior"
+          }
+        },
+        "95ee35d2-e228-4c6d-9d34-fc485f6ad890": {
+          "type": "collection",
+          "settings": {
+            "collection": "studios"
+          }
+        },
+        "16643493964f1b2d77-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "decorations"
+          }
+        },
+        "80a7ed9b-b5a3-4415-a7df-6f5fbbda9c74": {
+          "type": "collection",
+          "settings": {
+            "collection": "materials"
+          }
+        },
+        "c79004ec-b617-483c-94ff-2e5f93a7b992": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": ""
+          }
+        },
+        "6ad44048-b4d2-4375-b2bf-2f0ee68073fb": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": ""
+          }
+        },
+        "402de11e-2d08-4794-bc71-4fa496ecc264": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "16643493964f1b2d77-0",
+        "95ee35d2-e228-4c6d-9d34-fc485f6ad890",
+        "16643493964f1b2d77-1",
+        "80a7ed9b-b5a3-4415-a7df-6f5fbbda9c74",
+        "c79004ec-b617-483c-94ff-2e5f93a7b992",
+        "6ad44048-b4d2-4375-b2bf-2f0ee68073fb",
+        "402de11e-2d08-4794-bc71-4fa496ecc264"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Collections",
+        "subheading": "Everything you need to bring your designs to life",
+        "section_heading_size": "text-size--large",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "show_view_all": false,
+        "style": "grid",
+        "layout": "grid-4 grid-lap-3 grid-palm-2",
+        "image_aspect_ratio": "1.33333",
+        "gutter_decrease": false,
+        "seo_h_tag": "h2"
+      }
+    },
+    "1694010504a2bdcda8": {
+      "type": "apps",
+      "settings": {
+        "full_width": false,
+        "remove_margin": false
+      }
+    },
+    "16874630943c4e6736": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "remove_margin": false
+      }
+    },
+    "1690902937077cc5ef": {
+      "type": "apps",
+      "settings": {
+        "full_width": true,
+        "remove_margin": false
+      }
+    },
+    "featured_collection_nqEV6R": {
+      "type": "featured-collection",
+      "blocks": {
+        "price_NV6gcG": {
+          "type": "price",
+          "settings": {}
+        },
+        "title_rbpcR9": {
+          "type": "title",
+          "settings": {}
+        },
+        "quick_buy_a7aqAA": {
+          "type": "quick_buy",
+          "disabled": true,
+          "settings": {
+            "show_only_available": false,
+            "variant_default": false,
+            "show_price": true,
+            "unavailable_variants": "hide"
+          }
+        }
+      },
+      "block_order": [
+        "price_NV6gcG",
+        "title_rbpcR9",
+        "quick_buy_a7aqAA"
+      ],
+      "settings": {
+        "heading": "Featured resources",
+        "subheading": "Our new and most popular resources",
+        "section_heading_size": "text-size--large",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "show_view_all": false,
+        "layout": "grid-3 grid-lap-2 grid-tiny-1",
+        "products_number": 12,
+        "collection": "featured-collection",
+        "gutter_decrease": false,
+        "seo_h_tag": "h2"
+      }
+    },
+    "multi_column_video_background_DyQqcX": {
+      "type": "Multi_Column_Video_Background",
+      "blocks": {
+        "feature_8b7zxn": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Visune_Unit_White.svg",
+            "title": "Up to 55% Discount for Individuals",
+            "description": "Save big with our offering of individual plans and get Units deposited into your account each month."
+          }
+        },
+        "feature_VTQYMA": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Exclusive.svg",
+            "title": "Subscription Exclusives",
+            "description": "Get access to the the highest quality resources, hand-picked by our team of artists specifically for subscribers."
+          }
+        },
+        "feature_M8FX3c": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/Live_Chat.svg",
+            "title": "Live Chat Support",
+            "description": "Have an issue? Keep your projects moving forward with live chat support delivered by our team of 3D artists."
+          }
+        }
+      },
+      "block_order": [
+        "feature_8b7zxn",
+        "feature_VTQYMA",
+        "feature_M8FX3c"
+      ],
+      "settings": {
+        "section_width": "wide",
+        "padding_top": 88,
+        "padding_bottom": 40,
+        "padding_horizontal": 0,
+        "heading": "Subscribe and Save",
+        "button_label": "Learn More",
+        "button_link": "shopify://pages/subscription",
+        "background_video_url": "https://cdn.shopify.com/videos/c/o/v/7619dc33a6de4def9d40667fadb334a7.mp4",
+        "desktop_icon_size": 104,
+        "mobile_icon_size": 40,
+        "heading_font_size": "small",
+        "caption_font_size": "medium",
+        "button_font_size": "medium"
+      }
+    },
+    "countdown_iECM8n": {
+      "type": "countdown",
+      "blocks": {
+        "title_XKXkBn": {
+          "type": "title",
+          "settings": {
+            "title": "80+ Professional Blender Resources",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_yXdEc4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our collection of Blender-compatible resources is growing fast. From eye-catching studio scenes and photo-realistic interiors to posed hands and plant decorations, we have everything you need to  bring your designs to life.</p>",
+            "text_size": "regular"
+          }
+        },
+        "button_4UHt98": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Blender Resources",
+            "link": "shopify://collections/blender-resources",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_XKXkBn",
+        "text_yXdEc4",
+        "button_4UHt98"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Visune_Blender_Intro.jpg",
+        "image_position": "right",
+        "height": "regular",
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-left",
+        "spacing": 24,
+        "color_background_main": "#313236",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 30,
+        "color_hide_borders": true,
+        "gutter_decrease": true,
+        "remove_margin": false,
+        "remove_bottom_margin": false
+      }
+    },
+    "dfedcc72-e3eb-4aa4-8126-9ed33da9aa1e": {
+      "type": "before-after",
+      "blocks": {
+        "template--16768939557109__dfedcc72-e3eb-4aa4-8126-9ed33da9aa1e-16879536743c908210-1": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune_B_O_A9_Before.png",
+            "label": "Before"
+          }
+        },
+        "template--16768939557109__dfedcc72-e3eb-4aa4-8126-9ed33da9aa1e-16879536743c908210-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune_B_O_A9_After.jpg",
+            "label": "After"
+          }
+        }
+      },
+      "block_order": [
+        "template--16768939557109__dfedcc72-e3eb-4aa4-8126-9ed33da9aa1e-16879536743c908210-1",
+        "template--16768939557109__dfedcc72-e3eb-4aa4-8126-9ed33da9aa1e-16879536743c908210-0"
+      ],
+      "settings": {
+        "product_type": "Decoration",
+        "heading": "You bring the design, we bring the rest",
+        "subheading": "",
+        "section_heading_size": "text-size--large",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "layout": "horizontal",
+        "invert_layout": false,
+        "desktop_height": "before-after--desktop-medium",
+        "mobile_height": "before-after--mobile-small",
+        "color_style": "dark",
+        "border_radius": 30,
+        "gutter_decrease": true,
+        "seo_h_tag": "h2"
+      }
+    },
+    "rich_text_9Rfa4c": {
+      "type": "rich-text",
+      "blocks": {
+        "title_DUk78J": {
+          "type": "title",
+          "settings": {
+            "title": "Our beginning is your endless.",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_xRRcDJ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Be it client communications, portfolio refreshes or social media marketing, Visune resources are there to support you. <br/><br/>Join our fast-growing network of designers and create the renders your designs deserve. </p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "button_FeHeWb": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop the full collection",
+            "link": "shopify://collections/all",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_DUk78J",
+        "text_xRRcDJ",
+        "button_FeHeWb"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Momnt_FloatingAd_Hasselblad_Camera.jpg",
+        "image_position": "right",
+        "height": "large",
+        "image_crop": true,
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-left",
+        "spacing": 38,
+        "color_background_main": "#bcbcbc",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": false,
+        "remove_bottom_margin": false,
+        "padding_top": 0,
+        "padding_bottom": 50
+      }
+    },
+    "1737983601e9d6523b": {
+      "type": "apps",
+      "blocks": {
+        "logolicious_app_block_PRFYeR": {
+          "type": "shopify://apps/logolicious/blocks/app-block/fa8a9c52-9a2b-4452-9900-ea0c41834d57",
+          "settings": {
+            "slot": "1",
+            "logoColorScheme": "normal",
+            "customLogoColor": "#333333",
+            "showLogoTitles": "disabled",
+            "maxLogoWidth": 240,
+            "maxLogoHeight": 60,
+            "gap": 60,
+            "sliderHeading": "",
+            "sliderSubHeading": "",
+            "headingMarginBottom": 0,
+            "headingColorScheme": "default",
+            "headingColor": "#333333",
+            "sliderHeadingAlignment": "center",
+            "interval": 0,
+            "speed": 2000,
+            "moveType": "logo",
+            "moveDirection": "ltr",
+            "showArrows": "false",
+            "arrowColor": "#121212",
+            "showDots": "false",
+            "pageDotsMarginTop": 24,
+            "dotColor": "#121212",
+            "blockBackground": "#52ce9f",
+            "blockPaddingTop": 20,
+            "blockPaddingBottom": 20
+          }
+        }
+      },
+      "block_order": [
+        "logolicious_app_block_PRFYeR"
+      ],
+      "settings": {
+        "full_width": true,
+        "remove_margin": true
+      }
+    },
+    "a1a95b68-2af9-4b83-8a87-accdbb86ff12": {
+      "type": "shop-the-look",
+      "blocks": {
+        "9bf5fac1-faa3-4c4f-a117-29f073203e81": {
+          "type": "price",
+          "settings": {}
+        },
+        "523cf25f-eac6-41f3-845a-f98eca3b4be5": {
+          "type": "title",
+          "settings": {}
+        },
+        "c5c9c30a-023f-4b27-9502-f6a1fa460805": {
+          "type": "rating",
+          "disabled": true,
+          "settings": {
+            "reviews_app": "default"
+          }
+        },
+        "74310e86-193a-470d-a61f-a8ac6a333596": {
+          "type": "quick_buy",
+          "disabled": true,
+          "settings": {
+            "show_only_available": false,
+            "variant_default": false,
+            "show_price": true,
+            "unavailable_variants": "hide"
+          }
+        }
+      },
+      "block_order": [
+        "9bf5fac1-faa3-4c4f-a117-29f073203e81",
+        "523cf25f-eac6-41f3-845a-f98eca3b4be5",
+        "c5c9c30a-023f-4b27-9502-f6a1fa460805",
+        "74310e86-193a-470d-a61f-a8ac6a333596"
+      ],
+      "settings": {
+        "heading": "Build your image",
+        "subheading": "Mix and match resources to create your final image",
+        "section_heading_size": "text-size--large",
+        "section_heading_layout": "section-heading--left section-heading--two-rows",
+        "cta_label": "Shop all resources",
+        "cta_url": "shopify://collections/all",
+        "product_list": [
+          "traditional-kitchen",
+          "food-collection-1",
+          "plant-set-2",
+          "dining-table"
+        ],
+        "image": "shopify://shop_images/Visune_Traditional_Kitchen_INT053__Google_Nest.jpg",
+        "hero_image_position": "left",
+        "gutter_decrease": true,
+        "seo_h_tag": "h2"
+      }
+    },
+    "166266065378da2b75": {
+      "type": "info-tabs",
+      "blocks": {
+        "ee1e988a-b615-4b5e-9679-53baf1a4972c": {
+          "type": "tab",
+          "settings": {
+            "title": "Save your time for designing",
+            "caption": "<p>Every asset we sell comes ready-to-render. Whether it's photorealistic scenes or drag-and-drop contextual props, our resources are there to speed up your process.</p>",
+            "image": "shopify://shop_images/Momnt_X_Harry_Chapman_-_Flexible_Float_Studio_STU037_Warm.jpg",
+            "icon": "favorite"
+          }
+        },
+        "1662660652b48c92de-0": {
+          "type": "tab",
+          "settings": {
+            "title": "Level up your renders",
+            "caption": "<p>Our artists are all trained Product Designers with a passion for visualisation. We use our extensive experience communicating projects in every resource we develop.</p>",
+            "image": "shopify://shop_images/Momnt_FireplaceIDiorama_SohoHomeChair_OjasSpeaker_f826c973-def6-43bc-a04c-d1f5daeeee6a.jpg",
+            "icon": "favorite"
+          }
+        },
+        "1662660652b48c92de-1": {
+          "type": "tab",
+          "settings": {
+            "title": "Maximise your hardware",
+            "caption": "<p>Our resources are meticulously tested and optimised to run as fast as possible on a wide range of hardware. From laptops to workstations, Visune resources will help you get the most out of your tools.</p>",
+            "image": "shopify://shop_images/Laptop_KeyShot.jpg",
+            "icon": "favorite"
+          }
+        },
+        "1662660652b48c92de-2": {
+          "type": "tab",
+          "settings": {
+            "title": "Take control of your visuals",
+            "caption": "<p>Whether it's e-commerce or client projects, Visune resources can help you bring your visuals in house.</p>",
+            "image": "shopify://shop_images/Kenwood_Food_Processor_-_Cluster_Studio_9a552fe5-7b32-4e49-abb0-ccd756d65112.jpg",
+            "icon": "favorite"
+          }
+        }
+      },
+      "block_order": [
+        "ee1e988a-b615-4b5e-9679-53baf1a4972c",
+        "1662660652b48c92de-0",
+        "1662660652b48c92de-1",
+        "1662660652b48c92de-2"
+      ],
+      "custom_css": [],
+      "settings": {
+        "heading": "Why choose Visune?",
+        "subheading": "",
+        "section_heading_size": "text-size--large",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "desktop_layout": "half",
+        "image_position": "left",
+        "image_aspect_ratio": "1",
+        "border_radius": 20,
+        "style": "list",
+        "autoplay_active": true,
+        "autoplay": 5,
+        "gutter_decrease": false,
+        "seo_h_tag": "h2"
+      }
+    },
+    "testimonials_kqYgVV": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_jRzxPe": {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "James Melia",
+            "author_title": "Creative Director, Blond",
+            "quote": "<p>Visune's assets allow the team to contextualise their designs with ease and efficiency. We would highly recommend to freelance industrial designers, studios and art directors working in Keyshot.</p>"
+          }
+        },
+        "testimonial_W3zyH6": {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "Steve Purvey",
+            "author_title": "Senior Industrial Designer, Kenwood",
+            "quote": "<p>The Keyshot scenes from Visune have proved invaluable in improving our team's workflow. Creating engaging assets is made easy, captures the attention of our internal stakeholders and most of all, frees up our time to focus on what matters.</p>"
+          }
+        },
+        "testimonial_LCKMhK": {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "Mark Reilly",
+            "author_title": "Creative Director, Beta Design Office",
+            "quote": "<p>Visune scenes and assets have been extremely valuable to our process at beta. It saves time and cost which allows us to work more efficiently and to a higher standard.</p>"
+          }
+        },
+        "testimonial_6QTiPX": {
+          "type": "testimonial",
+          "settings": {
+            "author_name": "McKay Nilson",
+            "author_title": "Senior Industrial Designer, Smart Design",
+            "quote": "<p>Visune's assets allow us to create more impactful images in less time. This translates into better storytelling, increased client understanding, and confident buy-in from stakeholders which are all fundamental to the business of design and make the investment worthwhile.<strong> </strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_jRzxPe",
+        "testimonial_W3zyH6",
+        "testimonial_LCKMhK",
+        "testimonial_6QTiPX"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Hear from the designers",
+        "subheading": "",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "layout_mode": "grid",
+        "content_alignment": "left",
+        "color_background_container": "rgba(0,0,0,0)",
+        "color_text_container": "rgba(0,0,0,0)",
+        "color_background_main": "#f1f1f1",
+        "color_text_main": "rgba(0,0,0,0)",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 20,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "seo_h_tag": "h2"
+      }
+    },
+    "16643494714910a616": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Join our newsletter",
+        "text": "<h5>Be the first to hear about new products and discounts.</h5>",
+        "is_fullwidth": true,
+        "color_background_main": "#f0f0f0",
+        "color_text_main": "#000000",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "gutter_decrease": true,
+        "remove_margin": false,
+        "remove_bottom_margin": true,
+        "seo_h_tag": "h3"
+      }
+    }
+  },
+  "order": [
+    "slideshow_VCBUEi",
+    "1664890690ce59ddd2",
+    "1664349396209e8e9d",
+    "1694010504a2bdcda8",
+    "16874630943c4e6736",
+    "1690902937077cc5ef",
+    "featured_collection_nqEV6R",
+    "multi_column_video_background_DyQqcX",
+    "countdown_iECM8n",
+    "dfedcc72-e3eb-4aa4-8126-9ed33da9aa1e",
+    "rich_text_9Rfa4c",
+    "1737983601e9d6523b",
+    "a1a95b68-2af9-4b83-8a87-accdbb86ff12",
+    "166266065378da2b75",
+    "testimonials_kqYgVV",
+    "16643494714910a616"
+  ]
+}

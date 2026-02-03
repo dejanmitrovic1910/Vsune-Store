@@ -1,0 +1,60 @@
+{% schema %}
+{
+  "name": "test",
+  "class": "can-be-fullwidth supports-absolute-header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Test"
+    },
+    {
+      "id": "colored_boxes",
+      "type": "radio",
+      "label": "t:sections.local-extra-words.sections.colored-boxes-section.settings.color.label",
+      "options": [
+        {
+          "value": "red",
+          "label": "Red"
+        },
+        {
+          "value": "blue",
+          "label": "Blue"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        }
+      ],
+      "default": "red",
+      "info": "t:sections.local-extra-words.sections.colored-boxes-section.settings.color.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_top_margin",
+      "label": "t:sections.local-extra-words.settings_schema.layout.sections.remove_vertical_space",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_bottom_margin",
+      "label": "t:sections.local-extra-words.settings_schema.layout.sections.remove_bottom_margin",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "test"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="container--{{ section.settings.colored_boxes }} {% unless section.settings.remove_top_margin %} container--vertical-space {% endunless %} {% if section.settings.remove_bottom_margin %} container--negative-margin {% endif %}" style="overflow:hidden">
+
+  <h1>Test</h1>
+  
+  <div class="box-{{ section.settings.colored_boxes }}">
+    <!-- You can put content inside each box here -->
+  </div>
+
+</div>

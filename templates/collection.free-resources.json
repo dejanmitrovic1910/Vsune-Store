@@ -1,0 +1,176 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": false,
+        "show_collection_image": false,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "height": "small"
+      }
+    },
+    "rich_text_XV9PYN": {
+      "type": "rich-text",
+      "blocks": {
+        "title_R86CQz": {
+          "type": "title",
+          "settings": {
+            "title": "Visune KeyShot Resources",
+            "title_size": "heading-size--small",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_R4Hn6G": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Take your KeyShot visuals to the next level with Visune KeyShot resources. A curated library of scenes, materials and decorations, made <strong>by designers, for designers.</strong></p>",
+            "text_size": "large",
+            "onclickevent": ""
+          }
+        },
+        "button_9YGMPG": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "",
+            "link": "",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_R86CQz",
+        "text_R4Hn6G",
+        "button_9YGMPG"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Visune_-_Procedural_Wood_Pack_-_Tomaya_Stool_3_PROMO_Main.jpg",
+        "image_position": "right",
+        "height": "regular",
+        "image_crop": true,
+        "is_fullwidth": true,
+        "text_alignment": "horizontal-center",
+        "spacing": 32,
+        "color_background_main": "#ece7e3",
+        "color_text_main": "#523b10",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": true,
+        "remove_margin": true,
+        "remove_bottom_margin": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "info_tabs_xg3HD9": {
+      "type": "info-tabs",
+      "blocks": {
+        "tab_Yw3GHC": {
+          "type": "tab",
+          "settings": {
+            "title": "Download",
+            "caption": "<p>Add all the items to your cart using the widget below, checkout for free and download.</p>",
+            "image": "shopify://shop_images/Visune_Desktop_Mockup_3_d656f437-99f3-4c78-b451-236e59a0235c.jpg",
+            "icon": "star"
+          }
+        },
+        "tab_dPYaiJ": {
+          "type": "tab",
+          "settings": {
+            "title": "Install",
+            "caption": "<p>Follow the instructions in our included README.txt files or see our instruction manual for a detailed breakdown.</p>",
+            "image": "shopify://shop_images/Visune_Decorations_MacBook_16_79f8e8e7-989a-4b63-a160-8fe1d2edc501.jpg",
+            "icon": "star"
+          }
+        },
+        "tab_yJnGGj": {
+          "type": "tab",
+          "settings": {
+            "title": "Render",
+            "caption": "<p>Simply open the scenes with the included .KSP file or drag-and-drop materials and decorations straight from your KeyShot library.</p>",
+            "image": "shopify://shop_images/Visune_-_Cork_Pack_MAT025_Desk_PROMO-Web_JPEG-2.jpg",
+            "icon": "star"
+          }
+        }
+      },
+      "block_order": [
+        "tab_Yw3GHC",
+        "tab_dPYaiJ",
+        "tab_yJnGGj"
+      ],
+      "settings": {
+        "heading": "Try Visune for free",
+        "subheading": "Get a sample of our scene, material and decoration files",
+        "section_heading_size": "text-size--large",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "desktop_layout": "third",
+        "image_position": "left",
+        "image_aspect_ratio": "0.83333",
+        "border_radius": 0,
+        "style": "list",
+        "autoplay_active": true,
+        "autoplay": 5,
+        "gutter_decrease": true,
+        "seo_h_tag": "h2"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "48576e37-74a8-4ac0-a148-9bc12dce10f4": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "quick_buy": {
+          "type": "quick_buy",
+          "settings": {
+            "show_only_available": true,
+            "variant_default": true,
+            "show_price": true,
+            "unavailable_variants": "disable"
+          }
+        }
+      },
+      "block_order": [
+        "48576e37-74a8-4ac0-a148-9bc12dce10f4",
+        "price",
+        "title",
+        "quick_buy"
+      ],
+      "settings": {
+        "products_number": 24,
+        "enable_filtering": false,
+        "enable_sorting": false,
+        "filters_position": "top"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "rich_text_XV9PYN",
+    "info_tabs_xg3HD9",
+    "product-grid"
+  ]
+}

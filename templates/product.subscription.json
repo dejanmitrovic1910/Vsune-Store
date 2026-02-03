@@ -1,0 +1,149 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "disabled": true,
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "c2eae7dc-6734-47b6-a606-7cbb952bc451": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Compatible with <strong>KeyShot </strong><strong>{{ product.metafields.my_fields.version.value }}</strong> and later</p>",
+            "text_size": "text-size--regular",
+            "text_style": "text-color--primary",
+            "text_transform": false
+          }
+        },
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {}
+        },
+        "8b0eb1ce-6084-4291-98cb-4b8491c94672": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>How many KeyShot users at your organisation?</p>",
+            "text_size": "text-size--large",
+            "text_style": "text-color--primary",
+            "text_transform": false
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "heading": "",
+            "variants_style": "select",
+            "color_swatches": false,
+            "style": "outline",
+            "unavailable_variants": "hide"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "show_price": false,
+            "style": "none"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "product_description_truncated": "full"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "c2eae7dc-6734-47b6-a606-7cbb952bc451",
+        "price",
+        "8b0eb1ce-6084-4291-98cb-4b8491c94672",
+        "variant_picker",
+        "buy_buttons",
+        "description"
+      ],
+      "settings": {
+        "gallery_layout": "one-col slider",
+        "gallery_desktop_width": "one-half",
+        "gallery_mobile_width": 100,
+        "gallery_aspect_ratio": "1.33333",
+        "gallery_fit": false,
+        "gallery_padding": 0,
+        "gallery_background": "#000000",
+        "border_radius": 0,
+        "show_thumbnails": false,
+        "enable_zoom": true,
+        "enable_video_looping": false,
+        "default_to_first_variant": true,
+        "style": "primary"
+      }
+    },
+    "16940078065a63f508": {
+      "type": "apps",
+      "settings": {
+        "full_width": false,
+        "remove_margin": false
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "blocks": {
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "product_link": {
+          "type": "product_link",
+          "settings": {
+            "button_label": "View product"
+          }
+        }
+      },
+      "block_order": [
+        "price",
+        "title",
+        "product_link"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Recommended",
+        "subheading": "If you like the {{ product.title }} you may like these too",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "gutter_decrease": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "16940078065a63f508",
+    "product-recommendations"
+  ]
+}

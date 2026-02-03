@@ -1,0 +1,125 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "center": false,
+        "page_cover_metafield": "",
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "height": "small"
+      }
+    },
+    "5c261152-9ddc-42ae-8cce-bd28f67bcffe": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<iframe src=\"https://drive.google.com/file/d/1JFvoHclDSTKvG4q3IO5l-RjAyFZnOuWs/preview\" width=\"600\" height=\"750\" allow=\"autoplay\"></iframe>",
+        "full_width": false,
+        "remove_margin": false
+      }
+    },
+    "169104818118c0be4d": {
+      "type": "apps",
+      "settings": {
+        "full_width": false,
+        "remove_margin": false
+      }
+    },
+    "absolute_subscribe_tiers_WJjtze": {
+      "type": "absolute-subscribe-tiers",
+      "settings": {
+        "jumplink-target": "",
+        "show_subscriptions": true,
+        "is_single_card": false,
+        "dark_bg": true,
+        "dark_cards": false,
+        "hide_features": false,
+        "heading": "Pricing",
+        "content": "",
+        "under_content": "<p>Individual licenses are suitable for students, freelancers, and organisations where there is only one Software (e.g. KeyShot, Blender) user. For organisations where there is more than one Software user, or annual revenue &gt;£2m, you must select Enterprise.</p><p>All Assets can be used for commercial and non-commercial purposes. However, only Enterprise licenses permit using Assets to create visuals for e-commerce, packaging, retail displays, paid advertising and marketing collateral.</p><p>Learn more on our <a href=\"/pages/license\" target=\"_blank\" title=\"Licensing\">License page</a> or see our full <a href=\"/policies/terms-of-service\" target=\"_blank\" title=\"Terms of Service\">Terms & Conditions</a>.</p>",
+        "add_custom": true,
+        "custom_heading": "Custom",
+        "custom_content": "<p>If you require access and license for more than 10 users, please email us for a quote.</p>",
+        "custom_button_link": "mailto:sales@visune.io",
+        "custom_button_text": "Contact Sales",
+        "heading_tag": "h2",
+        "video": "shopify://files/videos/20281028_Visune_Pillars_Sequence_Stabalised.mp4",
+        "color_background": "rgba(0,0,0,0)",
+        "color_text": "rgba(0,0,0,0)",
+        "padding_top": 64,
+        "padding_bottom": 100
+      }
+    },
+    "rich_text_pKKWV4": {
+      "type": "rich-text",
+      "blocks": {
+        "title_j4QrW3": {
+          "type": "title",
+          "settings": {
+            "title": "Talk about your brand",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_rwQJcr": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements or welcome customers to your store.</p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "button_7md4Ay": {
+          "type": "button",
+          "settings": {
+            "button_label": "Show more",
+            "link": "",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "title_j4QrW3",
+        "text_rwQJcr",
+        "button_7md4Ay"
+      ],
+      "disabled": true,
+      "settings": {
+        "image_position": "right",
+        "height": "small",
+        "image_crop": true,
+        "is_fullwidth": false,
+        "text_alignment": "horizontal-center",
+        "spacing": 24,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "#ffffff",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": false,
+        "gutter_decrease": true,
+        "remove_margin": true,
+        "remove_bottom_margin": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "5c261152-9ddc-42ae-8cce-bd28f67bcffe",
+    "169104818118c0be4d",
+    "absolute_subscribe_tiers_WJjtze",
+    "rich_text_pKKWV4"
+  ]
+}

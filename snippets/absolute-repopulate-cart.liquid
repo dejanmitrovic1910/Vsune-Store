@@ -1,0 +1,35 @@
+{%- if cart.empty? -%}
+	{%- if request.path != '/pages/pricing/one-off' and '/pages/pricing' and request.path != '/pages/subscription' -%}
+		<script>
+		if(window.localStorage.getItem('savedCart') != null) {
+		      // repopulate the cart:
+		      let variantIdsToAdd = JSON.parse(window.localStorage.getItem('savedCart'));
+		      let formData = {
+		        'items': []
+		      }
+		      let thisVariant;
+		      for (thisVariant of variantIdsToAdd) {
+		          formData['items'].push({'id': thisVariant, 'quantity': 1});
+		      }
+
+		    fetch(window.Shopify.routes.root + 'cart/add.js', {
+		      method: 'POST',
+		      headers: {
+		        'Content-Type': 'application/json'
+		      },
+		      body: JSON.stringify(formData)
+		    })
+		    .then(response => {
+		      return response.json();
+		    })
+		    .catch((error) => {
+		      console.error('Error:', error);
+		    })
+		    .finally(() => {
+		        window.localStorage.removeItem("savedCart");
+		        window.location.href = '/cart/';
+		    });
+		}
+		</script>
+	{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,79 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_894gzT": {
+      "type": "image",
+      "disabled": true,
+      "name": "t:sections.local-extra-words.sections.image-section.name",
+      "settings": {
+        "image": "shopify://shop_images/Visune_-_LinkedIn_Banner.jpg",
+        "link": "",
+        "open_in_new_window": false,
+        "image_size": "fullwidth",
+        "remove_top_margin": false,
+        "remove_bottom_margin": false
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "#ffffff",
+        "height": "regular"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "48576e37-74a8-4ac0-a148-9bc12dce10f4": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "quick_buy": {
+          "type": "quick_buy",
+          "settings": {
+            "show_only_available": true,
+            "variant_default": true,
+            "show_price": false,
+            "unavailable_variants": "disable"
+          }
+        }
+      },
+      "block_order": [
+        "48576e37-74a8-4ac0-a148-9bc12dce10f4",
+        "price",
+        "title",
+        "quick_buy"
+      ],
+      "settings": {
+        "products_number": 24,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "filters_position": "top"
+      }
+    }
+  },
+  "order": [
+    "image_894gzT",
+    "banner",
+    "product-grid"
+  ]
+}

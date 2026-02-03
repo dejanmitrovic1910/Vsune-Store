@@ -1,0 +1,548 @@
+{% schema %}
+{
+  "name": "Subscription VideoMulti",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section Width",
+      "options": [
+        { "value": "narrow", "label": "Narrow (800px)" },
+        { "value": "medium", "label": "Medium (1060px)" },
+        { "value": "wide", "label": "Wide (1360px)" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "Padding Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "label": "Padding Left/Right",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Subscribe and Save"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Media Settings"
+    },
+    {
+      "type": "url",
+      "id": "background_video_url",
+      "label": "Background Video URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "placeholder_image",
+      "label": "Placeholder Image",
+      "info": "Used as video poster or background if no video"
+    },
+    {
+      "type": "header",
+      "content": "Icon Settings"
+    },
+    {
+      "type": "range",
+      "id": "desktop_icon_size",
+      "label": "Desktop Icon Size",
+      "min": 16,
+      "max": 128,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "mobile_icon_size",
+      "label": "Mobile Icon Size",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_size",
+      "label": "Heading Font Size",
+      "options": [
+        { "value": "small", "label": "Small (28px)" },
+        { "value": "medium", "label": "Medium (42px)" },
+        { "value": "large", "label": "Large (56px)" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "caption_font_size",
+      "label": "Caption Font Size",
+      "options": [
+        { "value": "small", "label": "Small (14px)" },
+        { "value": "medium", "label": "Medium (16px)" },
+        { "value": "large", "label": "Large (18px)" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "button_font_size",
+      "label": "Button Font Size",
+      "options": [
+        { "value": "small", "label": "Small (12px)" },
+        { "value": "medium", "label": "Medium (16px)" },
+        { "value": "large", "label": "Large (20px)" }
+      ],
+      "default": "medium"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Feature Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Feature Description",
+          "default": "Feature description goes here"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Subscription Grid",
+      "category": "Promotional",
+      "blocks": [
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
+<style>
+#shopify-section-{{ section.id }} {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  padding-left: 20px;
+  padding-right: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.section-outer {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.subscription-wrapper {
+  position: relative;
+  overflow: hidden;
+  max-width: 1360px;
+  margin: 0 auto;
+  border-radius: 24px;
+  box-sizing: border-box;
+  background: linear-gradient(45deg, #1a1a1a, #2d2d2d);
+  width: 100%;
+}
+
+.subscription-wrapper.narrow {
+  max-width: 800px;
+}
+
+.subscription-wrapper.medium {
+  max-width: 1060px;
+}
+
+.subscription-wrapper.wide {
+  max-width: 1280px;
+}
+
+.background-video,
+.background-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  z-index: 0;
+}
+
+.subscription-content {
+  position: relative;
+  z-index: 1;
+  padding: 60px 40px;
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 60px;
+  width: 100%;
+}
+
+.section-header .heading {
+  margin: 0;
+  font-size: {% if section.settings.heading_font_size == 'small' %}28px{% elsif section.settings.heading_font_size == 'medium' %}42px{% else %}56px{% endif %};
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.section-button {
+  padding: 12px 32px;
+  background-color: transparent;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  font-size: {% if section.settings.button_font_size == 'small' %}12px{% elsif section.settings.button_font_size == 'medium' %}16px{% else %}20px{% endif %};
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  letter-spacing: 0.5px;
+}
+
+.section-button:hover {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.subscription-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.subscription-feature {
+  text-align: center;
+  position: relative;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.icon-wrapper {
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.icon-wrapper img,
+.subscription-feature img {
+  width: {{ section.settings.desktop_icon_size }}px;
+  height: {{ section.settings.desktop_icon_size }}px;
+  display: block;
+}
+
+.feature-content {
+  text-align: center;
+  max-width: 300px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.subscription-feature h3 {
+  font-size: {% if section.settings.caption_font_size == 'small' %}14px{% elsif section.settings.caption_font_size == 'medium' %}16px{% else %}18px{% endif %};
+  margin-bottom: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.subscription-feature p {
+  font-size: {% if section.settings.caption_font_size == 'small' %}14px{% elsif section.settings.caption_font_size == 'medium' %}16px{% else %}18px{% endif %};
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.subscription-feature::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0)
+  );
+  box-sizing: border-box;
+}
+
+.subscription-feature:last-child::after {
+  display: none;
+}
+
+.mobile-button-wrapper {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  #shopify-section-{{ section.id }} {
+    padding-top: calc({{ section.settings.padding_top }}px * 0.6);
+    padding-bottom: calc({{ section.settings.padding_bottom }}px * 0.6);
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  
+  .subscription-wrapper {
+    border-radius: 32px;
+  }
+
+  .subscription-content {
+    padding: 40px 20px;
+  }
+  
+  .section-header {
+    margin-bottom: 40px;
+    flex-direction: column;
+  }
+  
+  .section-header .heading {
+    font-size: {% if section.settings.heading_font_size == 'small' %}24px{% elsif section.settings.heading_font_size == 'medium' %}32px{% else %}40px{% endif %};
+    width: 100%;
+  }
+  
+  .section-button {
+    display: none;
+  }
+  
+  .subscription-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    width: 100%;
+  }
+  
+  .subscription-feature {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 16px 20px;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+  }
+  
+  .subscription-feature:last-child {
+    border-bottom: none;
+    margin-bottom: 20px;
+  }
+  
+  .icon-wrapper {
+    margin: 0;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .icon-wrapper img,
+  .subscription-feature img {
+    width: {{ section.settings.mobile_icon_size }}px;
+    height: {{ section.settings.mobile_icon_size }}px;
+  }
+  
+  .feature-content {
+    text-align: left;
+    margin: 0;
+    flex: 1;
+    padding-left: 16px;
+    max-width: none;
+  }
+  
+  .subscription-feature h3 {
+    margin: 0 0 4px 0;
+  }
+  
+  .subscription-feature p {
+    margin: 0;
+    max-width: none;
+  }
+
+  .mobile-button-wrapper {
+    display: block;
+    padding: 0;
+    margin-top: 30px;
+    text-align: right;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: transparent;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 100px;
+    font-size: {% if section.settings.button_font_size == 'small' %}12px{% elsif section.settings.button_font_size == 'medium' %}16px{% else %}20px{% endif %};
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+  }
+  
+  .mobile-button:hover {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  
+  .subscription-feature::after {
+    display: none;
+  }
+}
+</style>
+
+<div class="section-outer">
+  <div class="subscription-wrapper {{ section.settings.section_width }}">
+    {% if section.settings.background_video_url != blank %}
+      <video class="background-video" autoplay loop muted playsinline 
+        {% if section.settings.placeholder_image != blank %} 
+          poster="{{ section.settings.placeholder_image | image_url }}"
+        {% endif %}>
+        <source src="{{ section.settings.background_video_url }}" type="video/mp4">
+      </video>
+    {% elsif section.settings.placeholder_image != blank %}
+      <div class="background-placeholder" 
+        style="background-image: url('{{ section.settings.placeholder_image | image_url }}');"></div>
+    {% endif %}
+
+    <div class="subscription-content">
+      <div class="section-header">
+        {% if section.settings.heading != blank %}
+          <h2 class="heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+          <a href="{{ section.settings.button_link }}" class="section-button" 
+            aria-label="Learn more about {{ section.settings.heading }}">
+            {{ section.settings.button_label }}
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="subscription-grid">
+        {%- for block in section.blocks -%}
+          {% if block.type == "feature" %}
+            <div class="subscription-feature">
+              <div class="icon-wrapper">
+                {% if block.settings.icon != blank %}
+                  <img src="{{ block.settings.icon | image_url }}" 
+                    alt="{{ block.settings.title }}">
+                {% endif %}
+              </div>
+              <div class="feature-content">
+                <h3>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.description }}</p>
+              </div>
+            </div>
+          {% endif %}
+        {%- endfor -%}
+      </div>
+
+      {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+        <div class="mobile-button-wrapper">
+          <a href="{{ section.settings.button_link }}" class="mobile-button" 
+            aria-label="Learn more about {{ section.settings.heading }}">
+            {{ section.settings.button_label }}
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

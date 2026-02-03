@@ -1,0 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "customers-register",
+      "settings": {
+        "licence-title": "License",
+        "licence": "<p>Individual licenses are suitable for students, freelancers and organisations where there is only one Software (e.g. KeyShot, Blender) user. For organisations where there is more than one Software user, or annual revenue &gt;£2m, you must select Enterprise. For more information, view our terms below.</p>",
+        "show_terms": true,
+        "terms_link": "shopify://policies/terms-of-service"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

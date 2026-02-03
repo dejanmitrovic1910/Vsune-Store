@@ -1,0 +1,238 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "presets": {
+    "Objects": {
+      "headings_font_primary": "sans-serif",
+      "body_font_primary": "sans-serif",
+      "body_primary_size": 16,
+      "body_font_secondary": "sans-serif",
+      "color_background_header": "#ffffff",
+      "color_text_header": "#000000",
+      "color_background_main_secondary": "#f2f2f2",
+      "color_background_footer": "#101010",
+      "color_text_footer": "#f2efec",
+      "container_vertical_space": 140,
+      "grid_gap": 32,
+      "border_width_forms": 1,
+      "border_radius_forms": 6,
+      "border_width_buttons": 1,
+      "border_radius_buttons": 30,
+      "product_card_aspect_ratio": "0.83333",
+      "product_card_aspect_ratio_fit": false,
+      "product_card_thumbnail_gallery": false,
+      "product_card_thumbnail_link": true,
+      "variants_style": "radio",
+      "color_swatches_labels": "color,colour,couleur,cor,colore,culoare,farbe,색,色,カラー,färg,farve,szín,barva",
+      "cart_mini_shadow": false,
+      "product_card_badge_sale_type": "percentage",
+      "product_card_badge_sale_color": "#000000",
+      "product_card_badge_custom_1_color": "#ffffff",
+      "product_card_badge_custom_1_text_color": "#000000",
+      "product_card_badge_custom_2_color": "#ffffff",
+      "product_card_badge_custom_2_text_color": "#000000",
+      "cart_image_ratio": "0.83333",
+      "cart_upsell_heading": "New Product",
+      "cart_recommendations": false,
+      "cart_free_shipping": true,
+      "cart_free_shipping_amount": "200",
+      "show_gotop": true,
+      "color_accent_header": "#f25a38",
+      "color_accent_main": "#f25a38",
+      "color_background_cards": "#FFFFFF",
+      "color_accent_cards": "#f25a38",
+      "color_accent_footer": "#f25a38"
+    },
+    "Beauty": {
+      "headings_font_primary": "dm_sans_n5",
+      "body_font_primary": "dm_sans_n4",
+      "body_font_secondary": "dm_sans_n5",
+      "color_background_header": "#ffffff",
+      "color_background_main_secondary": "#f2efec",
+      "color_background_footer": "#1b1a1a",
+      "color_text_footer": "#f1eeec",
+      "container_vertical_space": 140,
+      "grid_gap": 32,
+      "border_width_forms": 1,
+      "border_radius_forms": 6,
+      "border_radius_buttons": 6,
+      "product_card_aspect_ratio": "0.666667",
+      "product_card_thumbnail_link": true,
+      "variants_style": "select",
+      "color_swatches_labels": "color,colour,couleur,cor,colore,culoare,farbe,색,色,カラー,färg,farve,szín,barva",
+      "cart_mini_shadow": false,
+      "cart_image_ratio": "0.83333",
+      "cart_free_shipping": true,
+      "social_facebook": "#",
+      "social_instagram": "#",
+      "social_pinterest": "#",
+      "color_accent_header": "#f25a38",
+      "color_accent_main": "#f25a38",
+      "color_background_cards": "#FFFFFF",
+      "color_accent_cards": "#f25a38",
+      "color_accent_footer": "#f25a38"
+    }
+  },
+  "current": {
+    "headings_font_primary": "sans-serif",
+    "body_font_primary": "sans-serif",
+    "body_primary_size": 16,
+    "body_font_secondary": "sans-serif",
+    "color_background_header": "#ffffff",
+    "color_text_header": "#000000",
+    "color_background_main": "#ffffff",
+    "color_background_main_secondary": "#f2f2f2",
+    "color_background_footer": "#101010",
+    "color_text_footer": "#f2efec",
+    "container_vertical_space": 140,
+    "grid_gap": 32,
+    "border_width_forms": 1,
+    "border_radius_forms": 6,
+    "border_width_buttons": 1,
+    "border_radius_buttons": 30,
+    "product_card_aspect_ratio": "1.33333",
+    "product_card_aspect_ratio_fit": false,
+    "product_card_thumbnail_gallery": false,
+    "product_card_thumbnail_link": true,
+    "variants_style": "select",
+    "color_swatches": false,
+    "color_swatches_labels": "color,colour,couleur,cor,colore,culoare,farbe,색,色,カラー,färg,farve,szín,barva",
+    "variant_images": false,
+    "cart_mini_shadow": false,
+    "product_card_badge_sale_type": "percentage",
+    "product_card_badge_sale_color": "#000000",
+    "product_card_badge_custom_1_color": "#000000",
+    "product_card_badge_custom_1_text_color": "#FFFFFF",
+    "product_card_badge_custom_2_color": "#000000",
+    "product_card_badge_custom_2_text_color": "#FFFFFF",
+    "product_card_badge_custom_3_color": "#000000",
+    "product_card_badge_custom_4_color": "#000000",
+    "favicon": "shopify://shop_images/Visune_Favicon_df081cff-a8f8-4098-825a-107897f5cf0f.png",
+    "cart_action": "overlay",
+    "cart_notes_enable": false,
+    "cart_image_ratio": "1.333333",
+    "cart_image_fit": false,
+    "cart_upsell_heading": "New Product",
+    "cart_recommendations": false,
+    "cart_free_shipping": false,
+    "cart_free_shipping_amount": "200",
+    "show_breadcrumb": true,
+    "show_gotop": true,
+    "subscription_product": "subscription",
+    "topup_product": "one-off",
+    "manage_subscriptions_url": "/apps/subscription-customer/subscription-link",
+    "app_shared_secret": "084146ef59c115573456cda19e272aeb",
+    "middleware_domain": "visune.sawblade.org.uk",
+    "social_email": "mailto:support@visune.io",
+    "social_instagram": "https://www.instagram.com/visune",
+    "social_youtube": "",
+    "checkout_logo_image": "shopify://shop_images/Visune_Logo_Black_White.png",
+    "checkout_logo_position": "left",
+    "checkout_logo_size": "large",
+    "checkout_input_background_color_mode": "white",
+    "checkout_accent_color": "#1a1a1a",
+    "checkout_button_color": "#000000",
+    "color_accent_header": "#f25a38",
+    "color_accent_main": "#f25a38",
+    "color_background_cards": "#FFFFFF",
+    "color_accent_cards": "#f25a38",
+    "color_accent_footer": "#f25a38",
+    "sections": {
+      "popups": {
+        "type": "popups",
+        "blocks": {
+          "popups-0": {
+            "type": "cookies",
+            "settings": {
+              "enable": true,
+              "show_after": 1,
+              "popup_bgcolor": "#111111",
+              "popup_txtcolor": "#ffffff",
+              "popup_box_shadow": false
+            }
+          },
+          "popups-1": {
+            "type": "newsletter",
+            "settings": {
+              "enable": false,
+              "visibility": "all",
+              "title": "Newsletter",
+              "content": "<p>Subscribe and receive exclusive information and offers!</p>",
+              "show_after": 5,
+              "show_repeat": "week",
+              "popup_bgcolor": "#111111",
+              "popup_txtcolor": "#ffffff",
+              "popup_box_shadow": false
+            }
+          }
+        },
+        "block_order": [
+          "popups-0",
+          "popups-1"
+        ],
+        "settings": {
+          "popup_border_radius": 10
+        }
+      },
+      "main-password-header": {
+        "type": "main-password-header",
+        "custom_css": [],
+        "settings": {
+          "logo_src": "shopify://shop_images/Visune_LowQ_Black.png",
+          "logo_height": 25
+        }
+      },
+      "main-password-footer": {
+        "type": "main-password-footer",
+        "settings": {
+          "show_social": true
+        }
+      },
+      "absolute-licence-modal": {
+        "type": "absolute-licence-modal",
+        "settings": {
+          "modal_content": "<p>Individual subscriptions and one-off Unit purchases are suitable for students, freelancers, and organisations where there is only one Software (e.g. KeyShot, Blender) user. For organisations where there is more than one Software user, or annual revenue &gt;£2m, you must select Enterprise.</p><p>Suspected breaches may result in suspension, termination, or legal action for the applicable User(s) and/or the holder(s) of the applicable licence.</p><p>Learn more on our <a href=\"https://visune.io/pages/license\" target=\"_blank\" title=\"Licensing\">License page</a> or see our full <a href=\"https://visune.io/policies/terms-of-service\" target=\"_blank\" title=\"Terms of Service\">Terms & Conditions</a>.<br/><br/></p>"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "15683396631634586217": {
+        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
+        "disabled": false,
+        "settings": {
+          "button_color": "#000000",
+          "secondary_color": "#ffffff",
+          "ternary_color": "#6a6a6a",
+          "button_icon": "chat_bubble",
+          "button_text": "support",
+          "button_horizontal_position": "bottom_left",
+          "button_vertical_position": "lowest",
+          "greeting_message": "As a Pro subscriber, you can directly message our team and get answers quickly. \n\nHow can we help?"
+        }
+      },
+      "855628211100114053": {
+        "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {}
+      },
+      "3138269044488530766": {
+        "type": "shopify://apps/uppromote-affiliate/blocks/core-script/64c32457-930d-4cb9-9641-e24c0d9cf1f4",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      "*,h2 {font-family: \"Saans\", sans-serif;}"
+    ]
+  }
+}

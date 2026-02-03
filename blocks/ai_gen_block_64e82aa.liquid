@@ -1,0 +1,1047 @@
+{% doc %}
+  @prompt
+    I want a large scroll-down section which contains text blocks, images and videos. I need to be able to position these blocks wherever I want within the section and scale them as I please too.
+    
+    There should be independant controls for the scale and position of the blocks on desktop and mobile. 
+    
+    The blocks must never overlap.
+    
+    The whole section should be restricted to the page width.
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-freeform-section-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    background-color: {{ block.settings.background_color }};
+    padding: {{ block.settings.section_padding_top }}px 0 {{ block.settings.section_padding_bottom }}px;
+    overflow: hidden;
+  }
+
+  .ai-freeform-container-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    min-height: {{ block.settings.section_height }}px;
+  }
+
+  .ai-freeform-element-{{ ai_gen_id }} {
+    position: absolute;
+    z-index: 1;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .ai-freeform-text-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.text_size }}px;
+    line-height: 1.4;
+    padding: 20px;
+    background-color: {{ block.settings.text_background_color }};
+    border-radius: {{ block.settings.text_border_radius }}px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .ai-freeform-image-{{ ai_gen_id }} {
+    border-radius: {{ block.settings.image_border_radius }}px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  .ai-freeform-image-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ai-freeform-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 200px;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: {{ block.settings.image_border_radius }}px;
+  }
+
+  .ai-freeform-image-placeholder-{{ ai_gen_id }} svg {
+    width: 80px;
+    height: 80px;
+    opacity: 0.3;
+  }
+
+  .ai-freeform-video-{{ ai_gen_id }} {
+    border-radius: {{ block.settings.video_border_radius }}px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    background-color: #000;
+  }
+
+  .ai-freeform-video-{{ ai_gen_id }} video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ai-freeform-video-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 200px;
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: {{ block.settings.video_border_radius }}px;
+  }
+
+  .ai-freeform-video-placeholder-{{ ai_gen_id }} svg {
+    width: 80px;
+    height: 80px;
+    color: #fff;
+    opacity: 0.7;
+  }
+
+  {% for i in (1..6) %}
+    {% liquid
+      assign element_type_key = 'element_' | append: i | append: '_type'
+      assign element_enabled_key = 'element_' | append: i | append: '_enabled'
+      assign element_x_key = 'element_' | append: i | append: '_x_desktop'
+      assign element_y_key = 'element_' | append: i | append: '_y_desktop'
+      assign element_scale_key = 'element_' | append: i | append: '_scale_desktop'
+      assign element_x_mobile_key = 'element_' | append: i | append: '_x_mobile'
+      assign element_y_mobile_key = 'element_' | append: i | append: '_y_mobile'
+      assign element_scale_mobile_key = 'element_' | append: i | append: '_scale_mobile'
+
+      assign element_enabled = block.settings[element_enabled_key]
+      assign element_x = block.settings[element_x_key]
+      assign element_y = block.settings[element_y_key]
+      assign element_scale = block.settings[element_scale_key]
+      assign element_x_mobile = block.settings[element_x_mobile_key]
+      assign element_y_mobile = block.settings[element_y_mobile_key]
+      assign element_scale_mobile = block.settings[element_scale_mobile_key]
+    %}
+
+    {% if element_enabled %}
+      .ai-freeform-element-{{ ai_gen_id }}-{{ i }} {
+        left: {{ element_x }}%;
+        top: {{ element_y }}%;
+        transform: scale({{ element_scale }});
+        transform-origin: top left;
+      }
+
+      @media screen and (max-width: 749px) {
+        .ai-freeform-element-{{ ai_gen_id }}-{{ i }} {
+          left: {{ element_x_mobile }}%;
+          top: {{ element_y_mobile }}%;
+          transform: scale({{ element_scale_mobile }});
+        }
+      }
+    {% endif %}
+  {% endfor %}
+
+  @media screen and (max-width: 749px) {
+    .ai-freeform-container-{{ ai_gen_id }} {
+      padding: 0 15px;
+      min-height: {{ block.settings.section_height_mobile }}px;
+    }
+
+    .ai-freeform-text-{{ ai_gen_id }} {
+      font-size: {{ block.settings.text_size_mobile }}px;
+      padding: 15px;
+    }
+  }
+{% endstyle %}
+
+<freeform-section-{{ ai_gen_id }}
+  class="ai-freeform-section-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-freeform-container-{{ ai_gen_id }}">
+    {% for i in (1..6) %}
+      {% liquid
+        assign element_type_key = 'element_' | append: i | append: '_type'
+        assign element_enabled_key = 'element_' | append: i | append: '_enabled'
+        assign text_content_key = 'element_' | append: i | append: '_text'
+        assign image_key = 'element_' | append: i | append: '_image'
+        assign video_key = 'element_' | append: i | append: '_video'
+
+        assign element_type = block.settings[element_type_key]
+        assign element_enabled = block.settings[element_enabled_key]
+        assign text_content = block.settings[text_content_key]
+        assign image = block.settings[image_key]
+        assign video = block.settings[video_key]
+      %}
+
+      {% if element_enabled %}
+        <div class="ai-freeform-element-{{ ai_gen_id }} ai-freeform-element-{{ ai_gen_id }}-{{ i }}">
+          {% case element_type %}
+            {% when 'text' %}
+              <div class="ai-freeform-text-{{ ai_gen_id }}">
+                {% if text_content != blank %}
+                  {{ text_content }}
+                {% else %}
+                  <p>Add your text content here</p>
+                {% endif %}
+              </div>
+
+            {% when 'image' %}
+              <div class="ai-freeform-image-{{ ai_gen_id }}">
+                {% if image %}
+                  <img
+                    src="{{ image | image_url: width: 800 }}"
+                    alt="{{ image.alt | escape }}"
+                    loading="lazy"
+                    width="{{ image.width }}"
+                    height="{{ image.height }}"
+                  >
+                {% else %}
+                  <div class="ai-freeform-image-placeholder-{{ ai_gen_id }}">
+                    {{ 'image' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+              </div>
+
+            {% when 'video' %}
+              <div class="ai-freeform-video-{{ ai_gen_id }}">
+                {% if video %}
+                  <video
+                    controls
+                    preload="metadata"
+                    width="100%"
+                    height="auto"
+                  >
+                    <source src="{{ video }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                {% else %}
+                  <div class="ai-freeform-video-placeholder-{{ ai_gen_id }}">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polygon points="5,3 19,12 5,21"></polygon>
+                    </svg>
+                  </div>
+                {% endif %}
+              </div>
+          {% endcase %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</freeform-section-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FreeformSection{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.checkOverlaps();
+        window.addEventListener('resize', () => this.checkOverlaps());
+      }
+
+      checkOverlaps() {
+        const elements = this.querySelectorAll('.ai-freeform-element-{{ ai_gen_id }}');
+        
+        elements.forEach(element => {
+          element.style.zIndex = '1';
+        });
+
+        for (let i = 0; i < elements.length; i++) {
+          for (let j = i + 1; j < elements.length; j++) {
+            if (this.isOverlapping(elements[i], elements[j])) {
+              elements[j].style.zIndex = '2';
+            }
+          }
+        }
+      }
+
+      isOverlapping(el1, el2) {
+        const rect1 = el1.getBoundingClientRect();
+        const rect2 = el2.getBoundingClientRect();
+
+        return !(
+          rect1.right < rect2.left ||
+          rect1.left > rect2.right ||
+          rect1.bottom < rect2.top ||
+          rect1.top > rect2.bottom
+        );
+      }
+    }
+
+    customElements.define('freeform-section-{{ ai_gen_id }}', FreeformSection{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Freeform content section",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section layout"
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "unit": "px",
+      "label": "Section height (desktop)",
+      "default": 800
+    },
+    {
+      "type": "range",
+      "id": "section_height_mobile",
+      "min": 300,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Section height (mobile)",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 60
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Text style"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size (desktop)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size (mobile)",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_background_color",
+      "label": "Text background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "text_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Text border radius",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Image style"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Image border radius",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Video style"
+    },
+    {
+      "type": "range",
+      "id": "video_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Video border radius",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Element 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "element_1_enabled",
+      "label": "Enable element 1",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "element_1_type",
+      "label": "Element type",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "text"
+    },
+    {
+      "type": "richtext",
+      "id": "element_1_text",
+      "label": "Text content",
+      "default": "<p>Your text content goes here</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "element_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "element_1_video",
+      "label": "Video URL"
+    },
+    {
+      "type": "range",
+      "id": "element_1_x_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (desktop)",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "element_1_y_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (desktop)",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "element_1_scale_desktop",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "label": "Scale (desktop)",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "element_1_x_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (mobile)",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "element_1_y_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (mobile)",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "element_1_scale_mobile",
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.1,
+      "label": "Scale (mobile)",
+      "default": 0.8
+    },
+    {
+      "type": "header",
+      "content": "Element 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "element_2_enabled",
+      "label": "Enable element 2",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "element_2_type",
+      "label": "Element type",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "richtext",
+      "id": "element_2_text",
+      "label": "Text content"
+    },
+    {
+      "type": "image_picker",
+      "id": "element_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "element_2_video",
+      "label": "Video URL"
+    },
+    {
+      "type": "range",
+      "id": "element_2_x_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (desktop)",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "element_2_y_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (desktop)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "element_2_scale_desktop",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "label": "Scale (desktop)",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "element_2_x_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "element_2_y_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "element_2_scale_mobile",
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.1,
+      "label": "Scale (mobile)",
+      "default": 0.8
+    },
+    {
+      "type": "header",
+      "content": "Element 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "element_3_enabled",
+      "label": "Enable element 3",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "element_3_type",
+      "label": "Element type",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "video"
+    },
+    {
+      "type": "richtext",
+      "id": "element_3_text",
+      "label": "Text content"
+    },
+    {
+      "type": "image_picker",
+      "id": "element_3_image",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "element_3_video",
+      "label": "Video URL"
+    },
+    {
+      "type": "range",
+      "id": "element_3_x_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (desktop)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "element_3_y_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "element_3_scale_desktop",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "label": "Scale (desktop)",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "element_3_x_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (mobile)",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "element_3_y_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (mobile)",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "element_3_scale_mobile",
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.1,
+      "label": "Scale (mobile)",
+      "default": 0.8
+    },
+    {
+      "type": "header",
+      "content": "Element 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "element_4_enabled",
+      "label": "Enable element 4",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "element_4_type",
+      "label": "Element type",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "text"
+    },
+    {
+      "type": "richtext",
+      "id": "element_4_text",
+      "label": "Text content"
+    },
+    {
+      "type": "image_picker",
+      "id": "element_4_image",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "element_4_video",
+      "label": "Video URL"
+    },
+    {
+      "type": "range",
+      "id": "element_4_x_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (desktop)",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "element_4_y_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (desktop)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "element_4_scale_desktop",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "label": "Scale (desktop)",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "element_4_x_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "element_4_y_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (mobile)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "element_4_scale_mobile",
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.1,
+      "label": "Scale (mobile)",
+      "default": 0.8
+    },
+    {
+      "type": "header",
+      "content": "Element 5"
+    },
+    {
+      "type": "checkbox",
+      "id": "element_5_enabled",
+      "label": "Enable element 5",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "element_5_type",
+      "label": "Element type",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "richtext",
+      "id": "element_5_text",
+      "label": "Text content"
+    },
+    {
+      "type": "image_picker",
+      "id": "element_5_image",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "element_5_video",
+      "label": "Video URL"
+    },
+    {
+      "type": "range",
+      "id": "element_5_x_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (desktop)",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "element_5_y_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (desktop)",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "element_5_scale_desktop",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "label": "Scale (desktop)",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "element_5_x_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (mobile)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "element_5_y_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (mobile)",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "element_5_scale_mobile",
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.1,
+      "label": "Scale (mobile)",
+      "default": 0.8
+    },
+    {
+      "type": "header",
+      "content": "Element 6"
+    },
+    {
+      "type": "checkbox",
+      "id": "element_6_enabled",
+      "label": "Enable element 6",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "element_6_type",
+      "label": "Element type",
+      "options": [
+        {
+          "value": "text",
+          "label": "Text"
+        },
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "video"
+    },
+    {
+      "type": "richtext",
+      "id": "element_6_text",
+      "label": "Text content"
+    },
+    {
+      "type": "image_picker",
+      "id": "element_6_image",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "element_6_video",
+      "label": "Video URL"
+    },
+    {
+      "type": "range",
+      "id": "element_6_x_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "element_6_y_desktop",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (desktop)",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "element_6_scale_desktop",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "label": "Scale (desktop)",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "element_6_x_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Horizontal position (mobile)",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "element_6_y_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "label": "Vertical position (mobile)",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "element_6_scale_mobile",
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.1,
+      "label": "Scale (mobile)",
+      "default": 0.8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Freeform content section"
+    }
+  ]
+}
+{% endschema %}

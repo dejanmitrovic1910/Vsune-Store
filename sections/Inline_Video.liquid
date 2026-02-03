@@ -1,0 +1,166 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .sectionWrapper {
+    padding-top: {{ section.settings.padding_top | times: 0.50 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.50 | round: 0 }}px;
+    {% unless section.settings.background == blank %}
+      margin-top: {{ section.settings.padding_top | times: 0.50 | round: 0 }}px;
+      margin-bottom: {{ section.settings.padding_bottom | times: 0.50 | round: 0 }}px;
+    {% endunless %}
+  }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .sectionWrapper  {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+      {% unless section.settings.background == blank %}
+        margin-top: {{ section.settings.padding_top }}px;
+        margin-bottom: {{ section.settings.padding_bottom }}px;
+      {% endunless %}
+    }
+  }
+{%- endstyle -%}
+
+{%- assign sectionUID = section.id | split: "__" | last | handleize | prepend: 'section_' -%}
+<div class="sectionWrapper"{% unless section.settings.background == blank %} style="background: {{ section.settings.background }}"{% endunless %}>
+  <div class="{% unless section.settings.is_fullwidth %} container--large {% else %} container--fullwidth {% endunless %} {% unless section.settings.remove_margin %} container--vertical-space{% if section.settings.gutter_decrease %}-small{% endif %} {% endunless %} {% if section.settings.remove_bottom_margin %} container--negative-margin {% endif %}">
+    <div class="inline-video-wrapper">
+      {% if section.settings.video_url != blank %}
+        <div class="video-container" id="{{ sectionUID }}">
+          <video playsinline="playsinline" loop="loop" preload="metadata">
+            <source media="(min-width: 1024px)" src="{{ section.settings.video_url }}" type="video/mp4">
+            <source src="{{ section.settings.mobile_video_url }}" type="video/mp4">
+          </video>
+          {% unless section.settings.thumbnail == blank %}
+          <div class="fakePoster">
+            {%- if section.settings.mobile_thumbnail == blank -%}
+              <img src="{{ section.settings.thumbnail | image_url}}">
+            {%- else -%}
+              <picture>
+                <source media="(min-width: 1024px)" srcset="{{ section.settings.thumbnail | image_url}}">
+                <source srcset="{{ section.settings.mobile_thumbnail | image_url}}">
+                <img src="{{ section.settings.thumbnail | image_url}}">
+              </picture>
+            {%- endif -%}
+          </div>
+          {% endunless %}
+          <button class="play"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></div></button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+function playPauseMedia{{ sectionUID }}() {
+  if (media{{ sectionUID }}.paused) {
+    media{{ sectionUID }}.play();
+    wrapper{{ sectionUID }}.classList.add('playing');
+   } else {
+    media{{ sectionUID }}.pause();
+    wrapper{{ sectionUID }}.classList.remove('playing');
+  }
+}
+
+const media{{ sectionUID }} = document.querySelector("#{{ sectionUID }} video");
+const play{{ sectionUID }} = document.querySelector("#{{ sectionUID }} .play");
+const wrapper{{ sectionUID }} = document.querySelector("#{{ sectionUID }}");
+media{{ sectionUID }}.removeAttribute("controls");
+play{{ sectionUID }}.addEventListener("click", playPauseMedia{{ sectionUID }});
+</script>
+
+{% schema %}
+{
+  "name": "Inline Video",
+  "settings": [
+   
+
+    
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Desktop Video",
+      "info": "Upload to Content > Files and then get the link"
+    },
+    {
+      "type": "text",
+      "id": "mobile_video_url",
+      "label": "Mobile Video",
+      "info": "Upload to Content > Files and then get the link"
+    },
+        {
+      "type": "image_picker",
+      "id": "thumbnail",
+      "label": "Video thumbnail"
+    },
+      {
+      "type": "image_picker",
+      "id": "mobile_thumbnail",
+      "label": "Mobile video thumbnail"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bundle-extra-words.sections.headings.gutter.label"
+    },
+        {
+      "type": "checkbox",
+      "id": "is_fullwidth",
+      "label": "t:sections.local-extra-words.sections.rich-text.settings.fullwidth.label",
+      "default": false,
+      "info": "t:sections.local-extra-words.sections.rich-text.settings.fullwidth.info"
+    },
+    {
+  "type": "color_background",
+  "id": "background",
+  "label": "Background"
+},
+    {
+      "type": "checkbox",
+      "id": "gutter_decrease",
+      "label": "t:sections.bundle-extra-words.sections.headings.gutter.content",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_margin",
+      "label": "t:sections.local-extra-words.sections.rich-text.settings.remove_margin.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_bottom_margin",
+      "label": "t:sections.local-extra-words.settings_schema.layout.sections.remove_bottom_margin",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    
+  ],
+  "presets": [
+    {
+      "name": "Inline Video",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,98 @@
+{% schema %}
+{
+  "name": "Test Section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "box1_color",
+      "label": "Color of Box 1",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "box2_color",
+      "label": "Color of Box 2",
+      "default": "#000000"
+    }
+  ]
+}
+{% endschema %}
+
+{% style %}
+body {
+    background-color: #333;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    text-align: center;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.btn-download, .btn-learn {
+    color: #fff;
+    background-color: #f00;
+    border: none;
+    border-radius: 5px;
+    padding: 15px 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-download:hover, .btn-learn:hover {
+    background-color: #ff0;
+}
+
+
+{% endstyle %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Share Files Anywhere</h1>
+        </div>
+        <div class="content">
+            <img src="cloud-sharing-web-app-cover-10721821a39e28b295e481b642a2dc60.png" alt="Cloud Sharing">
+            <div class="button-container">
+                <button class="btn-download">Download Now</button>
+                <button class="btn-learn">Learn More</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{{ 'section-account.css' | asset_url | stylesheet_tag }}
+
+{%- render 'breadcrumb', container: 'compact', vertical_space: 'vertical-space-xsmall', style: 'breadcrumb-main--margin' -%}
+
+<div class="container--compact container--vertical-space-small">
+	
+	<div class="account">
+
+		<h1 class="heading-size--page-title" style="margin-bottom:var(--compact-header-padding)">{{ 'customers.register_page.title' | t }}</h1>
+
+		<hr class="account-divider gutter-top--large" />
+
+		<div class="account__form-block gutter-top--large">
+		{% form 'create_customer', class: 'simple-form' %}
+
+			{% render 'form-errors', form: form %}
+		
+			<div class="account__form-row">
+				<label for="first_name" class="hidden">{{ 'customers.register_page.form.first_name_label' | t }}</label>
+				<input type="text" value="" name="customer[first_name]" id="first_name" placeholder="{{ 'customers.register_page.form.first_name_label' | t }}" {% if form.errors contains "first_name" %} class="error"{% endif %} autocapitalize="words" autofocus>
+			</div>
+			
+			<div class="account__form-row">
+				<label for="last_name" class="hidden">{{ 'customers.register_page.form.last_name_label' | t }}</label>
+				<input type="text" value="" name="customer[last_name]" id="last_name" placeholder="{{ 'customers.register_page.form.last_name_label' | t }}" {% if form.errors contains "last_name" %} class="error"{% endif %} autocapitalize="words">
+			</div>
+
+			<div class="account__form-row">
+				<label for="email" class="hidden">{{ 'customers.register_page.form.email_label' | t }}</label>
+				<input type="email" value="" name="customer[email]" id="email" placeholder="{{ 'customers.register_page.form.email_label' | t }}" {% if form.errors contains "email" %} class="error"{% endif %} autocorrect="off" autocapitalize="off">
+			</div>
+
+			<div class="account__form-row">
+				<label for="password" class="hidden">{{ 'customers.register_page.form.password_label' | t }}</label>
+				<input type="password" value="" name="customer[password]" id="create_password" placeholder="{{ 'customers.register_page.form.password_label' | t }}" {% if form.errors contains "password" %} class="error"{% endif %}>
+			</div>
+
+			{%- unless section.settings.licence == blank -%}
+				<div class="account__form-row licence-row">
+					<div class="rte">
+						{%- unless section.settings.licence-title == blank -%}
+							<h3>{{ section.settings.licence-title }}</h3>
+						{%- endunless -%}
+						{{ section.settings.licence }}
+					</div>
+				</div>
+			{%- endunless -%}
+			{%- if section.settings.show_terms -%}
+
+			<div class="register_tier">
+				<div class="">
+					<input class="styledRadio" type="radio" name="customer[tags]" value="Individual" checked="checked" id="customerTierIndividual">
+					<label for="customerTierIndividual">
+						<span class="not_checked"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path d="M32.1 5.7c-3.9-1.8-8.3-2.2-12.5-1.2-4.2 1-8 3.2-10.8 6.5C6 14.3 4.3 18.4 4 22.7c-.3 4.3.8 8.6 3.2 12.2s5.8 6.4 9.8 7.9c4 1.5 8.5 1.6 12.6.4 4.1-1.2 7.8-3.7 10.3-7.2 2.6-3.5 4-7.7 4-12v-1.8m-28 20.1c3.9 1.8 8.3 2.2 12.5 1.2 4.2-1 8-3.2 10.8-6.5 2.8-3.3 4.5-7.4 4.8-11.7.3-4.3-.8-8.6-3.2-12.2S35 6.7 31 5.2c-4-1.5-8.5-1.6-12.6-.4C14.3 6 10.6 8.5 8.1 12c-2.6 3.5-4 7.7-4 12" style="fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px"/></svg></span>
+						<span class="is_checked"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M32.1 5.7c-3.9-1.8-8.3-2.2-12.5-1.2-4.2 1-8 3.2-10.8 6.5C6 14.3 4.3 18.4 4 22.7c-.3 4.3.8 8.6 3.2 12.2 2.4 3.6 5.8 6.4 9.8 7.9s8.5 1.6 12.6.4c4.1-1.2 7.8-3.7 10.3-7.2 2.6-3.5 4-7.7 4-12v-1.8m-28 20.1c3.9 1.8 8.3 2.2 12.5 1.2s8-3.2 10.8-6.5 4.5-7.4 4.8-11.7c.3-4.3-.8-8.6-3.2-12.2S35 6.7 31 5.2s-8.5-1.6-12.6-.4C14.3 6 10.6 8.5 8.1 12c-2.6 3.5-4 7.7-4 12" style="fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px"/><circle cx="24" cy="24" r="12.1"/></svg></span>
+						Individual
+					</label>
+				</div>
+				<div class="">
+					<input class="styledRadio" type="radio" name="customer[tags]" value="Enterprise" id="customerTierEnterprise">
+					<label for="customerTierEnterprise">
+						<span class="not_checked"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path d="M32.1 5.7c-3.9-1.8-8.3-2.2-12.5-1.2-4.2 1-8 3.2-10.8 6.5C6 14.3 4.3 18.4 4 22.7c-.3 4.3.8 8.6 3.2 12.2s5.8 6.4 9.8 7.9c4 1.5 8.5 1.6 12.6.4 4.1-1.2 7.8-3.7 10.3-7.2 2.6-3.5 4-7.7 4-12v-1.8m-28 20.1c3.9 1.8 8.3 2.2 12.5 1.2 4.2-1 8-3.2 10.8-6.5 2.8-3.3 4.5-7.4 4.8-11.7.3-4.3-.8-8.6-3.2-12.2S35 6.7 31 5.2c-4-1.5-8.5-1.6-12.6-.4C14.3 6 10.6 8.5 8.1 12c-2.6 3.5-4 7.7-4 12" style="fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px"/></svg></span>
+						<span class="is_checked"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M32.1 5.7c-3.9-1.8-8.3-2.2-12.5-1.2-4.2 1-8 3.2-10.8 6.5C6 14.3 4.3 18.4 4 22.7c-.3 4.3.8 8.6 3.2 12.2 2.4 3.6 5.8 6.4 9.8 7.9s8.5 1.6 12.6.4c4.1-1.2 7.8-3.7 10.3-7.2 2.6-3.5 4-7.7 4-12v-1.8m-28 20.1c3.9 1.8 8.3 2.2 12.5 1.2s8-3.2 10.8-6.5 4.5-7.4 4.8-11.7c.3-4.3-.8-8.6-3.2-12.2S35 6.7 31 5.2s-8.5-1.6-12.6-.4C14.3 6 10.6 8.5 8.1 12c-2.6 3.5-4 7.7-4 12" style="fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px"/><circle cx="24" cy="24" r="12.1"/></svg></span>
+						Enterprise
+					</label>
+				</div>
+			</div>
+
+			<div class="modal__checkbox">    
+                        <input type="checkbox" value="accepted" id="registerAgreed">
+                        {%- assign terms_link = '/policies/terms-of-service' -%}
+                        {%- if section.settings.terms_link -%}
+                        	{%- assign terms_link = section.settings.terms_link -%}
+                        {%- endif -%}
+                        <label for="registerAgreed">
+                            <span class="not_checked"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path d="M32.1 5.7c-3.9-1.8-8.3-2.2-12.5-1.2-4.2 1-8 3.2-10.8 6.5C6 14.3 4.3 18.4 4 22.7c-.3 4.3.8 8.6 3.2 12.2s5.8 6.4 9.8 7.9c4 1.5 8.5 1.6 12.6.4 4.1-1.2 7.8-3.7 10.3-7.2 2.6-3.5 4-7.7 4-12v-1.8m-28 20.1c3.9 1.8 8.3 2.2 12.5 1.2 4.2-1 8-3.2 10.8-6.5 2.8-3.3 4.5-7.4 4.8-11.7.3-4.3-.8-8.6-3.2-12.2S35 6.7 31 5.2c-4-1.5-8.5-1.6-12.6-.4C14.3 6 10.6 8.5 8.1 12c-2.6 3.5-4 7.7-4 12" style="fill:none;stroke:#000;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px"/></svg></span>
+                            <span class="is_checked"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none"><path stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M44 22.16V24A20 20 0 1 1 32.14 5.72M44 8 24 28.02l-6-6"/></svg></span>
+                            <span>{{ 'token_management.agreement.have_read_and_agree_html' | t: link: terms_link }}</span>
+                        </label>
+                    </div>
+			{%- endif -%}
+
+			<div class="account__form-row form-actions flex-buttons{% if section.settings.show_terms %} blocked-submit{% endif %}">
+				<input class="button button--solid button--regular" id="licenceRegisterButton" type="submit" value="{{ 'customers.register_page.form.submit_button' | t }}">
+			</div>
+			
+			<div class="account__form-row text-size--small">
+				{{ 'customers.register_page.login_text' | t }} <a href="{{ routes.account_login_url }}">{{ 'customers.login_page.form_login_button' | t }}</a>
+			</div>
+
+		{% endform %}
+		</div>
+	</div>
+
+</div>
+
+{%- if section.settings.show_terms -%}
+<script>
+
+    function toggleLicenseButtonDisabled(e) {
+        if(document.getElementById('registerAgreed')) {
+            if(document.getElementById('licenceRegisterButton')) {
+                if(document.getElementById('registerAgreed').checked) {
+                    document.getElementById('licenceRegisterButton').removeAttribute('disabled');
+                } else {
+                    document.getElementById('licenceRegisterButton').setAttribute('disabled','disabled');
+                }
+            }
+        }    
+    }
+
+	document.addEventListener("DOMContentLoaded", function() {
+ 		if(document.querySelector('.blocked-submit') !== null) {
+ 			document.querySelector('.blocked-submit .button').setAttribute('disabled','disabled');
+ 		}
+	});
+
+	if(document.getElementById('registerAgreed')) {
+        document.getElementById('registerAgreed').onclick = toggleLicenseButtonDisabled;
+    }
+</script>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "t:sections.local-extra-words.sections.customers.register.name",
+    "class": "section--remove-bottom-margin-after",
+      "settings": [
+       {
+        "type": "text",
+        "id": "licence-title",
+        "label": "License title",
+        "default": "License"
+      },
+ 	{
+        "type": "richtext",
+        "id": "licence",
+        "label": "License information"
+      },
+      		{
+				"type": "checkbox",
+				"id": "show_terms",
+				"label": "Show terms",
+        "default": false
+			},
+			{
+			"type": "url",
+			"id": "terms_link",
+			"label": "Terms link"
+		}
+    ]
+  
+  }
+{% endschema %}

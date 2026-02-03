@@ -1,0 +1,139 @@
+{%- comment -%}<!-- now the customer has logged in, check if the tier product they have in their cart is the correct one for them: /-->{%- endcomment -%}
+
+{%- assign account_redirection_url = '/account/' -%}
+{%- if customer.metafields.absolute.team.value.system.id -%}
+    {%- assign account_redirection_url = '/community/account/?id=' | append: customer.metafields.absolute.team.value.system.id | append: '&cid=' | append: customer.id -%}
+{%- endif -%}
+
+{%- if customer == nil -%}
+    <script>
+    window.location = '/';
+    </script>
+{%- elsif cart.empty? or settings.topup_product == blank -%}
+    <script>
+    window.location = '{{ account_redirection_url }}';
+    </script>
+{%- else -%}
+
+
+
+    {%- if customer.metafields.absolute.account_type == 'Viewer' or customer.metafields.absolute.account_type == 'Removed' -%}
+        {%- comment -%}<!-- can't purchase, so remove all items /-->{%- endcomment -%}
+        <script>
+        fetch('/cart/clear.js', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json'
+        }
+        })
+        .then(response => {
+        return response.json();
+        })
+        .finally(() => {
+        window.location = '{{ account_redirection_url }}';
+        });
+        </script>
+    {%- elsif customer.metafields.absolute.account_type == 'Member' -%}
+        {%- comment -%}<!-- can't purchase top up or subscriptions /-->{%- endcomment -%}
+        {%- for item in cart.items -%}
+            {%- if item.product.id == settings.topup_product.id or item.product.id == settings.subscription_product.id -%}
+                <script>
+                fetch('/cart/clear.js', {
+                method: 'POST',
+                headers: {
+                'Content-Type': 'application/json'
+                }
+                })
+                .then(response => {
+                return response.json();
+                })
+                .finally(() => {
+                window.location = '{{ account_redirection_url }}';
+                });
+                </script>
+            {%- endif -%}
+        {%- endfor -%}
+    {%- else -%}
+        {%- assign customersTierLower = 'free' -%}
+        {%- assign thisCustomersTeamReference = customer.metafields.absolute.team.value.system.handle -%}
+        {%- unless shop.metaobjects.team[thisCustomersTeamReference].tier.value == blank -%}
+            {%- assign customersTierLower = shop.metaobjects.team[thisCustomersTeamReference].tier.value | downcase -%}
+        {%- endunless -%}
+
+        {%- for item in cart.items -%}
+            {%- if item.product.id == settings.topup_product.id -%}
+                {%- comment -%}<!-- has a topup product, see what tier it is: /-->{%- endcomment -%}
+                {%- assign foundAMatch = false -%}
+                {%- assign requiredID = '' -%}
+                {%- for topUpVariant in settings.topup_product.variants -%}
+                    {%- assign topUpVariantTitleLower = topUpVariant.title | split: " / " | first | downcase -%}
+                    {%- if customersTierLower contains topUpVariantTitleLower -%}
+                        {%- assign requiredID = topUpVariant.id -%}
+                        {%- if topUpVariant.id == item.variant_id -%}
+                            {%- assign foundAMatch = true -%}
+                        {%- endif -%}
+                    {%- endif -%}
+                {%- endfor -%}
+                {%- if foundAMatch -%}
+                    <script>
+                    window.location = '/checkout/';
+                    </script>
+                {%- else -%}
+                    {%- comment -%}<!-- remove this tier and add the correct one /-->{%- endcomment -%}
+                    <script>
+                    let updates = {
+                    {{ requiredID }}: 1,
+                    {{ item.variant_id }}: 0
+                    };
+
+                    fetch('/cart/update.js', {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ updates })
+                    })
+                    .then(response => {
+                    return response.json();
+                    })
+                    .catch((error) => {
+                    console.error('Error:', error);
+                    })
+                    .finally(() => {
+                    window.location = '/checkout/';
+                    });
+                    </script>
+                {%- endif -%}
+            {%- elsif item.product.id == settings.subscription_product.id -%}
+                {%- unless customersTierLower == 'free' -%}
+                    {%- comment -%}<!-- don't allow them to add a second subscription: /-->{%- endcomment -%}
+                    <script>
+                    fetch('/cart/clear.js', {
+                    method: 'POST',
+                    headers: {
+                    'Content-Type': 'application/json'
+                    }
+                    })
+                    .then(response => {
+                    return response.json();
+                    })
+                    .finally(() => {
+                    window.location = '{{ account_redirection_url }}';
+                    });
+                    </script>
+                {%- endunless -%}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- endif -%}
+    <script>
+    {%- if cart.empty? -%}
+
+        window.location = '{{ account_redirection_url }}';
+    {%- else -%}
+        window.location = '/cart/';
+
+    {%- endif -%}
+
+    </script>
+    
+{%- endif -%}

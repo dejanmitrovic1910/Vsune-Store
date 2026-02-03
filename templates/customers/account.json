@@ -1,0 +1,22 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "customers-account",
+      "settings": {
+        "blocked_email_domains": "Gmail.com\nYahoo.com\nOutlook.com\niCloud.com\nAOL.com\nMail.com\nYandex.ru\nQQ.com\nprotonmail.com\nme.com\ngmx.com\nnaver.com\norange.fr\nhotmail.com\nmsn.com\nlive.com\nmail.ru\nweb.de"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

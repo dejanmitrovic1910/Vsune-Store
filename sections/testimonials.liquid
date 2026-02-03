@@ -1,0 +1,443 @@
+{{ 'section-testimonials.css' | asset_url | stylesheet_tag }}
+{%- if section.blocks.size > 1 and section.settings.layout_mode == "slider" -%}
+  {{ 'slick.css' | asset_url | stylesheet_tag }}
+  {{ 'slick-theme.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- style -%}
+
+#shopify-section-{{ section.id }} {
+  background-color: {{ section.settings.color_background_container }};
+  color: {{ section.settings.color_text_container }};
+  padding-top: {{ section.settings.padding_top | times: 0.50 | round: 0 }}px;
+  padding-bottom: {{ section.settings.padding_bottom | times: 0.50 | round: 0 }}px;
+  overflow: hidden;
+}
+
+#shopify-section-{{ section.id }} .css-slider-button svg path {
+    fill: {{ section.settings.color_text_container }};
+    stroke: {{ section.settings.color_text_container }};
+}
+
+@media screen and (min-width: 990px) {
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+}
+
+{%- endstyle -%}
+
+{%- render 'custom-colors', id: section.id, text: section.settings.color_text_main, background: section.settings.color_background_main, borders: section.settings.color_borders_main, hide_borders: section.settings.color_hide_borders, border_radius: section.settings.border_radius -%}
+
+<div class="testimonial-wrapper container--large {% if section.settings.gutter_decrease %}-small{% endif %} remove-empty-space">
+
+  {% if section.settings.heading %}
+    <{{section.settings.seo_h_tag}} class="text-size--medium gutter-bottom--none">{{section.settings.heading }}</{{section.settings.seo_h_tag}}>
+  {% endif %}
+  {% if section.settings.subheading %}
+    <h3 class="text-size--small gutter-bottom--large">{{ section.settings.subheading }}</h3>
+  {% endif %}
+</div>
+  <div class="testimonial-overflow-wrapper">
+  <div id="element-{{ section.id }}" class="testimonial-overflow-internal">
+
+    {%- if section.blocks.size > 1 and section.settings.layout_mode == "slider" -%}
+      <div class="testimonial-slider slider" >
+        {%- for block in section.blocks -%}
+
+        <div id="element-{{ block.id }}" class="testimonial card js-slider-item gutter--regular" {{ block.shopify_attributes }}>
+          <div class="testimonial__avatar">
+            {%- unless block.settings.image == blank -%}
+            <div class="testimonial__avatar-image">
+              <figure class="lazy-image" data-ratio style="padding-top: 100%">
+                <img
+                        src="{{ block.settings.image | image_url: width: 70, height: 70, crop: 'center' }}" alt="{{ block.settings.image.alt | escape }}"
+                        srcset="{{ block.settings.image | image_url: width: 70, height: 70, crop: 'center' }} 70w, {{ block.settings.image | image_url: width: 140, height: 140, crop: 'center' }} 140w, {{ block.settings.image | image_url: width: 210, height: 210, crop: 'center' }} 210w"
+                        loading="lazy"
+                        sizes="70px"
+                        width="70" height="70"
+                        onload="this.parentNode.classList.add('lazyloaded')"
+                />
+              </figure>
+            </div>
+            {%- endunless -%}
+
+            <div class="testimonial__avatar-info">
+              {%- unless block.settings.author_name == blank -%}
+              <span class="name">{{ block.settings.author_name | escape }}</span>
+              {%- endunless -%}
+
+              {%- unless block.settings.author_title == blank -%}
+              <span class="position">{{ block.settings.author_title | escape }}</span>
+              {%- endunless -%}
+            </div>
+          </div>
+
+          {%- unless block.settings.quote == blank -%}
+          <blockquote class="testimonial__quote gutter-top--regular rte">
+            {{ block.settings.quote }}
+          </blockquote>
+          {%- endunless -%}
+        </div>
+
+        {%- endfor %}
+      </div>
+    {%- else -%}
+
+    <div class="grid grid--{%- if section.settings.layout_mode == "slider" -%}slider{% else %}layout{% endif %} grid-4 grid-portable-3 grid-palm-1 grid--align-items-stretch testimonials testimonials--{{ section.settings.content_alignment }}">
+      
+      {%- for block in section.blocks -%}
+
+        <div id="element-{{ block.id }}" class="testimonial card js-slider-item gutter--regular" {{ block.shopify_attributes }}>
+
+          <div class="testimonial__avatar">
+            
+            {%- unless block.settings.image == blank -%}
+              <div class="testimonial__avatar-image">
+                <figure class="lazy-image" data-ratio style="padding-top: 100%">
+                    <img
+                        src="{{ block.settings.image | image_url: width: 70, height: 70, crop: 'center' }}" alt="{{ block.settings.image.alt | escape }}"
+                        srcset="{{ block.settings.image | image_url: width: 70, height: 70, crop: 'center' }} 70w, {{ block.settings.image | image_url: width: 140, height: 140, crop: 'center' }} 140w, {{ block.settings.image | image_url: width: 210, height: 210, crop: 'center' }} 210w"
+                        loading="lazy"
+                        sizes="70px"
+                        width="70" height="70"
+    onload="this.parentNode.classList.add('lazyloaded')"
+                    />
+                </figure>
+              </div>
+            {%- endunless -%}
+
+            <div class="testimonial__avatar-info">
+              {%- unless block.settings.author_name == blank -%}
+                <span class="name">{{ block.settings.author_name | escape }}</span>
+              {%- endunless -%}
+
+              {%- unless block.settings.author_title == blank -%}
+                <span class="position">{{ block.settings.author_title | escape }}</span>
+              {%- endunless -%}
+            </div>
+          </div>
+
+          {%- unless block.settings.quote == blank -%}
+            <blockquote class="testimonial__quote gutter-top--regular rte">
+              {{ block.settings.quote }}
+            </blockquote>
+          {%- endunless -%}
+        </div>
+
+        {%- endfor %}
+
+      </div>
+
+    {%- endif -%}
+
+  </div>
+</div>
+
+
+
+  {%- render 'section-footer', button: section.settings.cta_label, button_label: section.settings.cta_label, link: section.settings.cta_url -%}
+
+{%- if section.blocks.size > 1 and section.settings.layout_mode == "slider" -%}
+    <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script>
+    <script src="{{ 'slick.min.js' | asset_url }}" defer></script>
+    <script type="text/javascript">
+      $(document).on('ready', function() {
+        $("#shopify-section-{{ section.id }} .testimonial-slider").slick({
+          dots: false,
+          infinite: true,
+          centerMode: true,
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          responsive: [
+            {
+              breakpoint: 980,
+              settings: {
+                slidesToShow: 3
+              }
+            },
+            {
+              breakpoint: 768,
+              settings: {
+                slidesToShow: 2
+              }
+            },
+            {
+              breakpoint: 480,
+              settings: {
+                slidesToShow: 1
+              }
+            }
+          ]
+        });
+      });
+    </script>
+{%- endif -%}
+
+
+{% schema %}
+{
+  "name": "t:sections.testimonials.name",
+  "class": "mount-css-slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.bundle-extra-words.sections.headings.name"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.local-extra-words.sections.headings.heading",
+      "default": "Testimonials"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:sections.local-extra-words.sections.headings.subheading",
+      "default": "Show <strong>your clients'</strong> thoughts"
+    },
+    {
+      "type": "select",
+      "id": "section_heading_size",
+      "label": "t:sections.bundle-extra-words.sections.headings.size.label",
+      "options": [
+        {
+          "value": "text-size--regular",
+          "label": "t:sections.bundle-extra-words.sections.headings.size.option_1"
+        },
+        {
+          "value": "text-size--large",
+          "label": "t:sections.bundle-extra-words.sections.headings.size.option_2"
+        }
+      ],
+      "default": "text-size--regular"
+    },
+    {
+      "type": "select",
+      "id": "section_heading_layout",
+      "label": "t:sections.bundle-extra-words.sections.headings.alignment.label",
+      "options": [
+        {
+          "value": "section-heading--left section-heading--one-row",
+          "label": "t:sections.bundle-extra-words.sections.headings.alignment.option_1",
+          "group": "t:sections.bundle-extra-words.sections.headings.layout.option_1"
+        },
+        {
+          "value": "section-heading--left section-heading--two-rows",
+          "label": "t:sections.bundle-extra-words.sections.headings.alignment.option_1",
+          "group": "t:sections.bundle-extra-words.sections.headings.layout.option_2"
+        },
+        {
+          "value": "section-heading--center section-heading--two-rows",
+          "label": "t:sections.bundle-extra-words.sections.headings.alignment.option_2",
+          "group": "t:sections.bundle-extra-words.sections.headings.layout.option_2"
+        }
+      ],
+      "default": "section-heading--left section-heading--one-row"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.bundle-extra-words.settings_schema.labels.button_text"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "t:sections.bundle-extra-words.settings_schema.labels.button_url"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bundle-extra-words.sections.headings.layout.label"
+    },
+    {
+      "type": "select",
+      "id": "layout_mode",
+      "label": "t:sections.featured-collection.settings.layout.label",
+      "options": [
+        {
+          "label": "t:sections.featured-collection.settings.layout.options__1.label",
+          "value": "slider"
+        },
+        {
+          "label": "t:sections.featured-collection.settings.layout.options__2.label",
+          "value": "grid"
+        }
+      ],
+      "default": "slider"
+    },
+    {
+      "id": "content_alignment",
+      "type": "select",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.rich-text.settings.text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.rich-text.settings.text_alignment.options__2.label"
+        }
+      ],
+      "default": "left",
+      "label": "t:sections.rich-text.settings.text_alignment.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bundle-extra-words.settings_schema.card.settings.design.header"
+    },
+    {
+      "type": "color",
+      "id": "color_background_container",
+      "label": "Container Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "color_text_container",
+      "label": "Container Text Colour",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "color_background_main",
+      "label": "t:sections.split-extra-words.settings_schema.colors.settings.background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "color_text_main",
+      "label": "t:sections.split-extra-words.settings_schema.colors.settings.text",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "color_borders_main",
+      "label": "t:sections.local-extra-words.settings_schema.colors.settings.borders",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:sections.bundle-extra-words.settings_schema.buttons.settings.border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "color_hide_borders",
+      "label": "t:sections.local-extra-words.settings_schema.colors.settings.hide_border",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:sections.bundle-extra-words.sections.headings.gutter.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "gutter_decrease",
+      "label": "t:sections.bundle-extra-words.sections.headings.gutter.content",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "t:sections.refactor_words.seo.name"
+    },
+    {
+      "type": "select",
+      "id": "seo_h_tag",
+      "label": "t:sections.refactor_words.seo.label",
+      "info": "t:sections.refactor_words.seo.info",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "span",
+          "label": "span"
+        }
+      ],
+      "default": "h2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "t:sections.testimonials.blocks.testimonial.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.author_name.label",
+          "default": "Author"
+        },
+        {
+          "type": "text",
+          "id": "author_title",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.author_title.label",
+          "default": "Customer"
+        },
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.quote.label",
+          "default": "<p>Add customer reviews and testimonials to showcase your store's happy customers.</p>"
+        },
+        {
+          "id": "image",
+          "type": "image_picker",
+          "label": "t:sections.testimonials.blocks.testimonial.settings.author_avatar.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.local-extra-words.sections.testimonials.name",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

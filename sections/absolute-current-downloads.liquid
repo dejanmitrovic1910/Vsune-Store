@@ -1,0 +1,1 @@
+{%- if customer -%}{%- assign thisCustomersTeamReference = customer.metafields.absolute.team.value.system.handle -%}|||{%- for thisDownload in shop.metaobjects.team[thisCustomersTeamReference].downloads.value -%}{{ thisDownload.variant }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}|||{%- endif -%}

@@ -1,0 +1,898 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "c2eae7dc-6734-47b6-a606-7cbb952bc451": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Compatible with <strong>KeyShot </strong><strong>{{ product.metafields.my_fields.version.value }}</strong> and later</p>",
+            "text_size": "text-size--regular",
+            "text_style": "text-color--primary",
+            "text_transform": false
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "8b0eb1ce-6084-4291-98cb-4b8491c94672": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>How many KeyShot users at your organisation?</p>",
+            "text_size": "text-size--large",
+            "text_style": "text-color--primary",
+            "text_transform": false
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "heading": "",
+            "variants_style": "select",
+            "color_swatches": false,
+            "style": "outline",
+            "unavailable_variants": "hide"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "show_price": false,
+            "style": "none"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "product_description_truncated": "full"
+          }
+        },
+        "share": {
+          "type": "share",
+          "disabled": true,
+          "settings": {}
+        },
+        "72cca6e8-675f-480c-8cce-3a419707e06a": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot package file (.KSP) containing the full scene and all resources (this excludes any hero products that are featured in promotional images, unless stated otherwise in the description).</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Studio",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_d6D9tB": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>Blender file (.blend) containing the full scene and all resources (this excludes any hero products that are featured in promotional images, unless stated otherwise in the description).</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Studio",
+            "hide_unless_variant": false,
+            "variant": "Blender"
+          }
+        },
+        "e73b764c-f6a1-460c-9bbf-a6df4f6ebf38": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot package file (.KSP) containing the full scene and all resources.</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Interior",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_EaegaD": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>Blender file (.blend) containing the full scene and all resources.</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Interior",
+            "hide_unless_variant": false,
+            "variant": "Blender"
+          }
+        },
+        "a053167e-ecb8-4148-ab4b-3e28683b7845": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot package file (.KSP) containing the full scene and all resources.</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Exterior",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "b9b29a9f-cb35-4ce2-b150-c73988e933c4": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot Material Package (.kmp) containing each material and one combined multi-material</p><p>4K JPEG textures bundled within the material packages</p>",
+            "page": "",
+            "image": "{{ product.metafields.custom.material_grid_labelled.value }}",
+            "hide_block_if": false,
+            "product_type": "Material",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_exQNTz": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>4K JPEG textures</p>",
+            "page": "",
+            "image": "{{ product.metafields.custom.material_grid_labelled.value }}",
+            "hide_block_if": false,
+            "product_type": "Material",
+            "hide_unless_variant": false,
+            "variant": "Other (Textures Only)"
+          }
+        },
+        "c030bbb6-2c1f-495e-b2b4-fc4239518265": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot (.bip) and textures to copy directly into your resource library for immediate drag and drop.</p><p><strong>Our Product & Decoration Asset packages do not come with any studio lighting configured</strong>, just geometry, material and in some cases Studios.</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Decoration",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_4bbK7R": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot package file (.KSP) containing the full scene and all resources (this excludes any hero products that are featured in promotional images, unless stated otherwise in the description). </p><p>Lightroom Presets</p><p>Backplate Image (.PNG) and HDRI (.HDR) for use in other software.</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Backplate",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_76Q69L": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot asset folders to install directly into your library, ready to drag and drop into any scene.</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Elements",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_EGR6n4": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>FBX models<br/><br/>Textures (if specified in the description above)</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Elements",
+            "hide_unless_variant": false,
+            "variant": "Other (FBX + Textures)"
+          }
+        },
+        "f7e16efa-1056-455e-b276-5200a7d1ce83": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p><strong>Memory Usage </strong>(Measured in KeyShot 10)<strong>:<br/><br/></strong>{{ product.metafields.my_fields.memory_usage | metafield_tag }}</p><p><strong>Included in scene:</strong></p><p>{{ product.metafields.my_fields.included_in_scene | metafield_tag }}</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Interior",
+            "hide_unless_variant": false,
+            "variant": ""
+          }
+        },
+        "bea7f23f-4f6e-43c0-9870-aceb1158474a": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p><strong>Memory Usage </strong>(Measured in KeyShot 10)<strong>:<br/></strong><br/>{{ product.metafields.my_fields.memory_usage | metafield_tag }}</p><p><strong>Included in scene:</strong></p><p>{{ product.metafields.my_fields.included_in_scene | metafield_tag }}</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Exterior",
+            "hide_unless_variant": false,
+            "variant": ""
+          }
+        },
+        "8828343b-d82d-4f16-b331-edec866c1840": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p>{{ product.metafields.my_fields.included_in_scene | metafield_tag }}</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Decoration",
+            "hide_unless_variant": false,
+            "variant": ""
+          }
+        },
+        "e50d40ce-4ebb-4025-a002-306b0169dbed": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Disclaimers",
+            "content": "<p><strong>We advise using RTX graphics cards (ideally RTX 4060 and above) and rendering in GPU mode as a minimum to run our Interior files. </strong>4070 and above recommended for smoother performance and reasonable render times. <strong>Our Studio scenes are much lighter to run.</strong></p><p><strong>This is a KeyShot </strong><strong>{{ product.metafields.my_fields.version.value }}</strong><strong> package. You will need KeyShot version </strong><strong>{{ product.metafields.my_fields.version.value }}</strong><strong> and above to open the file.</strong></p><p><strong>Our resources are mastered in GPU mode.</strong> You may see different results in lighting and materials when rendering in CPU mode. Although, the disparity between them has decreased since the launch of GPU mode in KS9.</p><p><strong>Promotional images have been post-processed in Adobe Lightroom Classic using the included presets.</strong></p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Scene",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_cnAHqA": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Disclaimers",
+            "content": "<p><strong>This resources was made in Blender </strong><strong>{{ product.metafields.custom.blender_version.value }}</strong><strong>. </strong>Files are backwards compatible but you may run into data loss and instabilities. <strong><br/><br/>Promotional images were rendered in KeyShot. </strong>Our team has gone to great lengths to match the scenes across software, but there will be slight differences.<strong><br/><br/>We advise using RTX graphics cards (ideally RTX 4060 and above) and rendering in GPU mode as a minimum to run our Interior files. </strong>4070 and above recommended for smoother performance and reasonable render times. <strong>Our Studio scenes are much lighter to run.</strong></p><p><strong>Our resources are mastered in GPU mode.</strong> You may see different results in lighting and materials when rendering on CPU.</p><p><strong>Promotional images have been post-processed in Adobe Lightroom Classic using the included presets.</strong></p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Scene",
+            "hide_unless_variant": false,
+            "variant": "Blender"
+          }
+        },
+        "69d7e9e9-5e64-4e12-b9a9-0d4421607777": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "License",
+            "content": "<p>The license covering Asset usage is determined by the type of Units you purchase in order to redeem resources:  either Individual or Enterprise.</p><p>Individual licenses are suitable for students, freelancers, and organisations where there is only one Software (e.g. KeyShot, Blender) user. For organisations where there is more than one Software user, or annual revenue &gt;£2m, you must select Enterprise.</p><p>All Assets can be used for commercial and non-commercial purposes. However, only Enterprise licenses permit using Assets to create visuals for:</p><ul><li>E-commerce </li><li>Packaging</li><li>Retail displays</li><li>Paid advertising (online, print, broadcast)<br/><br/></li></ul><p>Learn more on our <a href=\"/pages/license\" target=\"_blank\" title=\"Licensing\">License page</a> or see our full <a href=\"/policies/terms-of-service\" target=\"_blank\" title=\"Terms of Service\">Terms & Conditions</a>.</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "License",
+            "hide_unless_variant": false,
+            "variant": ""
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "c2eae7dc-6734-47b6-a606-7cbb952bc451",
+        "price",
+        "8b0eb1ce-6084-4291-98cb-4b8491c94672",
+        "variant_picker",
+        "buy_buttons",
+        "description",
+        "share",
+        "72cca6e8-675f-480c-8cce-3a419707e06a",
+        "collapsible_tab_d6D9tB",
+        "e73b764c-f6a1-460c-9bbf-a6df4f6ebf38",
+        "collapsible_tab_EaegaD",
+        "a053167e-ecb8-4148-ab4b-3e28683b7845",
+        "b9b29a9f-cb35-4ce2-b150-c73988e933c4",
+        "collapsible_tab_exQNTz",
+        "c030bbb6-2c1f-495e-b2b4-fc4239518265",
+        "collapsible_tab_4bbK7R",
+        "collapsible_tab_76Q69L",
+        "collapsible_tab_EGR6n4",
+        "f7e16efa-1056-455e-b276-5200a7d1ce83",
+        "bea7f23f-4f6e-43c0-9870-aceb1158474a",
+        "8828343b-d82d-4f16-b331-edec866c1840",
+        "e50d40ce-4ebb-4025-a002-306b0169dbed",
+        "collapsible_tab_cnAHqA",
+        "69d7e9e9-5e64-4e12-b9a9-0d4421607777"
+      ],
+      "settings": {
+        "gallery_layout": "one-col scroll",
+        "gallery_desktop_width": "one-half",
+        "gallery_mobile_width": 100,
+        "gallery_aspect_ratio": "1.33333",
+        "gallery_fit": false,
+        "gallery_padding": 0,
+        "gallery_background": "#000000",
+        "border_radius": 0,
+        "show_thumbnails": false,
+        "enable_zoom": true,
+        "enable_video_looping": false,
+        "default_to_first_variant": true,
+        "style": "primary"
+      }
+    },
+    "17593263447f4de8f1": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_3e4d950_RpGPC7": {
+          "type": "ai_gen_block_3e4d950",
+          "settings": {
+            "heading": "Gilberto Ceriani",
+            "subheading": "Product Designer and Creative Director",
+            "body_text_1": "<p>Gilberto is an Italian designer based in Amsterdam, known for creating distinctive, narrative-driven pieces for leading international brands. After graduating from IED Milan, he moved to the Netherlands to join Marcel Wanders Studio, where he grew from Intern into the role of Associate Creative Director, developing his craft in ideas creation and leading projects for major international brands. During his decade there, he contributed to projects for Alessi, Louis Vuitton, Flos, Moooi and Lladro', gaining experience in shaping ideas into tangible products.<br/><br/><br/></p>",
+            "image_1": "shopify://shop_images/Gilberto_Ceriani.jpg",
+            "image_1_aspect": "original",
+            "media_type_2": "image",
+            "image_2": "shopify://shop_images/Visune_X_Gilberto_Ceriani_-_Luxury_Material_Pack_MAT054__Cleo_Chair_Promo.jpg",
+            "video_2": "shopify://files/videos/Gilberto Flatlays.mp4",
+            "video_autoplay": true,
+            "video_loop": true,
+            "video_muted": true,
+            "video_controls": false,
+            "media_2_aspect": "original",
+            "body_text_2": "<p>In 2023, Gilberto co-founded a design practice with other partners, designing and creating an immersive installation \"The Domino Act\" for Audi at Milan Design Week, and a project for Fendi Casa. His contributions included designs like PeekaSit, Blow-up, and F-Affairs sofas for the Italian fashion maison.<br/><br/><br/></p>",
+            "body_text_3": "<p>This collaboration between Gilberto and Visune recognizes the importance of materiality in design today. Gilberto set out to provide easy access to premium, high-fidelity materials that can elevate design projects and visuals. As Creative Director of the collection, he draws on more than a decade of experience with leading international brands to share both expertise and vision. At its core, the collection is about equipping designers with practical tools to enrich their ideas, and building a meaningful bridge between experience, innovation, and the future of design.</p>",
+            "image_3": "shopify://shop_images/GLISS_Coffee_Table_for_Fiam_Italia.jpg",
+            "image_3_aspect": "original",
+            "image_fit": "scale-down",
+            "video_fit": "cover",
+            "grid_gap": 40,
+            "content_spacing": 20,
+            "overlap_offset": 80,
+            "stagger_offset": 0,
+            "heading_size": 46,
+            "subheading_size": 14,
+            "body_size": 15,
+            "background_color": "#ffffff",
+            "heading_color": "#000000",
+            "subheading_color": "#666666",
+            "text_color": "#333333",
+            "image_border_radius": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_3e4d950_RpGPC7"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "slider_PMtPUy": {
+      "type": "slider",
+      "blocks": {
+        "text_ag3kfr": {
+          "type": "text",
+          "settings": {
+            "content": "<h1>Gilberto Ceriani</h1><p>Product Designer and Creative Director</p>",
+            "content_color": "#000000",
+            "content_background": "rgba(0,0,0,0)",
+            "offset_width": 50,
+            "offset_x": 5,
+            "offset_y": 5,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 90,
+            "offset_x_mobile": 5,
+            "offset_y_mobile": 0,
+            "scroll_speed": 0
+          }
+        },
+        "text_GLB8bf": {
+          "type": "text",
+          "settings": {
+            "content": "<p>Gilberto is an Italian designer based in Amsterdam, known for creating distinctive, narrative-driven pieces for leading international brands. After graduating from IED Milan, he moved to the Netherlands to join Marcel Wanders Studio, where he grew from Intern into the role of Associate Creative Director, developing his craft in ideas creation and leading projects for major international brands. During his decade there, he contributed to projects for Alessi, Louis Vuitton, Flos, Moooi and Lladro', gaining experience in shaping ideas into tangible products.<br/><br/></p>",
+            "content_color": "#000000",
+            "content_background": "#ffffff",
+            "offset_width": 50,
+            "offset_x": 5,
+            "offset_y": 20,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 90,
+            "offset_x_mobile": 5,
+            "offset_y_mobile": 50,
+            "scroll_speed": 0
+          }
+        },
+        "text_UtH6JQ": {
+          "type": "text",
+          "settings": {
+            "content": "<p>The following year, together with his partner Ania Szostak, he established Ceriani Szostak, a design studio dedicated to product design across furniture, lighting, and spatial projects. Continuing their close relationship with Italian clients, they debuted the first year of the studio with LATER, a sofa collection inspired by the Palazzo della Civiltà Italiana in Rome for Fendi Casa, and GLISS, a collection of coffee tables, made using an innovative glass technology developed and produced by Fiam Italia.</p>",
+            "content_color": "#000000",
+            "content_background": "#ffffff",
+            "offset_width": 45,
+            "offset_x": 5,
+            "offset_y": 145,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 90,
+            "offset_x_mobile": 5,
+            "offset_y_mobile": 50,
+            "scroll_speed": 0
+          }
+        },
+        "text_YCGaYJ": {
+          "type": "text",
+          "settings": {
+            "content": "<p>In 2023, Gilberto co-founded a design practice with other partners, designing and creating an immersive installation \"The Domino Act\" for Audi at Milan Design Week, and a project for Fendi Casa. His contributions included designs like PeekaSit, Blow-up, and F-Affairs sofas for the Italian fashion maison.<br/><br/></p>",
+            "content_color": "#000000",
+            "content_background": "#ffffff",
+            "offset_width": 35,
+            "offset_x": 60,
+            "offset_y": 65,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 90,
+            "offset_x_mobile": 5,
+            "offset_y_mobile": 115,
+            "scroll_speed": 0
+          }
+        },
+        "image_b3yrTk": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Gilberto_Ceriani.jpg",
+            "link": "",
+            "offset_width": 30,
+            "offset_x": 65,
+            "offset_y": 0,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 80,
+            "offset_x_mobile": 10,
+            "offset_y_mobile": 10,
+            "scroll_speed": 0
+          }
+        },
+        "video_egeFWg": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/LATER Armchair for Fendi_2.mp4",
+            "offset_width": 45,
+            "offset_x": 5,
+            "offset_y": 55,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 80,
+            "offset_x_mobile": 10,
+            "offset_y_mobile": 80,
+            "scroll_speed": 0
+          }
+        },
+        "image_axAipz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/GLISS_Coffee_Table_for_Fiam_Italia.jpg",
+            "link": "",
+            "offset_width": 40,
+            "offset_x": 55,
+            "offset_y": 115,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 80,
+            "offset_x_mobile": 10,
+            "offset_y_mobile": 145,
+            "scroll_speed": 0
+          }
+        }
+      },
+      "block_order": [
+        "text_ag3kfr",
+        "text_GLB8bf",
+        "text_UtH6JQ",
+        "text_YCGaYJ",
+        "image_b3yrTk",
+        "video_egeFWg",
+        "image_axAipz"
+      ],
+      "custom_css": [
+        ".slider-vertical__slides {margin: 0 auto; width: 100%; max-width: 1360px; padding-left: var(--gutter-container); padding-right: var(--gutter-container);}",
+        ".slider-vertical__text {height: auto; border-bottom: none;}",
+        "slider-vertical {padding: 30px 0 5px 0;}",
+        "@media (max-width: 767px) {{display: none !important; }}"
+      ],
+      "name": "t:sections.bundle-extra-words.sections.slider.name",
+      "settings": {
+        "caption": "",
+        "title": "",
+        "button_label": "",
+        "button_link": "",
+        "alignment": "horizontal-center align-content--vertical-middle",
+        "title_size": "heading-size--large",
+        "spacing": 0,
+        "button_style": "solid",
+        "blend_mode": "soft-light",
+        "color_background_main": "#ffffff",
+        "color_text_main": "#000000",
+        "border_radius": 0,
+        "add_top_margin": false,
+        "remove_inner_padding": false,
+        "seo_h_tag": "h3"
+      }
+    },
+    "slider_X47EAg": {
+      "type": "slider",
+      "blocks": {
+        "text_gWa7h3": {
+          "type": "text",
+          "settings": {
+            "content": "<h4>\"The Domino Act\", Gilberto Ceriani for Audi</h4>",
+            "content_color": "#000000",
+            "content_background": "#ffffff",
+            "offset_width": 90,
+            "offset_x": 5,
+            "offset_y": 0,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 25,
+            "offset_x_mobile": 30,
+            "offset_y_mobile": 40,
+            "scroll_speed": 0
+          }
+        },
+        "text_HtBzNc": {
+          "type": "text",
+          "settings": {
+            "content": "<p></p><p>This collaboration between Gilberto and Visune recognizes the importance of materiality in design today. Gilberto set out to provide easy access to premium, high-fidelity materials that can elevate design projects and visuals. As Creative Director of the collection, he draws on more than a decade of experience with leading international brands to share both expertise and vision. At its core, the collection is about equipping designers with practical tools to enrich their ideas, and building a meaningful bridge between experience, innovation, and the future of design.</p>",
+            "content_color": "#000000",
+            "content_background": "#ffffff",
+            "offset_width": 30,
+            "offset_x": 65,
+            "offset_y": 100,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 90,
+            "offset_x_mobile": 5,
+            "offset_y_mobile": 0,
+            "scroll_speed": 0
+          }
+        },
+        "video_PHGqnK": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Gilberto Flatlays.mp4",
+            "offset_width": 55,
+            "offset_x": 5,
+            "offset_y": 90,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 80,
+            "offset_x_mobile": 10,
+            "offset_y_mobile": 30,
+            "scroll_speed": 0
+          }
+        },
+        "video_TPDt4T": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Audi - The Domino Act.mp4",
+            "offset_width": 90,
+            "offset_x": 5,
+            "offset_y": 10,
+            "hide_on_mobile": true,
+            "offset_width_mobile": 25,
+            "offset_x_mobile": 30,
+            "offset_y_mobile": 40,
+            "scroll_speed": 0
+          }
+        }
+      },
+      "block_order": [
+        "text_gWa7h3",
+        "text_HtBzNc",
+        "video_PHGqnK",
+        "video_TPDt4T"
+      ],
+      "custom_css": [
+        ".slider-vertical__slides {margin: 0 auto; width: 100%; max-width: 1360px; padding-left: var(--gutter-container); padding-right: var(--gutter-container);}",
+        ".slider-vertical__text {height: auto; border-bottom: none;}",
+        "slider-vertical {padding: 30px 0 80px 0;}",
+        "@media (max-width: 767px) {{display: none !important; }}"
+      ],
+      "name": "t:sections.bundle-extra-words.sections.slider.name",
+      "settings": {
+        "caption": "",
+        "title": "",
+        "button_label": "",
+        "button_link": "",
+        "alignment": "horizontal-center align-content--vertical-middle",
+        "title_size": "heading-size--large",
+        "spacing": 0,
+        "button_style": "solid",
+        "blend_mode": "soft-light",
+        "color_background_main": "#ffffff",
+        "color_text_main": "#000000",
+        "border_radius": 0,
+        "add_top_margin": false,
+        "remove_inner_padding": true,
+        "seo_h_tag": "h3"
+      }
+    },
+    "rich_text_n4MMFr": {
+      "type": "rich-text",
+      "blocks": {
+        "text_bNEqpw": {
+          "type": "text",
+          "settings": {
+            "text": "<p></p><p></p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "title_xXrTCT": {
+          "type": "title",
+          "settings": {
+            "title": "Gilberto Ceriani",
+            "title_size": "heading-size--regular",
+            "seo_h_tag": "h2"
+          }
+        },
+        "text_dMe96z": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Gilberto is an Italian designer based in Amsterdam, known for creating distinctive, narrative-driven pieces for leading international brands. After graduating from IED Milan, he moved to the Netherlands to join Marcel Wanders Studio, where he grew from Intern into the role of Associate Creative Director, developing his craft in ideas creation and leading projects for major international brands. During his decade there, he contributed to projects for Alessi, Louis Vuitton, Flos, Moooi and Lladro', gaining experience in shaping ideas into tangible products.<br/><br/><br/></p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "button_dJPwLe": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Show more",
+            "link": "",
+            "button_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "text_bNEqpw",
+        "title_xXrTCT",
+        "text_dMe96z",
+        "button_dJPwLe"
+      ],
+      "custom_css": [
+        "@media (min-width: 767px) {{display: none !important; }}"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "image": "shopify://shop_images/Gilberto_Ceriani_Square.jpg",
+        "image_position": "top",
+        "height": "large",
+        "image_crop": true,
+        "is_fullwidth": false,
+        "text_alignment": "horizontal-left",
+        "spacing": 42,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": true,
+        "remove_bottom_margin": false,
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "inline_video_fyrEXi": {
+      "type": "Inline_Video",
+      "custom_css": [
+        "@media (min-width: 767px) {{display: none !important; }}"
+      ],
+      "name": "Inline Video",
+      "settings": {
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/7022c8fc620942a4bfabd74cf7ca1d29.mp4",
+        "mobile_video_url": "https://cdn.shopify.com/videos/c/o/v/7022c8fc620942a4bfabd74cf7ca1d29.mp4",
+        "thumbnail": "shopify://shop_images/LATER_Armchair_for_Fendi_3.jpg",
+        "mobile_thumbnail": "shopify://shop_images/LATER_Armchair_for_Fendi_3.jpg",
+        "is_fullwidth": false,
+        "background": "",
+        "gutter_decrease": false,
+        "remove_margin": true,
+        "remove_bottom_margin": true,
+        "padding_top": 0,
+        "padding_bottom": 92
+      }
+    },
+    "rich_text_MiMJVU": {
+      "type": "rich-text",
+      "blocks": {
+        "text_jnPKPU": {
+          "type": "text",
+          "settings": {
+            "text": "<p></p><p></p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "text_xHiiJp": {
+          "type": "text",
+          "settings": {
+            "text": "<p>In 2023, Gilberto co-founded a design practice with other partners, designing and creating an immersive installation \"The Domino Act\" for Audi at Milan Design Week, and a project for Fendi Casa. His contributions included designs like PeekaSit, Blow-up, and F-Affairs sofas for the Italian fashion maison.</p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_jnPKPU",
+        "text_xHiiJp"
+      ],
+      "custom_css": [
+        "@media (min-width: 767px) {{display: none !important; }}"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "image": "shopify://shop_images/GLISS_Coffee_Table_for_Fiam_Italia.jpg",
+        "image_position": "top no-image",
+        "height": "small",
+        "image_crop": false,
+        "is_fullwidth": false,
+        "text_alignment": "horizontal-left",
+        "spacing": 42,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": true,
+        "remove_bottom_margin": true,
+        "padding_top": 0,
+        "padding_bottom": 126
+      }
+    },
+    "rich_text_zEgkLc": {
+      "type": "rich-text",
+      "blocks": {
+        "text_ENBQx3": {
+          "type": "text",
+          "settings": {
+            "text": "<p></p><p></p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_ENBQx3"
+      ],
+      "custom_css": [
+        "@media (min-width: 767px) {{display: none !important; }}"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "image": "shopify://shop_images/Audi_-_The_Domino_Act.jpg",
+        "image_position": "top",
+        "height": "small",
+        "image_crop": false,
+        "is_fullwidth": false,
+        "text_alignment": "horizontal-left",
+        "spacing": 42,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": false,
+        "remove_margin": true,
+        "remove_bottom_margin": false,
+        "padding_top": 0,
+        "padding_bottom": 54
+      }
+    },
+    "rich_text_9tYxnJ": {
+      "type": "rich-text",
+      "blocks": {
+        "text_cd6mgf": {
+          "type": "text",
+          "settings": {
+            "text": "<p></p><p></p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        },
+        "text_EMGPpF": {
+          "type": "text",
+          "settings": {
+            "text": "<p>This collaboration between Gilberto and Visune recognizes the importance of materiality in design today. Gilberto set out to provide easy access to premium, high-fidelity materials that can elevate design projects and visuals. As Creative Director of the collection, he draws on more than a decade of experience with leading international brands to share both expertise and vision. At its core, the collection is about equipping designers with practical tools to enrich their ideas, and building a meaningful bridge between experience, innovation, and the future of design.</p>",
+            "text_size": "regular",
+            "onclickevent": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_cd6mgf",
+        "text_EMGPpF"
+      ],
+      "custom_css": [
+        "@media (min-width: 767px) {{display: none !important; }}"
+      ],
+      "name": "t:sections.rich-text.name",
+      "settings": {
+        "image": "shopify://shop_images/GLISS_Coffee_Table_for_Fiam_Italia.jpg",
+        "image_position": "top",
+        "height": "small",
+        "image_crop": false,
+        "is_fullwidth": false,
+        "text_alignment": "horizontal-left",
+        "spacing": 42,
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "color_borders_main": "rgba(0,0,0,0)",
+        "border_radius": 0,
+        "color_hide_borders": true,
+        "gutter_decrease": true,
+        "remove_margin": false,
+        "remove_bottom_margin": false,
+        "padding_top": 72,
+        "padding_bottom": 0
+      }
+    },
+    "45961937-61e5-4601-83a3-1971dbaaf007": {
+      "type": "asset-carousel",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "logo": "shopify://shop_images/Visune_Brandmark_White_Favicon.png",
+        "image_1": "{{ product.metafields.my_fields.demo_render.value }}",
+        "image_2": "{{ product.metafields.custom.demo_render_2.value }}",
+        "image_3": "{{ product.metafields.custom.demo_render_3.value }}",
+        "image_4": "{{ product.metafields.custom.demo_render_4.value }}",
+        "image_5": "{{ product.metafields.custom.demo_render_5.value }}"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "blocks": {
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "product_link": {
+          "type": "product_link",
+          "settings": {
+            "button_label": "View product"
+          }
+        }
+      },
+      "block_order": [
+        "price",
+        "title",
+        "product_link"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Recommended",
+        "subheading": "If you like the {{ product.title }} you may like these too",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "gutter_decrease": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "17593263447f4de8f1",
+    "slider_PMtPUy",
+    "slider_X47EAg",
+    "rich_text_n4MMFr",
+    "inline_video_fyrEXi",
+    "rich_text_MiMJVU",
+    "rich_text_zEgkLc",
+    "rich_text_9tYxnJ",
+    "45961937-61e5-4601-83a3-1971dbaaf007",
+    "product-recommendations"
+  ]
+}

@@ -1,0 +1,4 @@
+{%- assign simplePrice = price | divided_by: 100 | remove: '.00' | remove: '.0' -%}
+{%- if price == 0 and allow_free != 'false' -%}{% capture simplePrice %}{{ 'products.page.free_product' | t }}{% endcapture %}{%- endif -%}
+<span class="inline-token-price"><span class="toggle-icon">{%- render 'icon-token-symbol' -%}</span> <span class="inline-token-price__value">{{ simplePrice }}<span class="visually-hidden">{{ simplePrice | pluralize: 'token_management.purchase.token', 'token_management.purchase.tokens' | t }}</span></span></span>
+

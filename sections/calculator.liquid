@@ -1,0 +1,378 @@
+<style>
+  /* CSS Variables */
+  :root {
+    --white-color: #ffffff;
+    --black-color: #000000;
+    --calculator-bg-color: black;
+    --dropdown-width: 60%;
+    --section-padding-multiplier: 0.75;
+  }
+
+  /* General Styles */
+  .white-text {
+      color: var(--white-color);
+  }
+
+  .full-width {
+      width: 100%;
+    padding-bottom: 10px;
+  }
+
+  /* Section Padding Styles */
+  .section-padding {
+      padding-top: calc(var(--section-padding-multiplier) * {{ section.settings.padding_top }}px);
+      padding-bottom: calc(var(--section-padding-multiplier) * {{ section.settings.padding_bottom }}px);
+  }
+
+  @media screen and (min-width: 750px) {
+      .section-padding {
+          padding-top: {{ section.settings.padding_top }}px;
+          padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+  }
+
+  /* List Styles */
+  #list1, #list2, #list3 {
+      font-family: inherit;
+      font-size: 100%;
+      color: var(--black-color);
+      background: var(--white-color);
+      border: 0;
+      padding: 10px;
+      margin: 5px;
+      outline: none;
+      width: auto;
+      display: inline-block; /* Makes the dropdowns inline with the labels */
+      vertical-align: middle; 
+      box-sizing: border-box; 
+  }
+
+  #list1 option, #list2 option, #list3 option {
+      color: var(--black-color);
+      background: var(--white-color);
+  }
+
+  /* Calculator Styles */
+  .calculator {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      max-height: 50px;
+      overflow: hidden;
+      transition: max-height 0.5s ease-in-out;
+      max-width: 30%;
+      width: 350px;
+      background-color: var(--calculator-bg-color);
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 5px 20px;
+      z-index: 9999;
+  }
+
+  .calculator.open {
+      max-height: 500px;
+  }
+
+  .calculator h2 {
+      margin-right: auto;
+      width: 100%;
+      text-align: left;
+      font-size: 1.1rem;
+      margin: 0.75rem 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+  }
+
+  .calculator-toggle {
+      position: relative;
+      left: unset;
+      color: var(--white-color);
+      margin-left: 10px;
+      align-self: center; /* Center align vertically */
+  }
+
+  #toggleSymbol {
+      color: var(--white-color);
+      font-size: 1.1rem;
+      margin: 0;
+  }
+
+  .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+  }
+
+  .calculator.open .header-container {
+      margin-bottom: 10px;
+  }
+
+  
+.fixed-width-dropdown {
+       min-width: 200px; /* Minimum width */
+    max-width: 200px; /* Maximum width */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: var(--white-color);
+    border: 1px solid #ccc;
+    position: relative;
+    background-image: url() !important;
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px; /* Make room for the arrow */
+    padding-botoom: 10px;  
+}
+
+@media screen and (max-width: 600px) {
+    .fixed-width-dropdown {
+        width: 100%; /* Full width on smaller screens */
+        /* Or use min-width and max-width as needed */
+    }
+}
+      
+    /* Add a custom arrow for the dropdown */
+    .fixed-width-dropdown::after {
+        content: '▼';
+        position: absolute;
+        right: 10px;
+    }
+
+  .choices label {
+      color: var(--white-color);
+      display: inline-block;
+      margin-right: 10px; /* Optional: Adds some spacing between label and dropdown */
+      vertical-align: middle; /* Aligns the label vertically with the dropdown */
+      min-width: 76px;
+    max-width: auto;
+  }
+
+  .dropdown-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Align the entire group to the right */
+    width: 100%; /* Set width to full width of the parent container */
+    position: relative;
+
+  }
+
+  .choices label, .fixed-width-dropdown {
+    align-self: center;
+    /* Adjust other styles as needed */
+}
+
+  
+    .dropdown-label {
+        margin-right: 10px; /* Space between label and dropdown */
+      
+    }
+
+  .hidden-label {
+      display: none;
+  }
+
+  .select {
+      font-family: "Product Sans Bold";
+  }
+  
+</style>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Simplified Cookie Utility Functions
+    function manageCookie(name, value, days, action) {
+        if (action === 'set') {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "") + expires + "; path=/";
+        } else if (action === 'get') {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for (let c of ca) {
+                c = c.trim();
+                if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length);
+            }
+            return null;
+        } else if (action === 'erase') {
+            document.cookie = name + '=; Max-Age=-99999999;';
+        }
+    }
+
+    const lists = {
+        list1: document.getElementById('list1'),
+        list2: document.getElementById('list2'),
+        list3: document.getElementById('list3')
+    };
+    const multiplier = document.getElementById('multiplier');
+    const result = document.getElementById('result');
+
+    // Show the dropdown based on radio selection
+    function showDropDown(radioValue) {
+        multiplier.value = radioValue === 'list1' ? "{{ product.metafields.custom.gpu }}" : "{{ product.metafields.custom.cpu }}";
+        lists.list1.style.display = radioValue === 'list1' ? "inline" : "none";
+        lists.list2.style.display = radioValue === 'list2' ? "inline" : "none";
+        calculate();
+    }
+
+    // Calculate estimated render time
+    function calculate() {
+        let value1 = lists.list1.style.display === 'inline' ? lists.list1.value : lists.list2.value;
+        const value2 = lists.list3.value;
+        const value3 = multiplier.value;
+        const total = ((1000 / (value3 * value1)) * value2 / 60).toFixed(0);
+        result.innerText = total;
+        manageCookie('selectedRenderMode', document.querySelector('input[name="list-selector"]:checked').value, 7, 'set');
+        manageCookie('selectedHardware', value1, 7, 'set');
+        manageCookie('selectedResolution', value2, 7, 'set');
+    }
+
+    // Initialize dropdown and calculator values based on cookies
+    function initializeFromCookies() {
+        const selectedRenderMode = manageCookie('selectedRenderMode', null, null, 'get');
+        const selectedHardware = manageCookie('selectedHardware', null, null, 'get');
+        const selectedResolution = manageCookie('selectedResolution', null, null, 'get');
+        if (selectedRenderMode) {
+            document.querySelector(`input[name="list-selector"][value="${selectedRenderMode}"]`).checked = true;
+            showDropDown(selectedRenderMode);
+        }
+        if (selectedHardware) {
+            const activeList = selectedRenderMode === 'list1' ? lists.list1 : lists.list2;
+            activeList.value = selectedHardware;
+        }
+        if (selectedResolution) {
+            lists.list3.value = selectedResolution;
+        }
+        calculate();
+    }
+
+    // Event listeners for dropdowns and radio buttons
+    document.getElementById('selector').addEventListener('click', function(event) {
+        if (event.target.name === 'list-selector') {
+            showDropDown(event.target.value);
+        }
+    });
+    document.querySelectorAll('.fixed-width-dropdown').forEach(dropdown => {
+        dropdown.addEventListener('change', calculate);
+    });
+
+    // Calculator toggle
+    document.getElementById('calculatorToggle').addEventListener('click', function() {
+        const calculatorBox = document.querySelector('.calculator');
+        const toggleSymbol = document.getElementById('toggleSymbol');
+        calculatorBox.classList.toggle('open');
+        toggleSymbol.textContent = calculatorBox.classList.contains('open') ? '-' : '+';
+    });
+
+    initializeFromCookies();
+});
+</script>
+
+
+<div class="calculator section-padding">
+    <div class="header-container">
+        <h2 class="white-text">Estimated render time</h2>
+        <button id="calculatorToggle" class="calculator-toggle">
+            <span id="toggleSymbol">+</span>
+        </button>
+    </div>
+
+    <div class="choices">
+        <fieldset id="selector" class="full-width white-text">
+            <legend class="white-text">Render Mode:</legend>
+            <label for="list1-radio">GPU
+                <input type="radio" name="list-selector" value="list1" id="list1-radio" checked>
+            </label>
+            <label for="list2-radio">CPU
+                <input type="radio" name="list-selector" value="list2" id="list2-radio">
+            </label>
+        </fieldset>
+
+    <div class="dropdown-group">
+            <label for="list1">Hardware:</label>
+            <select id="list1" class="fixed-width-dropdown">
+   
+            <!-- Options for GPU -->
+            <option value="2.020">RTX 4090</option>
+            <option value="1.460">RTX 4080</option>
+            <option value="1.460">RTX 4070ti</option>
+            <option value="1.025">RTX 3090ti</option>
+            <option value="1.000">RTX 3090</option>
+            <option value="0.930">RTX 3080ti</option>
+            <option selected="selected" value="0.850">RTX 3080</option>
+            <option value="0.620">RTX 3070ti</option>
+            <option value="0.570">RTX 3070</option>
+            <option value="0.579">RTX 3070(laptop)</option>
+            <option value="0.500">RTX 3060ti</option>
+            <option value="0.388">RTX 3060</option>
+            <option value="0.500">RTX 2080ti</option>
+            <option value="0.390">RTX 2080</option>
+            <option value="0.380">RTX 2070</option>
+            <option value="0.280">RTX 2060</option>
+            <option value="0.130">GTX 1660</option>
+            <option value="0.140">GTX 1080ti</option>
+            <option value="0.090">GTX 1070</option>
+            <option value="0.060">GTX 1060</option>
+        </select>
+
+            <select id="list2" class="fixed-width-dropdown" style="display:none;">
+            <option selected="selected" value="1.715">Intel 13th Gen i9</option>
+            <option value="1.506">Intel 13th Gen i7</option>
+            <option value="1.187">Intel 13th Gen i5</option>
+            <option value="1.322">Intel 12th Gen i9</option>
+            <option value="1.107">Intel 12th Gen i7</option>
+            <option value="0.838">Intel 12th Gen i5</option>
+            <option value="0.733">Intel 11th Gen i9</option>  
+            <option value="0.717">Intel 11th gen i7</option>  
+            <option value="0.55">Intel 11th Gen i5</option>
+            <option value="0.741">Intel 10th Gen i9</option>      
+            <option value="0.612">Intel 10th Gen i7</option>
+            <option value="0.505">Intel 10th Gen i5</option>
+            <option value="1.809">Ryzen 7950X</option>
+            <option value="1.402">Ryzen 7900X</option>
+            <option value="0.934">Ryzen 7700X</option>
+            <option value="0.695">Ryzen 7600X</option>
+            <option value="1.256">Ryzen 5950X</option>
+            <option value="1">Ryzen 5900X</option>
+            <option value="0.589">Ryzen 5800X</option>
+            <option value="0.541">Ryzen 5700X</option>
+            <option value="0.454">Ryzen 5600X</option>
+            <option value="1.101">Ryzen 3950X</option>
+            <option value="0.906">Ryzen 3900X</option>
+            <option value="0.668">Ryzen 3800X</option>
+            <option value="0.59">Ryzen 3700X</option>
+            <option value="0.458">Ryzen 3600X</option>
+            <option value="0.485">Ryzen 2700X</option>
+            <option value="3.62">Threadripper 3990X 64-Core</option>
+            <option value="2.24">Threadripper 3970X 32-Core</option>
+            <option value="1.67">Threadripper 3960X 24-Core</option>
+        </select>
+    </div>
+      
+ <div class="dropdown-group">
+            <label for="list3">Resolution:</label>
+            <select id="list3" class="fixed-width-dropdown">
+        <option value="0.44">720p</option>
+        <option value="1">1080p</option>
+        <option selected="selected" value="1.78">1440p</option>
+        <option value="4">4K</option>
+        <option value="16">8K</option>
+     </select>
+        </div>
+      
+<input type="hidden" id="multiplier" value="{{ product.metafields.custom.gpu }}">
+    </div>
+
+    <div class="result">
+        <p class="white-text">With our recommended setting of 1000 samples and Denoise on</p>
+        <h2 class="white-text"><span id="result">?</span> minutes</h2>
+    </div>
+</div>

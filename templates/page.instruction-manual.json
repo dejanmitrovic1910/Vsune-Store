@@ -1,0 +1,57 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "center": false,
+        "page_cover_metafield": "",
+        "color_background_main": "rgba(0,0,0,0)",
+        "color_text_main": "rgba(0,0,0,0)",
+        "height": "small"
+      }
+    },
+    "5c261152-9ddc-42ae-8cce-bd28f67bcffe": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<iframe src=\"https://drive.google.com/file/d/1JFvoHclDSTKvG4q3IO5l-RjAyFZnOuWs/preview\" width=\"600\" height=\"750\" allow=\"autoplay\"></iframe>",
+        "full_width": false,
+        "remove_margin": false
+      }
+    },
+    "169104818118c0be4d": {
+      "type": "apps",
+      "blocks": {
+        "427e51b2-5f7f-42cc-8c87-d2e18ce3aa1c": {
+          "type": "shopify://apps/common-ninja-pdf-gallery/blocks/app-block/3d33f37f-506c-4281-ac9b-02afb6297b7e",
+          "settings": {
+            "isVisible": true,
+            "appId": "98485982-076f-410c-8d93-bfe76c671282"
+          }
+        }
+      },
+      "block_order": [
+        "427e51b2-5f7f-42cc-8c87-d2e18ce3aa1c"
+      ],
+      "settings": {
+        "full_width": false,
+        "remove_margin": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "5c261152-9ddc-42ae-8cce-bd28f67bcffe",
+    "169104818118c0be4d"
+  ]
+}

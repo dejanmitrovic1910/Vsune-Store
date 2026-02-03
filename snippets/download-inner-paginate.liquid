@@ -1,0 +1,21 @@
+{%- for thisInnerDownload in shop.metaobjects.team[thisCustomersTeamReference].download_variants.value -%}
+  {%- assign thisInnerProduct = nil -%}
+  {%- assign thisInnerProduct = thisInnerDownload.product -%}
+  {%- if thisInnerProduct.id == thisProduct.id -%}
+    {%- unless thisDownloadVariantCheck.id == thisInnerDownload.id -%}
+        {%- for thisInnerDownloadVariantCheck in thisInnerProduct.variants -%}     
+          {%- if thisInnerDownloadVariantCheck.id == thisInnerDownload.id -%}
+            {%- comment -%}<!-- also add this variant to the already checked list /-->{%- endcomment -%}
+            {%- assign duplicateHandle = duplicateHandle | append: ',' | append: thisInnerDownload.id -%}
+            {%- assign duplicateHandleList = duplicateHandle | split: ',' -%}
+            {%- unless variantsAlreadyAccountedFor == '' -%}{%- assign variantsAlreadyAccountedFor = variantsAlreadyAccountedFor | append: "|||" -%}{%- endunless -%}
+            {%- assign variantsAlreadyAccountedFor = variantsAlreadyAccountedFor | append: thisInnerDownloadVariantCheck.id | append: "___" | append: thisInnerDownloadVariantCheck.title -%}
+            {%- comment -%}<!-- need the downloads remaining for this variant: /-->{%- endcomment -%}
+            {%- unless purchasedVariantsWithDownloads == '' -%}{%- assign purchasedVariantsWithDownloads = purchasedVariantsWithDownloads | append: "|||" -%}{%- endunless -%}
+            {%- assign purchasedVariantsWithDownloads = purchasedVariantsWithDownloads | append: thisInnerDownload.id | append: "___1000" -%}
+          {%- endif -%}
+        {%- endfor -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{{variantsAlreadyAccountedFor | strip }}:::::{{purchasedVariantsWithDownloads | strip }}:::::{{duplicateHandle | strip}}

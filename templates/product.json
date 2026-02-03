@@ -1,0 +1,557 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "c2eae7dc-6734-47b6-a606-7cbb952bc451": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Compatible with <strong>KeyShot </strong><strong>{{ product.metafields.my_fields.version.value }}</strong> and later</p>",
+            "text_size": "text-size--regular",
+            "text_style": "text-color--primary",
+            "text_transform": false
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "custom_liquid_bKcnYh": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- if hasExistingSiblingVariant == true %}\n                {{ 'token_management.account.already_purchased_discount' | t }}\n            {%- endif %}"
+          }
+        },
+        "8b0eb1ce-6084-4291-98cb-4b8491c94672": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>How many KeyShot users at your organisation?</p>",
+            "text_size": "text-size--large",
+            "text_style": "text-color--primary",
+            "text_transform": false
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "heading": "",
+            "variants_style": "select",
+            "color_swatches": false,
+            "style": "outline",
+            "unavailable_variants": "hide"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity_selector": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "show_price": false,
+            "style": "none"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "product_description_truncated": "full"
+          }
+        },
+        "share": {
+          "type": "share",
+          "disabled": true,
+          "settings": {}
+        },
+        "72cca6e8-675f-480c-8cce-3a419707e06a": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot package file (.KSP) containing the full scene and all resources (this excludes any hero products that are featured in promotional images, unless stated otherwise in the description).</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Studio",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_d6D9tB": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>Blender file (.blend) containing the full scene and all resources (this excludes any hero products that are featured in promotional images, unless stated otherwise in the description).</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Studio",
+            "hide_unless_variant": false,
+            "variant": "Blender"
+          }
+        },
+        "e73b764c-f6a1-460c-9bbf-a6df4f6ebf38": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot package file (.KSP) containing the full scene and all resources.</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Interior",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_EaegaD": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>Blender file (.blend) containing the full scene and all resources.</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Interior",
+            "hide_unless_variant": false,
+            "variant": "Blender"
+          }
+        },
+        "a053167e-ecb8-4148-ab4b-3e28683b7845": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot package file (.KSP) containing the full scene and all resources.</p><p>Lightroom Presets</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Exterior",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "b9b29a9f-cb35-4ce2-b150-c73988e933c4": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot Material Package (.kmp) containing each material and one combined multi-material</p><p>4K JPEG textures bundled within the material packages</p>",
+            "page": "",
+            "image": "{{ product.metafields.custom.material_grid_labelled.value }}",
+            "hide_block_if": false,
+            "product_type": "Material",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_exQNTz": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>4K JPEG textures</p>",
+            "page": "",
+            "image": "{{ product.metafields.custom.material_grid_labelled.value }}",
+            "hide_block_if": false,
+            "product_type": "Material",
+            "hide_unless_variant": false,
+            "variant": "Other (Textures Only)"
+          }
+        },
+        "c030bbb6-2c1f-495e-b2b4-fc4239518265": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot (.bip) and textures to copy directly into your resource library for immediate drag and drop.</p><p><strong>Our Product & Decoration Asset packages do not come with any studio lighting configured</strong>, just geometry, materials and in some cases, Studios.</p>",
+            "page": "",
+            "image": "{{ product.metafields.custom.material_grid_labelled.value }}",
+            "hide_block_if": false,
+            "product_type": "Decoration",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_4bbK7R": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot package file (.KSP) containing the full scene and all resources (this excludes any hero products that are featured in promotional images, unless stated otherwise in the description). </p><p>Lightroom Presets</p><p>Backplate Image (.PNG) and HDRI (.HDR) for use in other software.</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Backplate",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_76Q69L": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>KeyShot asset folders to install directly into your library, ready to drag and drop into any scene.</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Elements",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_EGR6n4": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's included",
+            "content": "<p>FBX models<br/><br/>Textures (if specified in the description above)</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Elements",
+            "hide_unless_variant": false,
+            "variant": "Other (FBX + Textures)"
+          }
+        },
+        "f7e16efa-1056-455e-b276-5200a7d1ce83": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p><strong>Memory Usage </strong>(Measured in KeyShot 10)<strong>:<br/><br/></strong>{{ product.metafields.my_fields.memory_usage | metafield_tag }}</p><p><strong>Included in scene:</strong></p><p>{{ product.metafields.my_fields.included_in_scene | metafield_tag }}</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Interior",
+            "hide_unless_variant": false,
+            "variant": ""
+          }
+        },
+        "bea7f23f-4f6e-43c0-9870-aceb1158474a": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p><strong>Memory Usage </strong>(Measured in KeyShot 10)<strong>:<br/></strong><br/>{{ product.metafields.my_fields.memory_usage | metafield_tag }}</p><p><strong>Included in scene:</strong></p><p>{{ product.metafields.my_fields.included_in_scene | metafield_tag }}</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Exterior",
+            "hide_unless_variant": false,
+            "variant": ""
+          }
+        },
+        "8828343b-d82d-4f16-b331-edec866c1840": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Specifications",
+            "content": "<p>{{ product.metafields.my_fields.included_in_scene | metafield_tag }}</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Decoration",
+            "hide_unless_variant": false,
+            "variant": ""
+          }
+        },
+        "e50d40ce-4ebb-4025-a002-306b0169dbed": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Disclaimers",
+            "content": "<ul><li><strong>This is a KeyShot </strong><strong>{{ product.metafields.my_fields.version.value }}</strong><strong> package. You will need KeyShot version </strong><strong>{{ product.metafields.my_fields.version.value }}</strong><strong> and above to open the file.</strong></li><li><strong>We advise using RTX graphics cards (ideally RTX 4060 and above) rendering in GPU mode as a minimum to run our Interior files. </strong>4070 and above recommended for smoother performance and reasonable render times. <strong>Please check the Specification tab above and make sure your GPU has enough memory (VRAM) </strong>to open the scene.</li><li><strong>Our Studio scenes are much lighter to run and can be operated smoothly in both CPU and GPU mode, </strong>although GPU is still strongly recommended.</li><li><strong>Our resources are mastered in GPU mode.</strong> You may see different results in lighting and materials when rendering in CPU mode. Although, the disparity between them has decreased since the launch of GPU mode in KS9.</li><li><strong>Promotional images have been post-processed in Adobe Lightroom Classic using the included presets.</strong></li></ul>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Scene",
+            "hide_unless_variant": false,
+            "variant": "KeyShot"
+          }
+        },
+        "collapsible_tab_cnAHqA": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Disclaimers",
+            "content": "<ul><li><strong>This resources was made in Blender </strong><strong>{{ product.metafields.custom.blender_version.value }}</strong><strong>. </strong>Files are backwards compatible but you may run into data loss and instabilities. </li><li><strong>We advise using RTX graphics cards (ideally RTX 4060 and above) rendering in GPU mode as a minimum to run our Interior files. </strong>4070 and above recommended for smoother performance and reasonable render times. <strong>Please check the Specification tab above and make sure your GPU has enough memory (VRAM) </strong>to open the scene.</li><li><strong>Our Studio scenes are much lighter to run and can be operated smoothly in both CPU and GPU mode, </strong>although GPU is still strongly recommended.</li><li><strong>Our resources are mastered in GPU mode.</strong> You may see different results in lighting and materials when rendering in CPU mode. Although, the disparity between them has decreased since the launch of GPU mode in KS9.</li><li><strong>Promotional images have been post-processed in Adobe Lightroom Classic using the included presets.</strong></li></ul>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "Scene",
+            "hide_unless_variant": false,
+            "variant": "Blender"
+          }
+        },
+        "69d7e9e9-5e64-4e12-b9a9-0d4421607777": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "License",
+            "content": "<p>The license covering Asset usage is determined by the type of Units you purchase in order to redeem resources:  either Individual or Enterprise.</p><p>Individual licenses are suitable for students, freelancers, and organisations where there is only one Software (e.g. KeyShot, Blender) user. For organisations where there is more than one Software user, or annual revenue &gt;£2m, you must select Enterprise.</p><p>All Assets can be used for commercial and non-commercial purposes. However, only Enterprise licenses permit using Assets to create visuals for:</p><ul><li>E-commerce </li><li>Packaging</li><li>Retail displays</li><li>Paid advertising (online, print, broadcast)<br/><br/></li></ul><p>Learn more on our <a href=\"/pages/license\" target=\"_blank\" title=\"Licensing\">License page</a> or see our full <a href=\"/policies/terms-of-service\" target=\"_blank\" title=\"Terms of Service\">Terms & Conditions</a>.</p>",
+            "page": "",
+            "hide_block_if": false,
+            "product_type": "License",
+            "hide_unless_variant": false,
+            "variant": ""
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "c2eae7dc-6734-47b6-a606-7cbb952bc451",
+        "price",
+        "custom_liquid_bKcnYh",
+        "8b0eb1ce-6084-4291-98cb-4b8491c94672",
+        "variant_picker",
+        "buy_buttons",
+        "description",
+        "share",
+        "72cca6e8-675f-480c-8cce-3a419707e06a",
+        "collapsible_tab_d6D9tB",
+        "e73b764c-f6a1-460c-9bbf-a6df4f6ebf38",
+        "collapsible_tab_EaegaD",
+        "a053167e-ecb8-4148-ab4b-3e28683b7845",
+        "b9b29a9f-cb35-4ce2-b150-c73988e933c4",
+        "collapsible_tab_exQNTz",
+        "c030bbb6-2c1f-495e-b2b4-fc4239518265",
+        "collapsible_tab_4bbK7R",
+        "collapsible_tab_76Q69L",
+        "collapsible_tab_EGR6n4",
+        "f7e16efa-1056-455e-b276-5200a7d1ce83",
+        "bea7f23f-4f6e-43c0-9870-aceb1158474a",
+        "8828343b-d82d-4f16-b331-edec866c1840",
+        "e50d40ce-4ebb-4025-a002-306b0169dbed",
+        "collapsible_tab_cnAHqA",
+        "69d7e9e9-5e64-4e12-b9a9-0d4421607777"
+      ],
+      "settings": {
+        "gallery_layout": "one-col scroll",
+        "gallery_desktop_width": "one-half",
+        "gallery_mobile_width": 100,
+        "gallery_aspect_ratio": "1.33333",
+        "gallery_fit": false,
+        "gallery_padding": 0,
+        "gallery_background": "#000000",
+        "border_radius": 0,
+        "show_thumbnails": false,
+        "enable_zoom": true,
+        "enable_video_looping": false,
+        "default_to_first_variant": true,
+        "style": "primary"
+      }
+    },
+    "45961937-61e5-4601-83a3-1971dbaaf007": {
+      "type": "asset-carousel",
+      "settings": {
+        "padding_top": 60,
+        "padding_bottom": 20,
+        "logo": "shopify://shop_images/Visune_Brandmark_White_Favicon.png",
+        "image_1": "{{ product.metafields.my_fields.demo_render.value }}",
+        "image_2": "{{ product.metafields.custom.demo_render_2.value }}",
+        "image_3": "{{ product.metafields.custom.demo_render_3.value }}",
+        "image_4": "{{ product.metafields.custom.demo_render_4.value }}",
+        "image_5": "{{ product.metafields.custom.demo_render_5.value }}"
+      }
+    },
+    "before_after_xmdQKT": {
+      "type": "before-after",
+      "blocks": {
+        "image_jiTjGQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune_-_On_the_Salt_Flats_EXT011_Night_Low-2.jpg",
+            "label": "Before"
+          }
+        },
+        "image_j4ePE7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune_-_On_the_Salt_Flats_EXT011_Night_Low.jpg",
+            "label": "After"
+          }
+        }
+      },
+      "block_order": [
+        "image_jiTjGQ",
+        "image_j4ePE7"
+      ],
+      "settings": {
+        "product_type": "Studio",
+        "heading": "Lightroom Presets",
+        "subheading": "Edit your renders just how we do with our included Adobe Lightroom Presets",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "layout": "horizontal",
+        "invert_layout": false,
+        "desktop_height": "before-after--desktop-small",
+        "mobile_height": "before-after--mobile-medium",
+        "color_style": "dark",
+        "border_radius": 0,
+        "gutter_decrease": true,
+        "seo_h_tag": "h2"
+      }
+    },
+    "before_after_9kXpUm": {
+      "type": "before-after",
+      "blocks": {
+        "image_LfkUrc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune_-_On_the_Salt_Flats_EXT011_Night_Low-2.jpg",
+            "label": "Before"
+          }
+        },
+        "image_mKpQ7X": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune_-_On_the_Salt_Flats_EXT011_Night_Low.jpg",
+            "label": "After"
+          }
+        }
+      },
+      "block_order": [
+        "image_LfkUrc",
+        "image_mKpQ7X"
+      ],
+      "settings": {
+        "product_type": "Exterior",
+        "heading": "Lightroom Presets",
+        "subheading": "Edit your renders just how we do with our included Adobe Lightroom Presets",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "layout": "horizontal",
+        "invert_layout": false,
+        "desktop_height": "before-after--desktop-small",
+        "mobile_height": "before-after--mobile-medium",
+        "color_style": "dark",
+        "border_radius": 0,
+        "gutter_decrease": true,
+        "seo_h_tag": "h2"
+      }
+    },
+    "d9c93e80-3007-486a-847e-0888dc0f940b": {
+      "type": "before-after",
+      "blocks": {
+        "a87dd1f0-a7c2-4b56-b447-64451a00cd3c": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune_Daybreak_Diorama_-_Golden_Hour_Angled-2.jpg",
+            "label": "Before"
+          }
+        },
+        "bd66e0b1-5ff1-4188-858e-214b383b4141": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Visune_DaybreakDiorama-GoldenHour_Angled.jpg",
+            "label": "After"
+          }
+        }
+      },
+      "block_order": [
+        "a87dd1f0-a7c2-4b56-b447-64451a00cd3c",
+        "bd66e0b1-5ff1-4188-858e-214b383b4141"
+      ],
+      "settings": {
+        "product_type": "Interior",
+        "heading": "Lightroom Presets",
+        "subheading": "Edit your renders just how we do with our included Adobe Lightroom Presets",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "cta_label": "",
+        "cta_url": "",
+        "layout": "horizontal",
+        "invert_layout": false,
+        "desktop_height": "before-after--desktop-small",
+        "mobile_height": "before-after--mobile-medium",
+        "color_style": "dark",
+        "border_radius": 0,
+        "gutter_decrease": true,
+        "seo_h_tag": "h2"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "blocks": {
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "product_link": {
+          "type": "product_link",
+          "settings": {
+            "button_label": "View product"
+          }
+        }
+      },
+      "block_order": [
+        "price",
+        "title",
+        "product_link"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Recommended",
+        "subheading": "If you like the {{ product.title }} you may like these too",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "gutter_decrease": false
+      }
+    },
+    "inline_video_ynmitC": {
+      "type": "Inline_Video",
+      "disabled": true,
+      "settings": {
+        "video_url": "",
+        "mobile_video_url": "",
+        "is_fullwidth": false,
+        "background": "",
+        "gutter_decrease": false,
+        "remove_margin": false,
+        "remove_bottom_margin": false,
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    },
+    "bestsellers_cP3MDw": {
+      "type": "bestsellers",
+      "blocks": {
+        "price_KbGyKp": {
+          "type": "price",
+          "settings": {}
+        },
+        "title_DnKYiR": {
+          "type": "title",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "price_KbGyKp",
+        "title_DnKYiR"
+      ],
+      "name": "Best Sellers of Same Type",
+      "settings": {
+        "heading": "Designer favourites this week",
+        "subheading": "",
+        "section_heading_size": "text-size--regular",
+        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "show_view_all": true,
+        "layout": "grid-4 grid-portable-3 grid-lap-2 grid-tiny-1",
+        "products_number": 4,
+        "gutter_decrease": false,
+        "seo_h_tag": "h2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "45961937-61e5-4601-83a3-1971dbaaf007",
+    "before_after_xmdQKT",
+    "before_after_9kXpUm",
+    "d9c93e80-3007-486a-847e-0888dc0f940b",
+    "product-recommendations",
+    "inline_video_ynmitC",
+    "bestsellers_cP3MDw"
+  ]
+}

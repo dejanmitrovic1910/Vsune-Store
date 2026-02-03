@@ -1,0 +1,110 @@
+<div class="product-price">
+
+  {%- assign price_without_currency = target.price | money_without_currency -%}
+
+  {%- assign productLevelObject = target -%}
+  {%- if target.product -%}
+    {%- assign productLevelObject = target.product -%}
+  {%- endif -%}
+
+
+
+
+    {%- if product_price_varies -%}
+
+      <span class="product-price--original pps" data-js-product-price-original>
+        {%- liquid
+          if variant.metafields.absolute.token_cost != blank
+            capture 'price'
+            render 'token-price', price: target.price
+            endcapture
+          else
+            assign price = target.price | money
+          endif
+          if target.compare_at_price > target.price 
+            echo 'products.grid.on_sale_from_html' | t: price: price 
+          else
+            echo 'products.grid.from_text_html' | t: price: price 
+          endif
+        -%}
+      </span>
+
+      <del class="product-price--compare" data-js-product-price-compare></del>
+
+    {%- else -%}
+
+      <span class="product-price--original pps {{ text_size_class }}" data-js-product-price-original>
+        {%- assign foundAMatch = false -%}
+        {%- if variant.metafields.absolute.token_cost_if_another_variant_is_owned != blank and variant.metafields.absolute.token_cost_if_another_variant_is_owned != variant.metafields.absolute.token_cost -%}
+          {%- comment -%}<!--  check it see if the customer has any of the other variants, and used discounted price if so /-->{%- endcomment -%}
+          {%- if customer -%}
+            
+            {%- unless customer.metafields.absolute.team.value.system.handle == blank -%}
+              {%- assign thisCustomersTeamReference = customer.metafields.absolute.team.value.system.handle -%}
+              {%- for thisDownload in shop.metaobjects.team[thisCustomersTeamReference].downloads.value -%}
+                {%- if thisDownload.product.value.title == productLevelObject.title -%}
+                  {%- assign foundAMatch = true -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endunless -%}
+            {%- if foundAMatch -%}
+
+              {%- assign tokenCost = variant.metafields.absolute.token_cost_if_another_variant_is_owned | times: 100 -%}
+              {% render 'token-price', price: tokenCost %}
+              
+
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- unless foundAMatch -%}
+        {%- if variant.metafields.absolute.token_cost != blank -%}
+            {%- assign tokenCost = variant.metafields.absolute.token_cost | times: 100 -%}
+            {% render 'token-price', price: tokenCost %}
+        {%- else -%}
+            {{ target.price | money }}
+        {%- endif -%}
+        {%- endunless -%}
+      </span>
+      
+      <del class="product-price--compare" data-js-product-price-compare>
+
+        {%- if variant.metafields.absolute.token_compare_at_cost != blank -%}
+            {%- assign tokenCost = variant.metafields.absolute.token_compare_at_cost | times: 100 -%}
+           {%- render 'token-price', price: tokenCost | prepend: '<span>' | append: '</span>'-%}
+        {%- else -%}
+          {%- if target.compare_at_price > target.price -%}
+            {%- echo target.compare_at_price | money | prepend: '<span>' | append: '</span>'-%}
+          {%- endif -%}
+        {%- endif -%}
+
+
+      </del>
+    
+      {%- if show_saving -%}
+        <span class="product-price--saving pps" data-js-product-price-saving>
+          {%- if target.compare_at_price > target.price -%}
+            {%- assign saving = target.compare_at_price | minus: target.price | money -%}
+            <span>{{ 'products.page.sales_amount_html' | t: amount: saving }}</span>
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+
+    {%- endif -%}
+
+    <span class="product-price--unit pps text-size--regular" data-js-product-price-unit>
+      {%- liquid
+        if variant.unit_price_measurement
+          echo variant.unit_price | money
+          echo ' / '
+          if variant.unit_price_measurement.reference_value != 1
+            echo variant.unit_price_measurement.reference_value
+          endif
+          echo variant.unit_price_measurement.reference_unit
+        endif
+      -%}
+    </span>
+
+
+</div>
