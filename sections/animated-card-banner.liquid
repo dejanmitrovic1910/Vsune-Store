@@ -1,0 +1,550 @@
+{%- liquid
+  assign blocks_to_render = section.blocks | slice: 0, 3
+  assign blocks_count = blocks_to_render.size
+-%}
+
+{%- if blocks_count > 0 -%}
+  <div
+    id="animated-card-banner-{{ section.id }}"
+    class="animated-card-banner container--large container--vertical-space remove-empty-space"
+    data-auto-slide-seconds="{{ section.settings.auto_slide_seconds | default: 4 }}"
+    data-section-id="{{ section.id }}"
+  >
+    <style>
+      /* Banner: aspect ratio 1310:854 */
+      .animated-card-banner__cards {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 15px;
+        align-items: stretch;
+        width: 100%;
+        aspect-ratio: 1310 / 854;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      /* Inactive: 69px fixed. Active: flex to fill rest. 15px gap between cards. */
+      .animated-card-banner__card {
+        flex-shrink: 0;
+        width: 69px;
+        min-width: 69px;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: flex-grow 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+          min-width 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+          filter 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        filter: blur(4px);
+        position: relative;
+      }
+      .animated-card-banner__card:hover {
+        filter: blur(3px);
+      }
+      .animated-card-banner__card.is-active {
+        flex-grow: 1;
+        flex-basis: 0;
+        min-width: 0;
+        cursor: default;
+        filter: none;
+      }
+      /* Inactive: clicks on content activate card */
+      .animated-card-banner__card:not(.is-active) .animated-card-banner__body,
+      .animated-card-banner__card:not(.is-active) .animated-card-banner__mini {
+        pointer-events: none;
+      }
+      .animated-card-banner__card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      /* Single curtain wrapper – ONLY this is transformed (scaleX). All content inside scales as one unit. */
+      .animated-card-banner__curtain {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform;
+      }
+      .right-aligned{
+        transform-origin: right center;
+      }
+      .middle-aligned{
+        transform-origin: center center;
+      }
+      .left-aligned{
+        transform-origin: left center;
+      }
+      .animated-card-banner__card.is-active .animated-card-banner__curtain {
+        transform: scaleX(1);
+      }
+      .animated-card-banner__card:not(.is-active) .animated-card-banner__curtain {
+        transform: scaleX(0.12);
+      }
+      /* Main image: full-bleed inside curtain (compresses with scaleX) */
+      .animated-card-banner__media {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 0;
+        background: #1a1a1a;
+      }
+      .animated-card-banner__media img,
+      .animated-card-banner__media .placeholder-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      /* Content embedded on main image – same layer for active and inactive (curtain scales) */
+      .animated-card-banner__body {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+        padding: 1.5rem 1.5rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 40%, transparent 100%);
+      }
+      .animated-card-banner__title {
+        margin: 0 0 0.5rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #fff;
+      }
+      .animated-card-banner__content {
+        margin: 0 0 1rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: rgba(255,255,255,0.9);
+      }
+      .animated-card-banner__content p {
+        margin: 0 0 0.5rem;
+      }
+      .animated-card-banner__content p:last-child {
+        margin-bottom: 0;
+      }
+      .animated-card-banner__buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      .animated-card-banner__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.6rem 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 8px;
+        border: 2px solid transparent;
+        transition: opacity 0.2s;
+      }
+      .animated-card-banner__btn:focus {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      .animated-card-banner__btn--primary {
+        background: var(--card-basic-color);
+        border-color: var(--card-basic-color);
+        color: #fff;
+      }
+      .animated-card-banner__btn--secondary {
+        background: #AFAFAF33;
+        border-color: var(--card-basic-color);
+        color: #fff;
+      }
+      /* Mini card embedded on main image – same for active and inactive (curtain scales) */
+      .animated-card-banner__mini {
+        display: flex;
+        position: absolute;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 2;
+        max-width: 320px;
+      }
+      .animated-card-banner__mini-inner {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+        background: rgba(255,255,255,0.95);
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      }
+      .animated-card-banner__mini-media {
+        width: 72px;
+        height: 72px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #eee;
+      }
+      .animated-card-banner__mini-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .animated-card-banner__mini-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .animated-card-banner__mini-title {
+        margin: 0 0 0.25rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+      .animated-card-banner__mini-content {
+        margin: 0 0 0.5rem;
+        font-size: 0.8125rem;
+        color: #555;
+      }
+      .animated-card-banner__mini-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 6px;
+        background: var(--card-basic-color);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+      }
+      .animated-card-banner__mini-btn:focus {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      @media (max-width: 749px) {
+        .animated-card-banner__card {
+          width: 35px;
+          min-width: 35px;
+        }
+        .animated-card-banner__card:not(.is-active) .animated-card-banner__curtain {
+          transform: scaleX(0.08);
+        }
+        .animated-card-banner__card.is-active .animated-card-banner__mini {
+          max-width: 220px;
+          top: 0.75rem;
+          right: 0.75rem;
+        }
+        .animated-card-banner__mini-inner {
+          padding: 0.5rem 0.75rem;
+        }
+        .animated-card-banner__mini-media {
+          width: 56px;
+          height: 56px;
+        }
+      }
+    </style>
+
+    <div class="animated-card-banner__cards" role="tablist" aria-label="Content cards">
+      {%- for block in blocks_to_render -%}
+        {%- liquid
+          assign card_color = block.settings.basic_color | default: '#333'
+        -%}
+        <div
+          class="animated-card-banner__card {% if forloop.first %} is-active {% endif %}"
+          role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          id="animated-card-{{ section.id }}-{{ forloop.index0 }}"
+          aria-controls="animated-card-panel-{{ section.id }}-{{ forloop.index0 }}"
+          data-index="{{ forloop.index0 }}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+          {{ block.shopify_attributes }}
+          style="--card-basic-color: {{ card_color }};"
+        >
+          <div class="animated-card-banner__card-inner">
+            <!-- Single curtain wrapper: only this is transformed (scaleX). Image + body + mini are children and scale as one unit. -->
+            <div class="animated-card-banner__curtain {% if forloop.first %}left-aligned {% elsif forloop.index  == 2%}middle-aligned {%else %} right-aligned {% endif %}">
+              <div class="animated-card-banner__media">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 1310 }}"
+                    alt="{{ block.settings.title | escape }}"
+                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                    width="1310"
+                    height="854"
+                  >
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <div
+                class="animated-card-banner__body"
+                id="animated-card-panel-{{ section.id }}-{{ forloop.index0 }}"
+                role="tabpanel"
+                aria-labelledby="animated-card-{{ section.id }}-{{ forloop.index0 }}"
+                aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+              >
+                {%- if block.settings.title != blank -%}
+                  <h3 class="animated-card-banner__title">{{ block.settings.title | escape }}</h3>
+                {%- endif -%}
+                {%- if block.settings.content != blank -%}
+                  <div class="animated-card-banner__content rte">{{ block.settings.content }}</div>
+                {%- endif -%}
+                <div class="animated-card-banner__buttons">
+                  {%- if block.settings.button_1_text != blank -%}
+                    <a
+                      href="{{ block.settings.button_1_link | default: '#' }}"
+                      class="animated-card-banner__btn animated-card-banner__btn--primary"
+                      aria-label="{{ block.settings.button_1_text | escape }}"
+                    >{{ block.settings.button_1_text | escape }}</a>
+                  {%- endif -%}
+                  {%- if block.settings.button_2_text != blank -%}
+                    <a
+                      href="{{ block.settings.button_2_link | default: '#' }}"
+                      class="animated-card-banner__btn animated-card-banner__btn--secondary"
+                      aria-label="{{ block.settings.button_2_text | escape }}"
+                    >{{ block.settings.button_2_text | escape }}</a>
+                  {%- endif -%}
+                </div>
+              </div>
+              {%- if block.settings.mini_title != blank or block.settings.mini_image != blank -%}
+                <div class="animated-card-banner__mini">
+                  <div class="animated-card-banner__mini-inner">
+                    {%- if block.settings.mini_image != blank -%}
+                      <div class="animated-card-banner__mini-media">
+                        <img src="{{ block.settings.mini_image | image_url: width: 144 }}" alt="" width="72" height="72" loading="lazy">
+                      </div>
+                    {%- endif -%}
+                    <div class="animated-card-banner__mini-body">
+                      {%- if block.settings.mini_title != blank -%}
+                        <div class="animated-card-banner__mini-title">{{ block.settings.mini_title | escape }}</div>
+                      {%- endif -%}
+                      {%- if block.settings.mini_content != blank -%}
+                        <div class="animated-card-banner__mini-content">{{ block.settings.mini_content | escape }}</div>
+                      {%- endif -%}
+                      {%- if block.settings.mini_button_text != blank -%}
+                        <a
+                          href="{{ block.settings.mini_button_link | default: '#' }}"
+                          class="animated-card-banner__mini-btn"
+                          aria-label="{{ block.settings.mini_button_text | escape }}"
+                        >{{ block.settings.mini_button_text | escape }}</a>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <script>
+      (function() {
+        var sectionId = '{{ section.id }}';
+        var root = document.getElementById('animated-card-banner-' + sectionId);
+        if (!root) return;
+
+        var cards = root.querySelectorAll('.animated-card-banner__card');
+        //var autoSeconds = parseInt(root.getAttribute('data-auto-slide-seconds'), 10) || 4;
+        var autoSeconds = 300000;
+        var timerId = null;
+        var resumeTimeoutId = null;
+        var RESUME_DELAY_MS = 5000;
+
+        function setActive(index) {
+          var i = parseInt(index, 10);
+          if (i < 0 || i >= cards.length) return;
+          cards.forEach(function(card, idx) {
+            var isActive = idx === i;
+            card.classList.toggle('is-active', isActive);
+            card.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            card.setAttribute('tabindex', isActive ? '0' : '-1');
+            var panel = root.querySelector('#animated-card-panel-' + sectionId + '-' + idx);
+            if (panel) {
+              panel.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+            }
+          });
+        }
+
+        function getActiveIndex() {
+          for (var j = 0; j < cards.length; j++) {
+            if (cards[j].classList.contains('is-active')) return j;
+          }
+          return 0;
+        }
+
+        function goNext() {
+          setActive((getActiveIndex() + 1) % cards.length);
+        }
+
+        function startAutoSlide() {
+          stopAutoSlide();
+          timerId = setInterval(goNext, autoSeconds * 1000);
+        }
+
+        function stopAutoSlide() {
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+        }
+
+        function scheduleResume() {
+          if (resumeTimeoutId) clearTimeout(resumeTimeoutId);
+          resumeTimeoutId = setTimeout(function() {
+            resumeTimeoutId = null;
+            startAutoSlide();
+          }, RESUME_DELAY_MS);
+        }
+
+        cards.forEach(function(card, index) {
+          card.addEventListener('click', function() {
+            if (card.classList.contains('is-active')) return;
+            stopAutoSlide();
+            setActive(index);
+            scheduleResume();
+          });
+          card.addEventListener('keydown', function(e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            if (card.classList.contains('is-active')) return;
+            stopAutoSlide();
+            setActive(index);
+            scheduleResume();
+          });
+        });
+
+        if (cards.length > 1 && autoSeconds > 0) startAutoSlide();
+      })();
+    </script>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Animated card banner",
+  "tag": "section",
+  "class": "section-animated-card-banner",
+  "settings": [
+    {
+      "type": "range",
+      "id": "auto_slide_seconds",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "label": "Auto-slide timer (seconds)",
+      "info": "Set to 0 to disable auto-rotation.",
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Main image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "color",
+          "id": "basic_color",
+          "label": "Basic color",
+          "info": "Used for buttons and card accent.",
+          "default": "#333333"
+        },
+        {
+          "type": "header",
+          "content": "Button 1"
+        },
+        {
+          "type": "text",
+          "id": "button_1_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "button_1_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Button 2"
+        },
+        {
+          "type": "text",
+          "id": "button_2_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "button_2_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Mini card"
+        },
+        {
+          "type": "image_picker",
+          "id": "mini_image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "mini_title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "mini_content",
+          "label": "Content"
+        },
+        {
+          "type": "text",
+          "id": "mini_button_text",
+          "label": "Button text"
+        },
+        {
+          "type": "url",
+          "id": "mini_button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Animated card banner",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}
