@@ -9,6 +9,71 @@
  */
 {
   "sections": {
+    "animated_card_banner_nFGJC8": {
+      "type": "animated-card-banner",
+      "blocks": {
+        "card_Uhzmde": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Visune-ScandiKitchen_INT147__KitchenWorktop_7880fc02-7f8f-4cb5-8297-6c5bdb9a2ca2.jpg",
+            "title": "",
+            "content": "",
+            "basic_color": "#333333",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "mini_title": "",
+            "mini_content": "",
+            "mini_button_text": "",
+            "mini_button_link": ""
+          }
+        },
+        "card_bmVrNn": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Visune-SandStudio_STU159_SamsungPromo.jpg",
+            "title": "",
+            "content": "",
+            "basic_color": "#333333",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "mini_title": "",
+            "mini_content": "",
+            "mini_button_text": "",
+            "mini_button_link": ""
+          }
+        },
+        "card_bcbzbY": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Visune-FlagshipInterior_INT151__DiningArea.jpg",
+            "title": "",
+            "content": "",
+            "basic_color": "#333333",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "mini_title": "",
+            "mini_content": "",
+            "mini_button_text": "",
+            "mini_button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_Uhzmde",
+        "card_bmVrNn",
+        "card_bcbzbY"
+      ],
+      "name": "Animated card banner",
+      "settings": {
+        "auto_slide_seconds": 4
+      }
+    },
     "slideshow_VCBUEi": {
       "type": "slideshow",
       "blocks": {
@@ -796,6 +861,7 @@
     }
   },
   "order": [
+    "animated_card_banner_nFGJC8",
     "slideshow_VCBUEi",
     "1664890690ce59ddd2",
     "1664349396209e8e9d",

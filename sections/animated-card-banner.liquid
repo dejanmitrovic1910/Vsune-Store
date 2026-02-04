@@ -33,18 +33,14 @@
         transition: flex-grow 0.45s cubic-bezier(0.4, 0, 0.2, 1),
           min-width 0.45s cubic-bezier(0.4, 0, 0.2, 1),
           filter 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-        filter: blur(4px);
         position: relative;
       }
-      .animated-card-banner__card:hover {
-        filter: blur(3px);
-      }
+      
       .animated-card-banner__card.is-active {
         flex-grow: 1;
         flex-basis: 0;
         min-width: 0;
         cursor: default;
-        filter: none;
       }
       /* Inactive: clicks on content activate card */
       .animated-card-banner__card:not(.is-active) .animated-card-banner__body,
@@ -56,50 +52,62 @@
         width: 100%;
         height: 100%;
         min-height: 0;
-        border-radius: 12px;
+        border-radius: 34px;
         overflow: hidden;
       }
       /* Single curtain wrapper – ONLY this is transformed (scaleX). All content inside scales as one unit. */
+      .animated-card-banner__card.is-active .animated-card-banner__curtain {
+        filter: none;
+      }
       .animated-card-banner__curtain {
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
+        filter: blur(4px);
+      }
+      .animated-card-banner__curtain:hover {
+        filter: blur(3px);
+      }
+      .animated-card-banner__curtain img{
         transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         will-change: transform;
       }
-      .right-aligned{
+      .right-aligned img{
         transform-origin: right center;
+        right: 0;
+        left: auto;
       }
-      .middle-aligned{
-        transform-origin: center center;
+      .middle-aligned .animated-card-banner__media{
+        display: flex;
+        justify-content: center;
       }
-      .left-aligned{
+      .left-aligned img {
         transform-origin: left center;
+        right: auto;
+        left: 0;
       }
-      .animated-card-banner__card.is-active .animated-card-banner__curtain {
+      .animated-card-banner__card.is-active .animated-card-banner__curtain img {
+      {% comment %} .animated-card-banner__card.is-active .animated-card-banner__body { {% endcomment %}
         transform: scaleX(1);
       }
-      .animated-card-banner__card:not(.is-active) .animated-card-banner__curtain {
-        transform: scaleX(0.12);
+      .animated-card-banner__card:not(.is-active) .animated-card-banner__curtain img {
+      {% comment %} .animated-card-banner__card:not(.is-active) .animated-card-banner__body { {% endcomment %}
+        transform: scaleX(0.42);
       }
       /* Main image: full-bleed inside curtain (compresses with scaleX) */
       .animated-card-banner__media {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 0;
-        background: #1a1a1a;
+        position: relative;
+        width: 100%;
+        height: 100%;
       }
       .animated-card-banner__media img,
       .animated-card-banner__media .placeholder-svg {
         position: absolute;
         top: 0;
-        left: 0;
-        width: 100%;
+        width: auto;
+        min-width: 100%;
         height: 100%;
         object-fit: cover;
       }
@@ -234,9 +242,16 @@
           width: 35px;
           min-width: 35px;
         }
-        .animated-card-banner__card:not(.is-active) .animated-card-banner__curtain {
-          transform: scaleX(0.08);
+
+        .animated-card-banner__card-inner{
+          border-radius: 17px;
         }
+        .animated-card-banner__cards {
+          gap: 7.5px;
+        }
+        {% comment %} .animated-card-banner__card:not(.is-active) .animated-card-banner__curtain {
+          transform: scaleX(0.08);
+        } {% endcomment %}
         .animated-card-banner__card.is-active .animated-card-banner__mini {
           max-width: 220px;
           top: 0.75rem;
