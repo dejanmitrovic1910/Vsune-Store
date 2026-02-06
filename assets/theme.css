@@ -459,6 +459,28 @@ select, .text-size--regular {
   }
 }
 
+@media screen and (max-width: 474px) {
+  .text-size--2xlarge {
+    font-size: calc(
+				27px / 16 * var(--base-body-primary-size) + 0px
+			);
+  }
+}
+@media screen and (min-width: 475px) and (max-width: 1023px) {
+  .text-size--2xlarge {
+    font-size: calc(
+					38px / 16 * var(--base-body-primary-size) + 0px
+				);
+  }
+}
+@media screen and (min-width: 1024px) {
+  .text-size--2xlarge {
+    font-size: calc(
+				48px / 16 * var(--base-body-primary-size) + 0px
+			);
+  }
+}
+
 .alert {
   display: inline-flex;
   padding: 0.875rem 1rem 0.75rem;

@@ -9,25 +9,28 @@
     class="animated-card-banner container--large container--vertical-space remove-empty-space"
     data-auto-slide-seconds="{{ section.settings.auto_slide_seconds | default: 4 }}"
     data-section-id="{{ section.id }}"
+    style="margin-top: {{ section.settings.margin_top | default: 0 }}px;"
   >
     <style>
-      /* Banner: aspect ratio 1310:854 */
+      /* Banner: aspect ratio 1310:854. Card content width = cards - 2*(card width + gap). */
       .animated-card-banner__cards {
+        --card-inactive-width: 69px;
+        --cards-gap: 15px;
         display: flex;
         flex-wrap: nowrap;
-        gap: 15px;
+        gap: var(--cards-gap);
         align-items: stretch;
         width: 100%;
         aspect-ratio: 1310 / 854;
         border-radius: 12px;
         overflow: hidden;
+        container-type: inline-size;
       }
-      /* Inactive: 69px fixed. Active: flex to fill rest. 15px gap between cards. */
       .animated-card-banner__card {
         flex-shrink: 0;
-        width: 69px;
-        min-width: 69px;
-        border-radius: 12px;
+        width: var(--card-inactive-width);
+        min-width: var(--card-inactive-width);
+        border-radius: 34px;
         overflow: hidden;
         cursor: pointer;
         transition: flex-grow 0.45s cubic-bezier(0.4, 0, 0.2, 1),
@@ -35,29 +38,36 @@
           filter 0.45s cubic-bezier(0.4, 0, 0.2, 1);
         position: relative;
       }
-      
+
+      .animated-card-banner__card:not(.is-active) {
+        box-shadow: inset -20px 19px 16px rgba(0, 0, 0, 0.6), inset 20px -19px 16px rgba(0, 0, 0, 0.6);
+      }
       .animated-card-banner__card.is-active {
         flex-grow: 1;
         flex-basis: 0;
         min-width: 0;
         cursor: default;
       }
-      /* Inactive: clicks on content activate card */
+      .animated-card-banner__body,
+      .animated-card-banner__mini {
+        transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
       .animated-card-banner__card:not(.is-active) .animated-card-banner__body,
       .animated-card-banner__card:not(.is-active) .animated-card-banner__mini {
         pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.6s;
       }
-      .animated-card-banner__card-inner {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-        border-radius: 34px;
-        overflow: hidden;
+      .animated-card-banner__card.is-active .animated-card-banner__body,
+      .animated-card-banner__card.is-active .animated-card-banner__mini {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0s;
       }
-      /* Single curtain wrapper – ONLY this is transformed (scaleX). All content inside scales as one unit. */
       .animated-card-banner__card.is-active .animated-card-banner__curtain {
         filter: none;
+        transition: filter 1s cubic-bezier(0.4, 0, 0.2, 1);
       }
       .animated-card-banner__curtain {
         position: absolute;
@@ -65,76 +75,53 @@
         left: 0;
         width: 100%;
         height: 100%;
-        filter: blur(4px);
+        filter: blur(10px);
+        transition: filter 0.45s cubic-bezier(0.4, 0, 0.2, 1);
       }
-      .animated-card-banner__curtain:hover {
-        filter: blur(3px);
+      .animated-card-banner__card:not(.is-active) .animated-card-banner__curtain:hover {
+        filter: blur(8px);
       }
-      .animated-card-banner__curtain img{
+      .animated-card-banner__curtain img,
+      .animated-card-banner__curtain video {
         transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         will-change: transform;
       }
-      .right-aligned img{
-        transform-origin: right center;
-        right: 0;
-        left: auto;
-      }
-      .middle-aligned .animated-card-banner__media{
-        display: flex;
-        justify-content: center;
-      }
-      .left-aligned img {
-        transform-origin: left center;
-        right: auto;
-        left: 0;
-      }
-      .animated-card-banner__card.is-active .animated-card-banner__curtain img {
-      {% comment %} .animated-card-banner__card.is-active .animated-card-banner__body { {% endcomment %}
-        transform: scaleX(1);
-      }
-      .animated-card-banner__card:not(.is-active) .animated-card-banner__curtain img {
-      {% comment %} .animated-card-banner__card:not(.is-active) .animated-card-banner__body { {% endcomment %}
-        transform: scaleX(0.42);
-      }
-      /* Main image: full-bleed inside curtain (compresses with scaleX) */
-      .animated-card-banner__media {
-        position: relative;
-        width: 100%;
-        height: 100%;
-      }
-      .animated-card-banner__media img,
-      .animated-card-banner__media .placeholder-svg {
+      .left-aligned .animated-card-banner__card-content {
         position: absolute;
         top: 0;
-        width: auto;
-        min-width: 100%;
-        height: 100%;
-        object-fit: cover;
+        left: 0;
       }
-      /* Content embedded on main image – same layer for active and inactive (curtain scales) */
+      .middle-aligned .animated-card-banner__card-content {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .right-aligned .animated-card-banner__card-content {
+        position: absolute;
+        top: 0;
+        right: 0;
+      }
       .animated-card-banner__body {
         position: absolute;
         left: 0;
         right: 0;
         bottom: 0;
         z-index: 1;
-        padding: 1.5rem 1.5rem 1.25rem;
+        padding: 15px 15px 51px 47px;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-        background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 40%, transparent 100%);
+        max-width: 500px;
       }
       .animated-card-banner__title {
-        margin: 0 0 0.5rem;
-        font-size: 1.125rem;
-        font-weight: 600;
-        line-height: 1.3;
+        margin: 0 0 28px;
+        font-weight: 500;
+        line-height: 1;
         color: #fff;
       }
       .animated-card-banner__content {
-        margin: 0 0 1rem;
-        font-size: 0.875rem;
-        line-height: 1.5;
+        margin: 0 0 20px;
         color: rgba(255,255,255,0.9);
       }
       .animated-card-banner__content p {
@@ -153,10 +140,9 @@
         align-items: center;
         justify-content: center;
         padding: 0.6rem 1.25rem;
-        font-size: 0.875rem;
         font-weight: 500;
         text-decoration: none;
-        border-radius: 8px;
+        border-radius: 40px;
         border: 2px solid transparent;
         transition: opacity 0.2s;
       }
@@ -167,7 +153,7 @@
       .animated-card-banner__btn--primary {
         background: var(--card-basic-color);
         border-color: var(--card-basic-color);
-        color: #fff;
+        color: var(--card-second-color);
       }
       .animated-card-banner__btn--secondary {
         background: #AFAFAF33;
@@ -176,60 +162,71 @@
       }
       /* Mini card embedded on main image – same for active and inactive (curtain scales) */
       .animated-card-banner__mini {
-        display: flex;
         position: absolute;
-        top: 1.25rem;
-        right: 1.25rem;
+        top: 42px;
+        right: 42px;
         z-index: 2;
-        max-width: 320px;
-      }
-      .animated-card-banner__mini-inner {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 0.75rem 1rem;
-        background: rgba(255,255,255,0.95);
-        border-radius: 12px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        max-width: 280px;
+        padding: 14px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
       }
       .animated-card-banner__mini-media {
-        width: 72px;
-        height: 72px;
-        flex-shrink: 0;
-        border-radius: 8px;
-        overflow: hidden;
-        background: #eee;
-      }
-      .animated-card-banner__mini-media img {
         width: 100%;
-        height: 100%;
+        height: auto;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .animated-card-banner__mini-media img,
+      .animated-card-banner__mini-media video {
+        width: 100%;
+        aspect-ratio: 4 / 3;
         object-fit: cover;
+        display: block;
       }
       .animated-card-banner__mini-body {
-        flex: 1;
-        min-width: 0;
+        padding-top: 13px;
       }
       .animated-card-banner__mini-title {
-        margin: 0 0 0.25rem;
-        font-size: 0.9375rem;
-        font-weight: 600;
-        color: #1a1a1a;
+        margin: 0 0 12px;
+        font-weight: 500;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: space-between;
+      }
+      .animated-card-banner__mini-token-cost {
+        font-weight: 400;
+        opacity: 0.95;
+        display: inline-flex;
+      }
+      .animated-card-banner__mini-token-cost svg path{
+        fill: #fff !important;
+      }
+      .animated-card-banner__mini-token-cost .inline-token-price {
+        color: #fff;
       }
       .animated-card-banner__mini-content {
-        margin: 0 0 0.5rem;
-        font-size: 0.8125rem;
-        color: #555;
+        margin: 0 0 12px;
+        color: #fff;
+        font-size: 14px;
       }
       .animated-card-banner__mini-btn {
         display: inline-flex;
         align-items: center;
-        padding: 0.4rem 0.75rem;
-        font-size: 0.8125rem;
-        font-weight: 500;
+        padding: 8px 16px;
+        font-weight: 600;
+        font-size: 14px;
         text-decoration: none;
-        border-radius: 6px;
+        border-radius: 60px;
         background: var(--card-basic-color);
-        color: #fff;
+        color: var(--card-second-color);
         border: none;
         cursor: pointer;
       }
@@ -237,32 +234,108 @@
         outline: 2px solid currentColor;
         outline-offset: 2px;
       }
+      .animated-card-banner__card-content {
+        height: 100%;
+        width: calc(100cqw - 2 * (var(--card-inactive-width) + var(--cards-gap)));
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .animated-card-banner__card-content:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, transparent 40%, black 100%);
+        pointer-events: none;
+      }
+      .animated-card-banner__card-content > img,
+      .animated-card-banner__card-content > video,
+      .animated-card-banner__card-content .placeholder-svg{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+      .animated-card-banner__card-content > video {
+        display: block;
+      }
+
+      @media (max-width: 1200px) {
+        .animated-card-banner__card .animated-card-banner__mini {
+          display: none;
+        }
+      }
+
+      /* Mobile: vertical layout, height-based animation */
       @media (max-width: 749px) {
+        .animated-card-banner__cards {
+          flex-direction: column;
+          flex-wrap: nowrap;
+          --cards-gap: 6px;
+          --card-inactive-height: 39px;
+          aspect-ratio: 361 / 652;
+          container-type: size;
+          max-height: 90vh;
+        }
         .animated-card-banner__card {
-          width: 35px;
-          min-width: 35px;
+          width: 100%;
+          min-width: unset;
+          flex: 0 0 var(--card-inactive-height);
+          min-height: var(--card-inactive-height);
+          border-radius: 17px;
+          overflow: hidden;
+          transition: flex 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+            filter 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animated-card-banner__body{
+          padding: 0 0 25px 20px;
+          max-width: 270px;
+        }
+        .animated-card-banner__card.is-active {
+          flex: 1 1 0;
+          min-height: 0;
+        }
+        .animated-card-banner__card-content {
+          width: 100%;
+          height: calc(100cqh - 2 * (var(--card-inactive-height) + var(--cards-gap)));
+          margin-left: 0;
+          margin-right: 0;
+        }
+        .animated-card-banner__card .animated-card-banner__mini {
+          display: none;
         }
 
-        .animated-card-banner__card-inner{
-          border-radius: 17px;
+        .animated-card-banner__card.left-aligned .animated-card-banner__card-content{
+          left: 0;
+          top: 0;
+          bottom: auto;
         }
-        .animated-card-banner__cards {
-          gap: 7.5px;
+        .animated-card-banner__card.middle-aligned .animated-card-banner__card-content{
+          left: 0;
+          top: 50%;
+          transform: translate(0, -50%);
         }
-        {% comment %} .animated-card-banner__card:not(.is-active) .animated-card-banner__curtain {
-          transform: scaleX(0.08);
-        } {% endcomment %}
-        .animated-card-banner__card.is-active .animated-card-banner__mini {
-          max-width: 220px;
-          top: 0.75rem;
-          right: 0.75rem;
+        .animated-card-banner__card.right-aligned .animated-card-banner__card-content{
+          left: 0;
+          bottom: 0;
+          top: auto;
         }
-        .animated-card-banner__mini-inner {
-          padding: 0.5rem 0.75rem;
+        .animated-card-banner__btn{
+          padding: 10px 14px;
         }
-        .animated-card-banner__mini-media {
-          width: 56px;
-          height: 56px;
+        .animated-card-banner__buttons{
+          width: 150%;
+        }
+        .animated-card-banner__title {
+          margin: 0 0 15px;
+          font-weight: 500;
+          line-height: 1;
+          color: #fff;
+        }
+        .animated-card-banner__content {
+          margin: 0 0 24px;
+          color: rgba(255,255,255,0.9);
         }
       }
     </style>
@@ -271,9 +344,10 @@
       {%- for block in blocks_to_render -%}
         {%- liquid
           assign card_color = block.settings.basic_color | default: '#333'
+          assign card_second_color = block.settings.second_color | default: '#141414'
         -%}
         <div
-          class="animated-card-banner__card {% if forloop.first %} is-active {% endif %}"
+          class="animated-card-banner__card {% if forloop.first %} is-active {% endif %} {% if forloop.first %}left-aligned {% elsif forloop.index  == 2%}middle-aligned {%else %} right-aligned {% endif %}"
           role="tab"
           aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
           id="animated-card-{{ section.id }}-{{ forloop.index0 }}"
@@ -281,24 +355,39 @@
           data-index="{{ forloop.index0 }}"
           tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
           {{ block.shopify_attributes }}
-          style="--card-basic-color: {{ card_color }};"
+          style="--card-basic-color: {{ card_color }}; --card-second-color: {{ card_second_color }};"
         >
-          <div class="animated-card-banner__card-inner">
-            <!-- Single curtain wrapper: only this is transformed (scaleX). Image + body + mini are children and scale as one unit. -->
-            <div class="animated-card-banner__curtain {% if forloop.first %}left-aligned {% elsif forloop.index  == 2%}middle-aligned {%else %} right-aligned {% endif %}">
-              <div class="animated-card-banner__media">
-                {%- if block.settings.image != blank -%}
-                  <img
-                    src="{{ block.settings.image | image_url: width: 1310 }}"
-                    alt="{{ block.settings.title | escape }}"
-                    loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-                    width="1310"
-                    height="854"
-                  >
-                {%- else -%}
-                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-                {%- endif -%}
-              </div>
+          <div class="animated-card-banner__curtain">
+            <div class="animated-card-banner__card-content">
+              {%- if block.settings.video != blank -%}
+                {%- liquid
+                  assign main_poster = block.settings.image | default: block.settings.video.preview_image
+                -%}
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  {% if main_poster != blank %}poster="{{ main_poster | image_url: width: 1310 }}"{% endif %}
+                  aria-label="{{ block.settings.title | escape }}"
+                  width="1310"
+                  height="854"
+                >
+                  {%- for source in block.settings.video.sources -%}
+                    <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                  {%- endfor -%}
+                </video>
+              {%- elsif block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1310 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                  width="1310"
+                  height="854"
+                >
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
               <div
                 class="animated-card-banner__body"
                 id="animated-card-panel-{{ section.id }}-{{ forloop.index0 }}"
@@ -307,51 +396,83 @@
                 aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
               >
                 {%- if block.settings.title != blank -%}
-                  <h3 class="animated-card-banner__title">{{ block.settings.title | escape }}</h3>
+                  <h3 class="animated-card-banner__title text-size--2xlarge">{{ block.settings.title | escape }}</h3>
                 {%- endif -%}
                 {%- if block.settings.content != blank -%}
-                  <div class="animated-card-banner__content rte">{{ block.settings.content }}</div>
+                  <div class="animated-card-banner__content text-size--large rte">{{ block.settings.content }}</div>
                 {%- endif -%}
                 <div class="animated-card-banner__buttons">
                   {%- if block.settings.button_1_text != blank -%}
                     <a
                       href="{{ block.settings.button_1_link | default: '#' }}"
-                      class="animated-card-banner__btn animated-card-banner__btn--primary"
+                      class="animated-card-banner__btn text-size--regular animated-card-banner__btn--primary"
                       aria-label="{{ block.settings.button_1_text | escape }}"
-                    >{{ block.settings.button_1_text | escape }}</a>
+                    >
+                      {{- block.settings.button_1_text | escape -}}
+                    </a>
                   {%- endif -%}
                   {%- if block.settings.button_2_text != blank -%}
                     <a
                       href="{{ block.settings.button_2_link | default: '#' }}"
-                      class="animated-card-banner__btn animated-card-banner__btn--secondary"
+                      class="animated-card-banner__btn text-size--regular animated-card-banner__btn--secondary"
                       aria-label="{{ block.settings.button_2_text | escape }}"
-                    >{{ block.settings.button_2_text | escape }}</a>
+                    >
+                      {{- block.settings.button_2_text | escape -}}
+                    </a>
                   {%- endif -%}
                 </div>
               </div>
-              {%- if block.settings.mini_title != blank or block.settings.mini_image != blank -%}
+              {%- if block.settings.mini_title != blank or block.settings.mini_image != blank or block.settings.mini_video != blank -%}
                 <div class="animated-card-banner__mini">
-                  <div class="animated-card-banner__mini-inner">
-                    {%- if block.settings.mini_image != blank -%}
-                      <div class="animated-card-banner__mini-media">
-                        <img src="{{ block.settings.mini_image | image_url: width: 144 }}" alt="" width="72" height="72" loading="lazy">
+                  {%- if block.settings.mini_video != blank -%}
+                    {%- liquid
+                      assign mini_poster = block.settings.mini_image | default: block.settings.mini_video.preview_image
+                    -%}
+                    <div class="animated-card-banner__mini-media">
+                      <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        {% if mini_poster != blank %}poster="{{ mini_poster | image_url: width: 144 }}"{% endif %}
+                        aria-hidden="true"
+                        width="72"
+                      >
+                        {%- for source in block.settings.mini_video.sources -%}
+                          <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                        {%- endfor -%}
+                      </video>
+                    </div>
+                  {%- elsif block.settings.mini_image != blank -%}
+                    <div class="animated-card-banner__mini-media">
+                      <img
+                        src="{{ block.settings.mini_image | image_url: width: 144 }}"
+                        alt=""
+                        width="72"
+                      >
+                    </div>
+                  {%- endif -%}
+                  <div class="animated-card-banner__mini-body">
+                    {%- if block.settings.mini_title != blank -%}
+                      <div class="animated-card-banner__mini-title text-size--large">
+                        <span>{{ block.settings.mini_title | escape }}</span>
+                        {%- if block.settings.mini_button_product != blank -%}
+                          {%- assign mini_variant = block.settings.mini_button_product.selected_or_first_available_variant -%}
+                          {%- if mini_variant.metafields.absolute.token_cost != blank -%}
+                            {%- assign mini_token_cost = mini_variant.metafields.absolute.token_cost | times: 100 -%}
+                            <span class="animated-card-banner__mini-token-cost">{% render 'token-price', price: mini_token_cost %}</span>
+                          {%- endif -%}
+                        {%- endif -%}
                       </div>
                     {%- endif -%}
-                    <div class="animated-card-banner__mini-body">
-                      {%- if block.settings.mini_title != blank -%}
-                        <div class="animated-card-banner__mini-title">{{ block.settings.mini_title | escape }}</div>
-                      {%- endif -%}
-                      {%- if block.settings.mini_content != blank -%}
-                        <div class="animated-card-banner__mini-content">{{ block.settings.mini_content | escape }}</div>
-                      {%- endif -%}
-                      {%- if block.settings.mini_button_text != blank -%}
-                        <a
-                          href="{{ block.settings.mini_button_link | default: '#' }}"
-                          class="animated-card-banner__mini-btn"
-                          aria-label="{{ block.settings.mini_button_text | escape }}"
-                        >{{ block.settings.mini_button_text | escape }}</a>
-                      {%- endif -%}
-                    </div>
+                    {%- if block.settings.mini_content != blank -%}
+                      <div class="animated-card-banner__mini-content">{{ block.settings.mini_content | escape }}</div>
+                    {%- endif -%}
+                    <a
+                      href="{{ block.settings.mini_button_product.url | default: '#' }}"
+                      class="animated-card-banner__mini-btn"
+                      >{{ block.settings.mini_button_text | default: 'Explore' | escape }}</a
+                    >
                   </div>
                 </div>
               {%- endif -%}
@@ -362,14 +483,13 @@
     </div>
 
     <script>
-      (function() {
+      (function () {
         var sectionId = '{{ section.id }}';
         var root = document.getElementById('animated-card-banner-' + sectionId);
         if (!root) return;
 
         var cards = root.querySelectorAll('.animated-card-banner__card');
-        //var autoSeconds = parseInt(root.getAttribute('data-auto-slide-seconds'), 10) || 4;
-        var autoSeconds = 300000;
+        var autoSeconds = parseInt(root.getAttribute('data-auto-slide-seconds'), 10) || 4;
         var timerId = null;
         var resumeTimeoutId = null;
         var RESUME_DELAY_MS = 5000;
@@ -377,7 +497,7 @@
         function setActive(index) {
           var i = parseInt(index, 10);
           if (i < 0 || i >= cards.length) return;
-          cards.forEach(function(card, idx) {
+          cards.forEach(function (card, idx) {
             var isActive = idx === i;
             card.classList.toggle('is-active', isActive);
             card.setAttribute('aria-selected', isActive ? 'true' : 'false');
@@ -414,20 +534,20 @@
 
         function scheduleResume() {
           if (resumeTimeoutId) clearTimeout(resumeTimeoutId);
-          resumeTimeoutId = setTimeout(function() {
+          resumeTimeoutId = setTimeout(function () {
             resumeTimeoutId = null;
             startAutoSlide();
           }, RESUME_DELAY_MS);
         }
 
-        cards.forEach(function(card, index) {
-          card.addEventListener('click', function() {
+        cards.forEach(function (card, index) {
+          card.addEventListener('click', function () {
             if (card.classList.contains('is-active')) return;
             stopAutoSlide();
             setActive(index);
             scheduleResume();
           });
-          card.addEventListener('keydown', function(e) {
+          card.addEventListener('keydown', function (e) {
             if (e.key !== 'Enter' && e.key !== ' ') return;
             e.preventDefault();
             if (card.classList.contains('is-active')) return;
@@ -451,6 +571,16 @@
   "settings": [
     {
       "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 320,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin top",
+      "default": 0
+    },
+    {
+      "type": "range",
       "id": "auto_slide_seconds",
       "min": 0,
       "max": 12,
@@ -466,6 +596,12 @@
       "type": "card",
       "name": "Card",
       "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Main video",
+          "info": "When both video and image are set, video is shown."
+        },
         {
           "type": "image_picker",
           "id": "image",
@@ -485,6 +621,13 @@
           "type": "color",
           "id": "basic_color",
           "label": "Basic color",
+          "info": "Used for buttons and card accent.",
+          "default": "#333333"
+        },
+        {
+          "type": "color",
+          "id": "second_color",
+          "label": "Second color",
           "info": "Used for buttons and card accent.",
           "default": "#333333"
         },
@@ -521,6 +664,12 @@
           "content": "Mini card"
         },
         {
+          "type": "video",
+          "id": "mini_video",
+          "label": "Mini video",
+          "info": "When both video and image are set, video is shown."
+        },
+        {
           "type": "image_picker",
           "id": "mini_image",
           "label": "Image"
@@ -536,14 +685,16 @@
           "label": "Content"
         },
         {
-          "type": "text",
-          "id": "mini_button_text",
-          "label": "Button text"
+          "type": "product",
+          "id": "mini_button_product",
+          "label": "Button linked product",
+          "info": "Used for the button link and to show Token Cost next to the title."
         },
         {
-          "type": "url",
-          "id": "mini_button_link",
-          "label": "Button link"
+          "type": "text",
+          "id": "mini_button_text",
+          "label": "Button text",
+          "default": "Explore"
         }
       ]
     }
@@ -551,11 +702,7 @@
   "presets": [
     {
       "name": "Animated card banner",
-      "blocks": [
-        { "type": "card" },
-        { "type": "card" },
-        { "type": "card" }
-      ]
+      "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }]
     }
   ],
   "disabled_on": {

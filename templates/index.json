@@ -15,52 +15,59 @@
         "card_Uhzmde": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Visune-ScandiKitchen_INT147__KitchenWorktop_7880fc02-7f8f-4cb5-8297-6c5bdb9a2ca2.jpg",
-            "title": "",
-            "content": "",
-            "basic_color": "#333333",
-            "button_1_text": "",
+            "video": "shopify://files/videos/Audi - The Domino Act.mp4",
+            "image": "shopify://shop_images/Website_Banner_Layout_Export.jpg",
+            "title": "Hundreds of Assets, Infinite Possibilites",
+            "content": "<p>Join thousands of designers already accelerating their workflows using our enterprise-grade product visualisation service.</p>",
+            "basic_color": "#d9ff00",
+            "second_color": "#333333",
+            "button_1_text": "Sign Up for Free",
             "button_1_link": "",
-            "button_2_text": "",
+            "button_2_text": "All Resources",
             "button_2_link": "",
-            "mini_title": "",
-            "mini_content": "",
-            "mini_button_text": "",
-            "mini_button_link": ""
+            "mini_image": "shopify://shop_images/Visune_-_Technical_Fabric_Pack_2_MAT053__Slingbag_Promo.jpg",
+            "mini_title": "Technical Fabrics 2",
+            "mini_content": "15 high-fidelity technical fabrics built with ultra-detailed, seamless fabric weaves",
+            "mini_button_product": "",
+            "mini_button_text": "Explore"
           }
         },
         "card_bmVrNn": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/Visune-SandStudio_STU159_SamsungPromo.jpg",
-            "title": "",
-            "content": "",
-            "basic_color": "#333333",
-            "button_1_text": "",
+            "title": "Hundreds of Assets, Infinite Possibilites",
+            "content": "<p>Join thousands of designers already accelerating their workflows using our enterprise-grade product visualisation service.</p>",
+            "basic_color": "#e8323f",
+            "second_color": "#ffffff",
+            "button_1_text": "Sign Up for Free",
             "button_1_link": "",
             "button_2_text": "",
             "button_2_link": "",
-            "mini_title": "",
-            "mini_content": "",
-            "mini_button_text": "",
-            "mini_button_link": ""
+            "mini_image": "shopify://shop_images/Visune-SandStudio_STU159__FineSand_Desert_Day.jpg",
+            "mini_title": "Sand Studio",
+            "mini_content": "Sand Studio combines PBR textures and procedural nodes to produce endless variations of sweeping dunes.",
+            "mini_button_product": "airport-tarmac",
+            "mini_button_text": "Explore"
           }
         },
         "card_bcbzbY": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/Visune-FlagshipInterior_INT151__DiningArea.jpg",
-            "title": "",
-            "content": "",
-            "basic_color": "#333333",
-            "button_1_text": "",
+            "title": "Hundreds of Assets, Infinite Possibilites",
+            "content": "<p>Join thousands of designers already accelerating their workflows using our enterprise-grade product visualisation service.</p>",
+            "basic_color": "#d6e45b",
+            "second_color": "#333333",
+            "button_1_text": "Sign Up for Free",
             "button_1_link": "",
-            "button_2_text": "",
+            "button_2_text": "All Resources",
             "button_2_link": "",
-            "mini_title": "",
-            "mini_content": "",
-            "mini_button_text": "",
-            "mini_button_link": ""
+            "mini_image": "shopify://shop_images/Visune-FlagshipInterior_INT151__Lounge.jpg",
+            "mini_title": "Østerbro Townhouse",
+            "mini_content": "This scene combines warm, natural lighting with rich wooden tones to create a sophisticated space. ",
+            "mini_button_product": "",
+            "mini_button_text": "Explore"
           }
         }
       },
@@ -71,6 +78,7 @@
       ],
       "name": "Animated card banner",
       "settings": {
+        "margin_top": 140,
         "auto_slide_seconds": 4
       }
     },
@@ -182,6 +190,7 @@
         "video_GfJFfF",
         "video_ddBJdk"
       ],
+      "disabled": true,
       "settings": {
         "enable_frosted_glass": true,
         "frosted_blur": 15,
