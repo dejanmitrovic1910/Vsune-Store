@@ -1,0 +1,546 @@
+{%- liquid
+  assign collection = collections[section.settings.collection]
+  assign products_per_page = section.settings.products_per_page | default: 8
+  if collection != blank
+    assign product_count = 0
+    for p in collection.products limit: section.settings.products_number
+      assign product_count = product_count | plus: 1
+    endfor
+  else
+    assign product_count = section.settings.products_number
+  endif
+  assign total_pages = product_count | divided_by: products_per_page
+  assign remainder = product_count | modulo: products_per_page
+  if remainder > 0
+    assign total_pages = total_pages | plus: 1
+  endif
+  if total_pages < 1
+    assign total_pages = 1
+  endif
+-%}
+
+<div class="container--large container--vertical-space{% if section.settings.gutter_decrease %}-small{% endif %} remove-empty-space">
+
+  {%- render 'section-heading', heading: section.settings.heading, subheading: section.settings.subheading, heading_size: section.settings.section_heading_size, section_layout: section.settings.section_heading_layout, seo_h_tag: section.settings.seo_h_tag -%}
+
+  <div id="featured-resources-carousel-{{ section.id }}" class="featured-resources-carousel" data-section-id="{{ section.id }}">
+    <div class="featured-resources-carousel__viewport" aria-hidden="false">
+      <div class="featured-resources-carousel__track" style="--total-pages: {{ total_pages }};">
+        {%- for page_index in (1..total_pages) -%}
+          {%- assign page_offset = page_index | minus: 1 | times: products_per_page -%}
+          <div class="featured-resources-carousel__slide" data-page="{{ page_index }}" aria-hidden="{% if page_index == 1 %}false{% else %}true{% endif %}">
+            <div class="grid grid--layout {{ section.settings.layout }}" >
+              {%- if collection != blank -%}
+                {%- for product in collection.products limit: section.settings.products_number -%}
+                  {%- assign idx = forloop.index -%}
+                  {%- assign upper = page_offset | plus: products_per_page -%}
+                  {%- if idx > page_offset and idx <= upper -%}
+                    {%- render 'product-item', product: product, section_blocks: section.blocks, index: idx, layout: section.settings.layout, show_badges: settings.show_badges, section_id: section.id, product_collection: collection, show_rollover_overlay: true, image_aspect_width: 49, image_aspect_height: 36, show_compare_at_price: section.settings.show_compare_at_price -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- for i in (1..products_per_page) -%}
+                  {%- assign idx = page_offset | plus: forloop.index -%}
+                  {%- if idx <= section.settings.products_number -%}
+                    {%- render 'product-item', blank_product: true, section_blocks: section.blocks, index: idx, show_compare_at_price: section.settings.show_compare_at_price -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- if total_pages > 1 -%}
+      <div class="featured-resources-carousel__nav">
+        <button type="button" class="featured-resources-carousel__btn featured-resources-carousel__btn--prev" aria-label="Previous page" data-dir="-1">
+          <svg fill="none" height="11" viewBox="0 0 6 11" width="6" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="m5.82422 1.08691-4.949749 4.94975-.702717-.70272 4.949746-4.949743z"/><path d="m5.12158 10.2832-4.949745-4.94974.707107-.70711 4.949748 4.94975z"/></g></svg>
+        </button>
+        <div class="featured-resources-carousel__pagination" role="tablist" aria-label="Carousel pagination">
+          {%- for page_index in (1..total_pages) -%}
+            <button type="button" class="featured-resources-carousel__dot{% if page_index == 1 %} is-active{% endif %}" data-page="{{ page_index }}" aria-label="Page {{ page_index }}" aria-selected="{% if page_index == 1 %}true{% else %}false{% endif %}" role="tab"></button>
+          {%- endfor -%}
+        </div>
+        <button type="button" class="featured-resources-carousel__btn featured-resources-carousel__btn--next" aria-label="Next page" data-dir="1">
+          <svg fill="none" height="11" viewBox="0 0 6 11" width="6" xmlns="http://www.w3.org/2000/svg" style="transform:rotate(180deg)"><g fill="currentColor"><path d="m5.82422 1.08691-4.949749 4.94975-.702717-.70272 4.949746-4.949743z"/><path d="m5.12158 10.2832-4.949745-4.94974.707107-.70711 4.949748 4.94975z"/></g></svg>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+
+
+</div>
+
+<style>
+  .featured-resources-carousel {
+    position: relative;
+    width: 100%;
+  }
+  .featured-resources-carousel__viewport {
+    overflow: hidden;
+    width: 100%;
+  }
+  .featured-resources-carousel__track {
+    display: flex;
+    transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 100%;
+  }
+  .featured-resources-carousel__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+  }
+  .featured-resources-carousel__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: var(--gutter-regular, 1.5rem);
+    flex-wrap: wrap;
+  }
+  .featured-resources-carousel__btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-borders-main, #e0e0e0);
+    background: var(--color-background-main, #fff);
+    color: var(--color-text-main, #111);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .featured-resources-carousel__btn:hover {
+    background: var(--color-text-main, #111);
+    color: var(--color-background-main, #fff);
+    border-color: var(--color-text-main, #111);
+  }
+  .featured-resources-carousel__btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .featured-resources-carousel__btn svg {
+    flex-shrink: 0;
+  }
+  .featured-resources-carousel__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .featured-resources-carousel__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: var(--color-borders-main, #e0e0e0);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .featured-resources-carousel__dot:hover {
+    background: var(--color-text-main, #111);
+    opacity: 0.8;
+  }
+  .featured-resources-carousel__dot.is-active {
+    background: var(--color-text-main, #111);
+    transform: scale(1.2);
+  }
+</style>
+
+<script>
+  (function() {
+    const carousel = document.getElementById('featured-resources-carousel-{{ section.id }}');
+    const nav = carousel && carousel.querySelector('.featured-resources-carousel__nav');
+    if (!carousel || !nav) return;
+    const track = carousel.querySelector('.featured-resources-carousel__track');
+    const slides = carousel.querySelectorAll('.featured-resources-carousel__slide');
+    const dots = carousel.querySelectorAll('.featured-resources-carousel__dot');
+    const btnPrev = carousel.querySelector('.featured-resources-carousel__btn--prev');
+    const btnNext = carousel.querySelector('.featured-resources-carousel__btn--next');
+    const total = slides.length;
+    if (total <= 1) return;
+    var currentPage = 1;
+    function goToPage(page) {
+      currentPage = Math.min(Math.max(1, page), total);
+      const index = currentPage - 1;
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      slides.forEach(function(s, i) { s.setAttribute('aria-hidden', i !== index); });
+      if (dots.length) {
+        dots.forEach(function(d) {
+          const isActive = parseInt(d.dataset.page, 10) === currentPage;
+          d.classList.toggle('is-active', isActive);
+          d.setAttribute('aria-selected', isActive);
+        });
+      }
+      if (btnPrev) btnPrev.disabled = currentPage <= 1;
+      if (btnNext) btnNext.disabled = currentPage >= total;
+    }
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() { goToPage(parseInt(this.dataset.page, 10)); });
+    });
+    if (btnPrev) {
+      btnPrev.addEventListener('click', function() { goToPage(currentPage - 1); });
+      btnPrev.disabled = true;
+    }
+    if (btnNext) {
+      btnNext.addEventListener('click', function() { goToPage(currentPage + 1); });
+      btnNext.disabled = total <= 1;
+    }
+  })();
+</script>
+
+{% schema %}
+  {
+    "name": "t:sections.featured-collection.name",
+    "blocks": [
+      {
+        "type": "price",
+        "name": "t:sections.local-extra-words.sections.product-card.blocks.price",
+        "limit": 1
+      },
+      {
+        "type": "title",
+        "name": "t:sections.local-extra-words.sections.product-card.blocks.title",
+        "limit": 1
+      },
+      {
+        "type": "description",
+        "name": "t:sections.main-product.blocks.description.name",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "range",
+            "id": "excerpt_limit",
+            "label": "t:sections.local-extra-words.sections.blog-posts.blocks.summary.settings.excerpt_limit",
+            "info": "t:sections.bundle-extra-words.sections.products_set.blocks.description.info",
+            "default": 15,
+            "step": 1,
+            "min": 5,
+            "max": 40
+          },
+          {
+            "type": "checkbox",
+            "id": "show_link",
+            "label": "t:sections.bundle-extra-words.sections.products_set.blocks.description.link",
+            "default": true
+          }
+        ]
+      },
+      {
+        "type": "vendor",
+        "name": "t:sections.local-extra-words.sections.product-card.blocks.vendor",
+        "limit": 1
+      },
+      {
+        "type": "rating",
+        "name": "t:sections.local-extra-words.sections.product-card.blocks.rating",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "select",
+            "id": "reviews_app",
+            "label": "t:sections.bundle-extra-words.settings_schema.product_card.rating.app",
+            "options": [
+              {
+                "value": "default",
+                "label": "t:sections.bundle-extra-words.settings_schema.product_card.rating.default_option"
+              },
+              {
+                "value": "loox",
+                "label": "Loox"
+              },
+              {
+                "value": "judgeme",
+                "label": "Judge.me"
+              }
+            ],
+            "default": "default"
+          }
+        ]
+      },
+      {
+        "type": "icons",
+        "name": "t:sections.local-extra-words.sections.main-product.blocks.icons.name",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "paragraph",
+            "content": "t:sections.local-extra-words.sections.main-product.blocks.icons.help"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "name": "t:sections.local-extra-words.sections.product-card.blocks.text.name",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "metafield",
+            "label": "t:sections.local-extra-words.sections.product-card.blocks.text.settings.text.label",
+            "info": "t:sections.local-extra-words.sections.product-card.blocks.text.info",
+            "default": "custom.product_text"
+          },
+          {
+            "type": "select",
+            "id": "text_color",
+            "label": "t:sections.local-extra-words.sections.product-card.blocks.text.settings.color.label",
+            "options": [
+              {
+                "value": "",
+                "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.text.settings.text_color.option__1"
+              },
+              {
+                "value": "text-color--opacity",
+                "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.text.settings.text_color.option__2"
+              }
+            ],
+            "default": "text-color--opacity"
+          },
+          {
+            "type": "checkbox",
+            "id": "text_transform",
+            "label": "t:sections.local-extra-words.sections.product-card.blocks.text.settings.transform.label",
+            "default": false
+          }
+        ]
+      },
+      {
+        "type": "quick_buy",
+        "name": "t:sections.local-extra-words.sections.product-card.blocks.quick_buy",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "show_only_available",
+            "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.show_only_available.label",
+            "default": false
+          },
+          {
+            "type": "checkbox",
+            "id": "variant_default",
+            "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.variant_default.label",
+            "info": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.variant_default.info",
+            "default": false
+          },
+          {
+            "type": "checkbox",
+            "id": "show_price",
+            "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.show_price.label",
+            "default": true
+          },
+          { 
+            "type": "select",
+            "id": "unavailable_variants",
+            "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.unavailable_variants.label",
+            "options": [
+              {
+                "value": "disable",
+                "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.unavailable_variants.option_2"
+              },
+              {
+                "value": "hide",
+                "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.unavailable_variants.option_1"
+              },
+              {
+                "value": "show",
+                "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.quick_buy.settings.unavailable_variants.option_3"
+              }
+            ],
+            "default": "hide"
+          }
+        ]
+      },
+      {
+        "type": "product_link",
+        "name": "t:sections.bundle-extra-words.sections.product_grid.blocks.product_link.name",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "button_label",
+            "label": "t:sections.bundle-extra-words.sections.product_grid.blocks.product_link.settings.button_label.label",
+            "default": "View product"
+          }
+        ]
+      }
+    ],
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:sections.bundle-extra-words.sections.headings.name"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "t:sections.local-extra-words.sections.headings.heading",
+        "default": "Featured collection"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "subheading",
+        "label": "t:sections.local-extra-words.sections.headings.subheading",
+        "default": "Share your <strong>best</strong> offers"
+      },
+      {
+        "type": "select",
+        "id": "section_heading_size",
+        "label": "t:sections.bundle-extra-words.sections.headings.size.label",
+        "options": [
+          {
+            "value": "text-size--regular",
+            "label": "t:sections.bundle-extra-words.sections.headings.size.option_1"
+          },
+          {
+            "value": "text-size--large",
+            "label": "t:sections.bundle-extra-words.sections.headings.size.option_2"
+          }
+        ],
+        "default": "text-size--regular"
+      },
+      {
+        "type": "select",
+        "id": "section_heading_layout",
+        "label": "t:sections.bundle-extra-words.sections.headings.alignment.label",
+        "options": [
+          {
+            "value": "section-heading--left section-heading--one-row",
+            "label": "t:sections.bundle-extra-words.sections.headings.alignment.option_1",
+            "group": "t:sections.bundle-extra-words.sections.headings.layout.option_1"
+          },
+          {
+            "value": "section-heading--left section-heading--two-rows",
+            "label": "t:sections.bundle-extra-words.sections.headings.alignment.option_1",
+            "group": "t:sections.bundle-extra-words.sections.headings.layout.option_2"
+          },
+          {
+            "value": "section-heading--center section-heading--two-rows",
+            "label": "t:sections.bundle-extra-words.sections.headings.alignment.option_2",
+            "group": "t:sections.bundle-extra-words.sections.headings.layout.option_2"
+          }
+        ],
+        "default": "section-heading--left section-heading--one-row"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_view_all",
+        "label": "t:sections.featured-collection.settings.show_view_all.label",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "t:sections.bundle-extra-words.sections.headings.layout.label"
+      },
+      {
+        "type": "select",
+        "id": "layout",
+        "label": "t:sections.local-extra-words.sections.columns.name",
+        "info": "t:sections.local-extra-words.sections.columns.info",
+        "options": [
+          {
+            "value": "grid-2 grid-lap-1 grid-tiny-1",
+            "label": "2 columns"
+          },
+          {
+            "value": "grid-3 grid-lap-2 grid-tiny-1",
+            "label": "t:sections.local-extra-words.sections.columns.option__2"
+          },
+          {
+            "value": "grid-4 grid-portable-3 grid-lap-2 grid-tiny-1",
+            "label": "t:sections.local-extra-words.sections.columns.option__3"
+          }
+        ],
+        "default": "grid-2 grid-lap-1 grid-tiny-1"
+      },
+      {
+        "type": "range",
+        "id": "products_number",
+        "label": "t:sections.featured-collection.settings.products_number.label",
+        "min": 3,
+        "max": 16,
+        "step": 1,
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "products_per_page",
+        "label": "Products per page (carousel)",
+        "min": 2,
+        "max": 12,
+        "step": 1,
+        "default": 8
+      },
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "t:sections.featured-collection.settings.collection.label"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_compare_at_price",
+        "label": "Show compare-at price",
+        "default": false,
+        "info": "When off, only the selling price is shown on product cards."
+      },
+      {
+        "type": "header",
+        "content": "t:sections.bundle-extra-words.sections.headings.gutter.label"
+      },
+      {
+        "type": "checkbox",
+        "id": "gutter_decrease",
+        "label": "t:sections.bundle-extra-words.sections.headings.gutter.content",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "t:sections.refactor_words.seo.name"
+      },
+      {
+        "type": "select",
+        "id": "seo_h_tag",
+        "label": "t:sections.refactor_words.seo.label",
+        "info": "t:sections.refactor_words.seo.info",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "span",
+            "label": "span"
+          }
+        ],
+        "default": "h2"
+      }
+    ],
+    "presets": [{
+      "name": "Featured Resources",
+      "blocks": [
+        { "type": "price" },
+        { "type": "title" },
+        { "type": "quick_buy" }
+      ]
+    }],
+    "disabled_on": {
+      "groups": ["header"],
+      "templates": ["password"]
+    }
+  }
+{% endschema %}

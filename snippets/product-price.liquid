@@ -29,7 +29,7 @@
         -%}
       </span>
 
-      <del class="product-price--compare" data-js-product-price-compare></del>
+      {%- if show_compare_at_price != false -%}<del class="product-price--compare" data-js-product-price-compare></del>{%- endif -%}
 
     {%- else -%}
 
@@ -68,6 +68,7 @@
         {%- endunless -%}
       </span>
       
+      {%- if show_compare_at_price != false -%}
       <del class="product-price--compare" data-js-product-price-compare>
 
         {%- if variant.metafields.absolute.token_compare_at_cost != blank -%}
@@ -81,6 +82,7 @@
 
 
       </del>
+      {%- endif -%}
     
       {%- if show_saving -%}
         <span class="product-price--saving pps" data-js-product-price-saving>

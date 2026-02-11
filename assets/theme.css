@@ -438,21 +438,21 @@ select, .text-size--regular {
 }
 
 @media screen and (max-width: 474px) {
-  .sidebar-widget__content .product-price--original, .text-size--xlarge {
+  .sidebar-widget__content .product-price--original, .text-size--xlarge, .product-item .text-size--xlarge .product-price {
     font-size: calc(
 				24px / 16 * var(--base-body-primary-size) + 0px
 			);
   }
 }
 @media screen and (min-width: 475px) and (max-width: 1023px) {
-  .sidebar-widget__content .product-price--original, .text-size--xlarge {
+  .sidebar-widget__content .product-price--original, .text-size--xlarge, .product-item .text-size--xlarge .product-price  {
     font-size: calc(
 					30px / 16 * var(--base-body-primary-size) + 0px
 				);
   }
 }
 @media screen and (min-width: 1024px) {
-  .sidebar-widget__content .product-price--original, .text-size--xlarge {
+  .sidebar-widget__content .product-price--original, .text-size--xlarge, .product-item .text-size--xlarge .product-price  {
     font-size: calc(
 				36px / 16 * var(--base-body-primary-size) + 0px
 			);

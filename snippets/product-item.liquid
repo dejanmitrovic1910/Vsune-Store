@@ -1,9 +1,15 @@
 {%- assign product_variant = product.selected_or_first_available_variant -%}
 
-<div id="product-item-{{ product.id }}" class="product-item" data-js-product-item> 
+<div id="product-item-{{ product.id }}" class="product-item{% if show_rollover_overlay and product and blank_product != true %} product-item--rollover-overlay{% endif %}" data-js-product-item> 
 
   {%- liquid
-    assign aspect_ratio = settings.product_card_aspect_ratio
+    if image_aspect_width != blank and image_aspect_height != blank
+      assign image_padding_top = image_aspect_height | times: 100 | divided_by: image_aspect_width
+      assign aspect_ratio = settings.product_card_aspect_ratio
+    else
+      assign image_padding_top = nil
+      assign aspect_ratio = settings.product_card_aspect_ratio
+    endif
     if settings.within_filter_enabled and product_collection
       assign product_url = product.url | within: product_collection
     else
@@ -14,13 +20,197 @@
   {% if settings.product_card_thumbnail_link %} 
     <a href="{{ product_url }}" 
   {% else %}
-    
+    <div
   {% endif %}
     class="product-item__image
     {% if section_blocks.size == 0 %} product-item__image--no-text {% endif %}"
-    {% if blank_product %} style="padding-top:100%" {% else %} style="padding-top:{{ 100 | divided_by: aspect_ratio }}%" {% endif %}
+    {% if blank_product %} style="padding-top:100%" {% elsif image_padding_top != nil %} style="padding-top:{{ image_padding_top }}%" {% else %} style="padding-top:{{ 100 | divided_by: aspect_ratio }}%" {% endif %}
     data-js-product-item-image
   >
+    {%- if show_rollover_overlay and product and blank_product != true -%}
+      {%- assign rollover_bg = product.metafields.custom.key_colour_background | default: 'rgba(0,0,0,0.65)' -%}
+      <div class="product-item__rollover-overlay" style="--rollover-overlay-color: {{ rollover_bg }};">
+        <div class="product-item__rollover-upper-content text-size--small text-weight--medium">
+          <span class="product-item__rollover-vendor">{{ product.vendor | escape }}</span>
+          <span class="product-item__rollover-category">{{ product.type | default: product.metafields.my_fields.catagory | escape }}</span>
+        </div>
+        {%- assign units_value = product_variant.metafields.absolute.token_cost | default: product.metafields.absolute.tokens_granted -%}
+        <div class="card__text product-item__text product-item__rollover-overlay-text gutter-top--regular gutter-bottom--regular remove-empty-space text-align--left">
+          {%- for block in section_blocks -%}
+            {%- case block.type %}
+
+              {%- when 'title' -%}
+                <div class="product-item__title"
+                  title="{{ product.title | escape }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <span class="text-size--larger text-weight--medium remove-line-height-space--small">
+                    {%- liquid
+                      unless blank_product
+                        echo product.title | escape
+                      else
+                        echo 'general.onboarding.product_title' | t
+                      endunless
+                    -%}
+                  </span>
+                </div>
+
+              {%- when 'price' -%}
+              <p class="product_item_already_bought">{{ 'token_management.account.already_purchased' | t }}</p>
+                <div
+                  class="product-item__price text-size--larger equalize-white-space"
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="remove-line-height-space" data-js-product-item-price>
+                    {% unless blank_product %}
+
+                        {%- render 'product-price', target: product, variant: product_variant, product_price_varies: product.price_varies, show_compare_at_price: show_compare_at_price -%}
+
+                    {% else %}
+                      {{ 9999 | money }}
+                    {% endunless %}
+                  </div>
+                </div>
+
+              {%- when 'text' -%}
+                <div
+                  class="product-item__text text-size--small {{ block.settings.text_color }} text-line-height--medium equalize-white-space"
+                  {% if block.settings.text_transform %} style="text-transform: uppercase" {% endif %}
+                  {{ block.shopify_attributes }}
+                >
+                  {%- liquid
+                    assign metafield_reference = block.settings.metafield
+                    if metafield_reference != blank
+                      assign metafield_keys = metafield_reference | split: '.'
+                      assign metafield_value = product.metafields[metafield_keys[0]][metafield_keys[1]]
+                      if metafield_value != blank
+                        echo metafield_value | prepend: '<div class="remove-line-height-space--medium">' | append: '</div>'
+                      endif
+                    endif
+                  -%}
+                </div>
+
+              {%- when 'icons' -%}
+                <div
+                  class="product-item__icons"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- liquid
+
+                    if settings.product_icon_1_image != blank or settings.product_icon_1_label != blank
+                      assign image_metafield_keys = settings.product_icon_1_image | split: '.'
+                      assign icon_1_image = product.metafields[image_metafield_keys[0]][image_metafield_keys[1]] | image_url
+                      assign label_metafield_keys = settings.product_icon_1_label | split: '.'
+                      assign icon_1_image_label = product.metafields[label_metafield_keys[0]][label_metafield_keys[1]]
+                      render 'product-icon-label', icon: icon_1_image, label: icon_1_image_label, style: 'pill--compact'
+                    endif
+
+                    if settings.product_icon_2_image != blank or settings.product_icon_2_label != blank
+                      assign image_metafield_keys = settings.product_icon_2_image | split: '.'
+                      assign icon_2_image = product.metafields[image_metafield_keys[0]][image_metafield_keys[1]] | image_url
+                      assign label_metafield_keys = settings.product_icon_2_label | split: '.'
+                      assign icon_2_image_label = product.metafields[label_metafield_keys[0]][label_metafield_keys[1]]
+                      render 'product-icon-label', icon: icon_2_image, label: icon_2_image_label, style: 'pill--compact'
+                    endif
+
+                    if settings.product_icon_3_image != blank or settings.product_icon_3_label != blank
+                      assign image_metafield_keys = settings.product_icon_3_image | split: '.'
+                      assign icon_3_image = product.metafields[image_metafield_keys[0]][image_metafield_keys[1]] | image_url
+                      assign label_metafield_keys = settings.product_icon_3_label | split: '.'
+                      assign icon_3_image_label = product.metafields[label_metafield_keys[0]][label_metafield_keys[1]]
+                      render 'product-icon-label', icon: icon_3_image, label: icon_3_image_label, style: 'pill--compact'
+                    endif
+
+                  -%}
+
+                </div>
+
+                {%- when 'description' -%}
+                  <div
+                    class="product-item__excerpt text-size--small"
+                    {{ block.shopify_attributes }}
+                  >
+                    {%- liquid
+                      if product.excerpt.size > 0
+                        echo product.excerpt | strip_html | truncatewords: block.settings.excerpt_limit, "..."
+                      else
+                        echo product.content | strip_html | truncatewords: block.settings.excerpt_limit, "..."
+                      endif
+                    -%}
+                    {%- if block.settings.show_link -%}
+                      <div>
+                        <a href="{{ product_url }}">{{ 'products.featured_product.view_product_details' | t }}</a>
+                      </div>
+                    {%- endif -%}
+                </div>
+
+              {%- when 'vendor' -%}
+                <div
+                  class="product-item__vendor text-size--small text-color--opacity equalize-white-space"
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="remove-line-height-space">{{ product.vendor | escape }}</div>
+                </div>
+
+              {%- when 'quick_buy' -%}
+
+              {%- unless customer.metafields.absolute.account_type == 'Viewer' or customer.metafields.absolute.account_type == 'Removed' -%}
+
+
+                  {%- unless product.available == false and block.settings.show_only_available -%}
+                    {%- assign block_id = block.id | append: '-' | append: section_id | append: '-' | append: index -%}
+                    <div
+                      class="product-item__quick-buy {% if product.has_only_default_variant or product.available == false %} product-item__quick-buy--no-border {% endif %}"
+                      data-id="{{ block_id }}"
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- liquid
+                        unless product == blank
+                          render 'quick-buy', product: product, variants_style: settings.variants_style, show_color_swatches: settings.color_swatches, change_variant_images: settings.variant_images, default_to_first_variant: block.settings.variant_default, add_to_cart_price: block.settings.show_price, show_variant_quantities: "no", unavailable_variants: block.settings.unavailable_variants, image_sizes: sizes, image_aspect_ratio: aspect, id: block_id
+                        endunless
+                      -%}
+                    </div>
+                  {%- endunless -%}
+                {%- endunless -%}
+
+              {%- when 'product_link' -%}
+                {%- liquid
+                  unless product == blank
+                    render 'button', label: block.settings.button_label, link: product_url, style: 'outline product-item__link', fullwidth: true, attribute: block.shopify_attributes
+                  endunless
+
+                -%}
+
+              {%- when 'rating' -%}
+
+                <div
+                  class="product-item__ratings"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- render 'star-rating', vendor: block.settings.reviews_app, product: product, hide_no_reviews_on_mobile: true -%}
+                </div>
+
+            {%- endcase %}
+          {%- endfor -%}
+
+          {%- if add_quick_buy -%}
+            {%- assign block_id = 'add-quick-buy-' | append: section_id | append: '-' | append: index -%}
+            <div
+              class="product-item__quick-buy {% if product.has_only_default_variant or product.available == false %} product-item__quick-buy--no-border {% endif %}"
+              data-id="{{ block_id }}"
+              {{ block.shopify_attributes }}
+            >
+              {%- liquid
+                unless product == blank
+                  render 'quick-buy', product: product, defer_purchase: true, defer_add: defer_add, variants_style: settings.variants_style, show_color_swatches: settings.color_swatches, change_variant_images: settings.variant_images, default_to_first_variant: false, add_to_cart_price: settings.show_price, show_variant_quantities: 'no', unavailable_variants: 'hide', image_sizes: sizes, image_aspect_ratio: aspect, id: block_id
+                endunless
+              -%}
+            </div>
+          {%- endif -%}
+
+        </div>
+      </div>
+    {%- endif -%}
 
     {%- liquid
 
@@ -44,21 +234,23 @@
     {%- elsif settings.product_card_thumbnail_gallery == false or product.media.size == 1 or product.images.size == 0 -%}
 
      <style>
-  .transition: opacity 0.2s ease-in-out;
+  .product-item .image-container .hide-on-hover,
+  .product-item .image-container .image-overlay {
+    transition: opacity 0.14s ease-in-out;
   }
-  .hide-on-hover:hover {
+  /* Use parent hover only so the element that fades out doesn't lose hover and cause flicker */
+  .product-item .image-container:hover .hide-on-hover {
     opacity: 0;
   }
-  .image-overlay {
+  .product-item .image-container .image-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    transition: opacity 0s ;
     opacity: 0;
   }
-  .image-container:hover .image-overlay {
+  .product-item .image-container:hover .image-overlay {
     opacity: 1;
   }
 </style>
@@ -91,14 +283,20 @@
       </video>
     {% else %}
       <!-- Display images if no video is available -->
-      <div class="hide-on-hover">
-        <img src="{{ product.featured_image | img_url: '500x500' }}" alt="{{ product.title }}" style="width: 100%; height: 100%;" />
-      </div>
-      {% if product.images[1] != blank %}
-        <div class="image-overlay">
-          <img src="{{ product.images[1] | img_url: '500x500' }}" alt="{{ product.title }}" style="width: 100%; height: 100%;" />
+      {%- if show_rollover_overlay -%}
+        <div class="product-item__image-primary">
+          <img src="{{ product.featured_image | img_url: '800x800' }}" alt="{{ product.title }}" style="width: 100%; height: 100%;" />
         </div>
-      {% endif %}
+      {%- else -%}
+        <div class="hide-on-hover">
+          <img src="{{ product.featured_image | img_url: '500x500' }}" alt="{{ product.title }}" style="width: 100%; height: 100%;" />
+        </div>
+        {% if product.images[1] != blank %}
+          <div class="image-overlay">
+            <img src="{{ product.images[1] | img_url: '500x500' }}" alt="{{ product.title }}" style="width: 100%; height: 100%;" />
+          </div>
+        {% endif %}
+      {%- endif -%}
     {% endif %}
   </div>
 </figure>
@@ -130,6 +328,7 @@
 
   </{%- if settings.product_card_thumbnail_link -%} a {%- else -%} div {%- endif -%}>
 
+  {%- unless show_rollover_overlay and product and blank_product != true -%}
   <div class="card__text product-item__text gutter-top--regular gutter-bottom--regular spacing--xlarge remove-empty-space text-align--left">
 
     {%- for block in section_blocks -%}
@@ -153,22 +352,22 @@
             </div>
           </a>
 
-{%- when 'price' -%}
-<p class="product_item_already_bought">{{ 'token_management.account.already_purchased' | t }}</p>
-  <div 
-    class="product-item__price text-size--small equalize-white-space" 
-    {{ block.shopify_attributes }}
-  >
-    <div class="remove-line-height-space" data-js-product-item-price>
-      {% unless blank_product %}
+        {%- when 'price' -%}
+        <p class="product_item_already_bought">{{ 'token_management.account.already_purchased' | t }}</p>
+          <div 
+            class="product-item__price text-size--small equalize-white-space" 
+            {{ block.shopify_attributes }}
+          >
+            <div class="remove-line-height-space" data-js-product-item-price>
+              {% unless blank_product %}
 
-          {%- render 'product-price', target: product, variant: product_variant, product_price_varies: product.price_varies -%}    
-     
-      {% else %}
-        {{ 9999 | money }}
-      {% endunless %}
-    </div>
-  </div>
+                  {%- render 'product-price', target: product, variant: product_variant, product_price_varies: product.price_varies, show_compare_at_price: show_compare_at_price -%}    
+            
+              {% else %}
+                {{ 9999 | money }}
+              {% endunless %}
+            </div>
+          </div>
 
         {%- when 'text' -%}
           <div 
@@ -307,6 +506,7 @@
     {%- endif -%}
 
   </div>
+  {%- endunless -%}
 
   {%- unless blank_product or show_badges == false -%}
 

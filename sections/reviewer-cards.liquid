@@ -1,0 +1,267 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .reviewer-cards__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__card {
+    flex: 0 1 100%;
+    aspect-ratio: 8 / 9;
+    min-height: 0;
+    min-width: 0;
+    border-radius: var(--reviewer-cards-radius, 16px);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  @media screen and (min-width: 550px) {
+    #shopify-section-{{ section.id }} .reviewer-cards__row {
+      gap: 10px;
+    }
+    #shopify-section-{{ section.id }} .reviewer-cards__card {
+      flex: 0 1 calc((100% - 10px) / 2);
+    }
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .reviewer-cards__row {
+      gap: 20px;
+    }
+    #shopify-section-{{ section.id }} .reviewer-cards__card {
+      flex: 0 1 calc((100% - 40px) / 3);
+    }
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__card-bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__card-bg-color {
+    position: absolute;
+    inset: 0;
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__card-content {
+    position: relative;
+    z-index: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: left;
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__card.reviewer-cards__card--has-bg-image .reviewer-cards__card-content {
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__name {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__role {
+    opacity: 0.9;
+    margin-bottom: 24px;
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__content {
+    line-height: 1.5;
+    flex-grow: 1;
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__content p {
+    margin: 0 0 0.5em;
+  }
+  #shopify-section-{{ section.id }} .reviewer-cards__content p:last-child {
+    margin-bottom: 0;
+  }
+{%- endstyle -%}
+
+<div class="container--large container--vertical-space{% if section.settings.gutter_decrease %}-small{% endif %} remove-empty-space">
+  {%- if section.settings.title != blank -%}
+    <div class="section-heading section-heading--center section-heading--two-rows gutter-bottom--large">
+      <{{ section.settings.seo_h_tag }} class="section-heading__title text-font--secondary {{ section.settings.section_heading_size }} " style="padding-bottom: 0.25em;">
+        {{ section.settings.title | escape }}
+      </{{ section.settings.seo_h_tag }}>
+    </div>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="reviewer-cards__row">
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'card' -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- liquid
+          assign has_bg_image = false
+          if block.settings.background_image != blank
+            assign has_bg_image = true
+          endif
+        -%}
+        <div
+          id="element-{{ block.id }}"
+          class="reviewer-cards__card{% if has_bg_image %} reviewer-cards__card--has-bg-image{% endif %}"
+          {{ block.shopify_attributes }}
+          style="--reviewer-cards-radius: {{ section.settings.card_border_radius }}px;"
+        >
+          {%- if has_bg_image -%}
+            <div
+              class="reviewer-cards__card-bg-image"
+              style="background-image: url({{ block.settings.background_image | image_url: width: 640 }});"
+              role="img"
+              aria-label="{{ block.settings.background_image.alt | default: 'Card background' | escape }}"
+            ></div>
+          {%- endif -%}
+          <div
+            class="reviewer-cards__card-bg-color"
+            style="background-color: {{ block.settings.background_color | default: '#000000' }};{% if has_bg_image %} background: transparent;{% endif %}"
+          ></div>
+          <div class="reviewer-cards__card-content" style="color: {{ block.settings.text_color | default: '#ffffff' }};">
+            {%- unless block.settings.reviewer_name == blank -%}
+              <div class="reviewer-cards__name heading-size--small">{{ block.settings.reviewer_name | escape }}</div>
+            {%- endunless -%}
+            {%- unless block.settings.role == blank -%}
+              <div class="reviewer-cards__role text-size--larger">{{ block.settings.role | escape }}</div>
+            {%- endunless -%}
+            {%- unless block.settings.content == blank -%}
+              <div class="reviewer-cards__content reviewer-cards__content rte">{{ block.settings.content }}</div>
+            {%- endunless -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Reviewer cards",
+  "class": "section-reviewer-cards",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Supporting 10,000+ designers"
+    },
+    {
+      "type": "select",
+      "id": "section_heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "text-size--regular", "label": "Regular" },
+        { "value": "text-size--large", "label": "Large" }
+      ],
+      "default": "text-size--regular"
+    },
+    {
+      "type": "select",
+      "id": "seo_h_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" },
+        { "value": "span", "label": "span" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card border radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "gutter_decrease",
+      "label": "Reduce section spacing",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer name",
+          "default": "John Doe"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role",
+          "default": "Creative Director, Place"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background color",
+          "default": "#000000"
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background image"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviewer cards",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "reviewer_name": "John Doe",
+            "role": "Creative Director, Place",
+            "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "reviewer_name": "John Doe",
+            "role": "Creative Director, Place",
+            "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "reviewer_name": "Jane Smith",
+            "role": "Design Lead",
+            "content": "<p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}
