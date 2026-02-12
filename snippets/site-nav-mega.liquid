@@ -131,76 +131,123 @@
 
       {%- else -%}
 
-        <div class="submenu-masonry 
-          {% if show_promotion_1 or show_promotion_2 %} 
-            with-promotion column-size--{{ promotion_width }}
-            {% if show_promotion_1 and show_promotion_2 %} 
-              column-size--both
-            {% endif %}
-          {% else %} 
-            without-promotion column-size--{{ promotion_width }}
-          {% endif %}"
-          data-columns="{%- liquid
-            if show_promotion_1 or show_promotion_2
-              if promotion_width == 'fourth'
-                if show_promotion_1 and show_promotion_2
-                  echo '2'
-                else
-                  echo '3'
-                endif
-              else
-                if show_promotion_1 and show_promotion_2
-                  echo '1'
-                else 
-                  echo '2'
-                endif
-              endif
-            else
-              if promotion_width == 'fourth'
-                echo '4'
-              else
-                echo '3'
-              endif
-            endif
-          -%}"
-        >
+        {%- comment -%}
+          Custom 3-level mega menu layout
+          Level 1: top tabs (first level of the link list)
+          Level 2: image columns for each child link of the active tab
+          Level 3: optional text links overlayed on each image (grandchildren)
+        {%- endcomment -%}
+
+        <div class="mega-menu__wrapper">
 
           {%- if type == 'sidebar' -%}
-            <li class="submenu-back">
-              <a><span class="icon">{%- render 'theme-symbols', icon: 'chevron' -%}</span>{{ 'general.accessibility_labels.back' | t }}</a>
-            </li>
+            <ul class="mega-menu__back-row">
+              <li class="submenu-back">
+                <a><span class="icon">{%- render 'theme-symbols', icon: 'chevron' -%}</span>{{ 'general.accessibility_labels.back' | t }}</a>
+              </li>
+            </ul>
           {%- endif -%}
 
-          {%- for link in linklists[linklist].links -%}
+          <div class="mega-menu__inner">
 
-            <li class="mega-link {% if link.links != blank %} has-babymenu {% endif %}">
+            <ul class="mega-menu__level1">
+              {%- for link in linklists[linklist].links -%}
+                <li class="mega-menu__level1-item{% if forloop.first %} is-active{% endif %}">
+                  <a class="menu-link no-focus-link {{ links_weight }}" href="{{ link.url }}">
+                    <span><span class="{{ links_class }}">{{ link.title | escape }}</span></span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
 
-              <a class="menu-link {% unless link.links != blank %} no-focus-link {% endunless %} {{ links_weight }}" href="{{ link.url }}">
-                <span><span class="{{ links_class }}">{{ link.title | escape }}</span></span>
-                {%- if link.links != blank -%}
-                  <span class="icon">{%- render 'theme-symbols', icon: 'chevron' -%}</span>
-                {%- endif -%}
-              </a>
+            <div class="mega-menu__panels">
+              {%- for link in linklists[linklist].links -%}
 
-              {%- if link.links != blank -%}
-                <div class="babymenu">
-                  <ul id="SiteNavLabel-{{ link.handle }}-{{ type }}">
-                    {%- if type == 'sidebar' -%}
-                      <li class="submenu-back">
-                        <a><span class="icon">{%- render 'theme-symbols', icon: 'chevron' -%}</span>{{ 'general.accessibility_labels.back' | t }}</a>
-                      </li>
-                    {%- endif -%}
+                <div
+                  class="mega-menu__panel{% if forloop.first %} is-active{% endif %}"
+                  data-has-columns="{% if link.links == blank %}false{% else %}true{% endif %}"
+                >
+                  <div class="mega-menu__columns">
 
-                    {% for childlink in link.links %}
-                      <li><a class="menu-link {% if childlink.active %} active {% endif %} no-focus-link {{ links_weight }}" href="{{ childlink.url }}"><span><span class="{{ links_class }}">{{ childlink.title | escape }}</span></span></a></li>
-                    {% endfor %}
-                  </ul>
+                    {%- for childlink in link.links -%}
+                      {%- assign child_collection = childlink.object -%}
+
+                      {%- liquid
+                        assign column_bg_color = '#f5f5f5'
+                        if child_collection and child_collection.metafields.custom.default_color != blank
+                          assign column_bg_color = child_collection.metafields.custom.default_color
+                        endif
+
+                        assign column_has_third = false
+                        if childlink.links != blank
+                          assign column_has_third = true
+                        endif
+                      -%}
+
+                      <div class="mega-menu__column{% if column_has_third %} has-third{% endif %}" style="--mega-menu-panel-bg: {{ column_bg_color }};">
+                        {%- assign image_source = nil -%}
+                        {%- if child_collection and child_collection.image -%}
+                          {%- assign image_source = child_collection.image -%}
+                        {%- elsif childlink.object and childlink.object.featured_image -%}
+                          {%- assign image_source = childlink.object.featured_image -%}
+                        {%- endif -%}
+
+                        {%- comment -%}
+                          When there is no 3rd level navigation, the whole image is the link.
+                          When there is 3rd level, image acts as background and third level links are individual.
+                        {%- endcomment -%}
+
+                        {%- if column_has_third -%}
+                          <div class="mega-menu__image-wrapper">
+                            {%- if image_source -%}
+                              {%- render 'lazy-image', image: image_source, alt: childlink.title, type: 'background', class: 'mega-menu__image' -%}
+                            {%- else -%}
+                              {{ 'image' | placeholder_svg_tag: 'mega-menu__image--placeholder' }}
+                            {%- endif -%}
+                          </div>
+
+                          <div class="mega-menu__content">
+                            <div class="mega-menu__title-row">
+                              <span class="mega-menu__title text-size--regular text-weight--bold">{{ childlink.title | escape }}</span>
+                            </div>
+                            <ul class="mega-menu__level3">
+                              {%- for grandlink in childlink.links -%}
+                                <li class="mega-menu__level3-item">
+                                  <a href="{{ grandlink.url }}" class="menu-link no-focus-link {{ links_weight }}">
+                                    <span><span class="{{ links_class }}">{{ grandlink.title | escape }}</span></span>
+                                  </a>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          </div>
+                        {%- else -%}
+                          <a class="mega-menu__image-link" href="{{ childlink.url }}">
+                            <div class="mega-menu__image-wrapper">
+                              {%- if image_source -%}
+                                {%- render 'lazy-image', image: image_source, alt: childlink.title, type: 'background', class: 'mega-menu__image' -%}
+                              {%- else -%}
+                                {{ 'image' | placeholder_svg_tag: 'mega-menu__image--placeholder' }}
+                              {%- endif -%}
+                            </div>
+                            <div class="mega-menu__content">
+                              <div class="mega-menu__title-row">
+                                <span class="mega-menu__title text-size--regular text-weight--bold">{{ childlink.title | escape }}</span>
+                              </div>
+                            </div>
+                          </a>
+                        {%- endif -%}
+
+                      </div>
+
+                    {%- endfor -%}
+
+                  </div>
                 </div>
-              {%- endif -%}
 
-            </li>
+              {%- endfor -%}
+            </div>
 
-          {%- endfor -%}
+          </div>
 
         </div>
 
@@ -223,15 +270,23 @@
 
             <div class="menu-promotion">
   
-              {% if promotion_image_link_1 != blank %} <a href="{{ promotion_image_link_1 }}" {% else %} <div {% endif %}
-                class="menu-promotion-background-image"
-              >
-                {%- liquid
-                  unless promotion_image_1 == blank 
-                    render 'lazy-image', image: promotion_image_1, sizes: sizes
-                  endunless
-                -%}
-              {%- if promotion_image_link_1 != blank -%} </a> {%- else -%} </div> {%- endif -%}
+              {%- if promotion_image_link_1 != blank -%}
+                <a href="{{ promotion_image_link_1 }}" class="menu-promotion-background-image">
+                  {%- liquid
+                    unless promotion_image_1 == blank 
+                      render 'lazy-image', image: promotion_image_1, sizes: sizes
+                    endunless
+                  -%}
+                </a>
+              {%- else -%}
+                <div class="menu-promotion-background-image">
+                  {%- liquid
+                    unless promotion_image_1 == blank 
+                      render 'lazy-image', image: promotion_image_1, sizes: sizes
+                    endunless
+                  -%}
+                </div>
+              {%- endif -%}
 
               {%- unless promotion_content_1 == empty -%}
                 <div class="menu-promotion-content gutter-top--small rte remove-empty-space">
@@ -251,15 +306,23 @@
 
             <div class="menu-promotion">
   
-              {% if promotion_image_link_2 != blank %} <a href="{{ promotion_image_link_2 }}" {% else %} <div {% endif %}
-                class="menu-promotion-background-image"
-              >
-                {%- liquid
-                  unless promotion_image_2 == blank 
-                    render 'lazy-image', image: promotion_image_2, sizes: sizes
-                  endunless
-                -%}
-              {%- if promotion_image_link_2 != blank -%} </a> {%- else -%} </div> {%- endif -%}
+              {%- if promotion_image_link_2 != blank -%}
+                <a href="{{ promotion_image_link_2 }}" class="menu-promotion-background-image">
+                  {%- liquid
+                    unless promotion_image_2 == blank 
+                      render 'lazy-image', image: promotion_image_2, sizes: sizes
+                    endunless
+                  -%}
+                </a>
+              {%- else -%}
+                <div class="menu-promotion-background-image">
+                  {%- liquid
+                    unless promotion_image_2 == blank 
+                      render 'lazy-image', image: promotion_image_2, sizes: sizes
+                    endunless
+                  -%}
+                </div>
+              {%- endif -%}
 
               {%- unless promotion_content_2 == empty -%}
                 <div class="menu-promotion-content gutter-top--small rte remove-empty-space">

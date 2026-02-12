@@ -193,6 +193,94 @@
       
       </div>
 
+      <div class="header-container header-container--bottom no-header-blocks">
+
+        <div class="header__bottom">
+    
+          <div class="site-nav style--classic">
+    
+            <div class="site-nav-container">
+    
+              <nav>
+    
+                <ul class="link-list{% if section.settings.show_search_icon %} header-menu-with-search{% endif %}">
+    
+                  {%- assign any_mega_menu_nav = false -%}
+    
+                  {%- if section.settings.show_search_icon -%}
+                    <li class="menu-item--search">
+                      <button
+                        type="button"
+                        class="menu-link menu-link--is-icon menu-link--search no-focus-link"
+                        aria-label="{{ 'general.breadcrumb.search' | t }}"
+                        data-header-search-toggle
+                      >
+                        <span class="button__icon" role="img" aria-hidden="true">{%- render 'theme-symbols', icon: 'search' -%}</span>
+                      </button>
+                      <form
+                        action="{{ routes.search_url }}"
+                        method="get"
+                        role="search"
+                        class="menu-search-form"
+                        data-header-search-form
+                      >
+                        <input
+                          type="search"
+                          name="q"
+                          value="{{ search.terms | escape }}"
+                          placeholder="{{ 'general.breadcrumb.search' | t }}"
+                          aria-label="{{ 'general.breadcrumb.search' | t }}"
+                        >
+                      </form>
+                    </li>
+                  {%- endif -%}
+    
+                  {%- for block in section.blocks -%}
+                    {%- case block.type -%}
+                      
+                      {%- when 'home' -%}
+                        <li {{ block.shopify_attributes }}>
+                          <a href="{{ routes.root_url }}"  class="menu-link menu-link--is-icon no-focus-link area--custom-icon icon-button">
+                            <span class="button__icon button__icon--special" role="img" aria-hidden="true">
+                              {%- render 'theme-symbols', icon: "house" -%}
+                            </span>
+                          </a>
+                        </li>
+                        
+                      {%- when 'menu' -%}
+                        {%- render 'site-nav', linklist: block.settings.linklist, type: 'classic', shopify_attributes: block.shopify_attributes -%}
+    
+                      {%- when 'products-list' -%}
+                        {%- render 'site-nav-mega', items: block.settings.products, isproduct: true, menu_name: block.settings.title, show_more_label: block.settings.show_more_products_cta_label, show_more_url: block.settings.show_more_products_cta_url, type: 'classic', shopify_attributes: block.shopify_attributes -%}
+                      
+                      {%- when 'collections-list' -%}
+                        {%- render 'site-nav-mega', items: block.settings.collections, iscollection: true, menu_name: block.settings.title, show_more_label: block.settings.show_more_collections_cta_label, show_more_url: block.settings.show_more_collections_cta_url, type: 'classic', shopify_attributes: block.shopify_attributes -%}
+    
+                      {%- when 'collection' -%}
+                        {%- render 'site-nav-mega', items: collections[block.settings.collection].products, iscollection: true, menu_name: block.settings.title, products_limit: block.settings.collection_products_limit, show_more_label: block.settings.show_more_collection_cta_label, show_more_url: block.settings.show_more_collection_cta_url, type: 'classic', shopify_attributes: block.shopify_attributes -%}
+                      
+                      {%- when 'mega-menu' -%}
+                        {%- render 'site-nav-mega', linklist: block.settings.linklist, menu_name: block.settings.title, show_promotion_1: block.settings.show_promotion_block_1, promotion_image_1: block.settings.promotion_image_1, promotion_image_link_1: block.settings.promotion_image_link_1, promotion_content_1: block.settings.promotion_content_1, show_promotion_2: block.settings.show_promotion_block_2, promotion_image_2: block.settings.promotion_image_2, promotion_image_link_2: block.settings.promotion_image_link_2, promotion_content_2: block.settings.promotion_content_2, promotion_width: block.settings.promotion_width, type: 'classic', shopify_attributes: block.shopify_attributes -%}
+                        {%- assign any_mega_menu_nav = true -%}
+    
+                    {%- endcase -%}
+                  {%- endfor -%}
+    
+                </ul>
+    
+                {%- if any_mega_menu_nav -%}
+                  <script src="{{ 'vendor-macy.js' | asset_url }}" defer></script>
+                {%- endif -%}
+    
+              </nav>
+    
+            </div>
+    
+          </div>
+    
+        </div>
+      </div>
+
       {%- if section.settings.custom_icon_select != 'no-icon' -%}
         <a href="{{ section.settings.custom_icon_link }}" 
           class="area--custom-icon icon-button icon-button--text-{{ section.settings.label_style }}" 
@@ -209,7 +297,7 @@
         </a>
       {%- endif -%}
 
-      <a href="{{ routes.search_url }}" class="area--search  icon-button icon-button--text-{{ section.settings.label_style }}" 
+      <a href="{{ routes.search_url }}" class="area--search  icon-button icon-button--text-{{ section.settings.label_style }} {% if section.settings.show_search_icon %} visually-hidden {% endif %}" 
         title="{{ 'general.accessibility_labels.open_search' | t }}"
         data-js-open-search-drawer data-js-sidebar-handle
         aria-expanded="false" aria-controls="site-search-sidebar" role="button"
@@ -322,66 +410,46 @@
 
   </div>
 
-  <div class="header-container header-container--bottom no-header-blocks">
-
-    <div class="header__bottom container--large">
-
-      <div class="site-nav style--classic">
-
-        <div class="site-nav-container">
-
-          <nav>
-
-            <ul class="link-list">
-
-              {%- assign any_mega_menu_nav = false -%}
-
-              {%- for block in section.blocks -%}
-                {%- case block.type -%}
-                  
-                  {%- when 'home' -%}
-                    <li {{ block.shopify_attributes }}>
-                      <a href="{{ routes.root_url }}"  class="menu-link menu-link--is-icon no-focus-link area--custom-icon icon-button">
-                        <span class="button__icon button__icon--special" role="img" aria-hidden="true">
-                          {%- render 'theme-symbols', icon: "house" -%}
-                        </span>
-                      </a>
-                    </li>
-                    
-                  {%- when 'menu' -%}
-                    {%- render 'site-nav', linklist: block.settings.linklist, type: 'classic', shopify_attributes: block.shopify_attributes -%}
-
-                  {%- when 'products-list' -%}
-                    {%- render 'site-nav-mega', items: block.settings.products, isproduct: true, menu_name: block.settings.title, show_more_label: block.settings.show_more_products_cta_label, show_more_url: block.settings.show_more_products_cta_url, type: 'classic', shopify_attributes: block.shopify_attributes -%}
-                  
-                  {%- when 'collections-list' -%}
-                    {%- render 'site-nav-mega', items: block.settings.collections, iscollection: true, menu_name: block.settings.title, show_more_label: block.settings.show_more_collections_cta_label, show_more_url: block.settings.show_more_collections_cta_url, type: 'classic', shopify_attributes: block.shopify_attributes -%}
-
-                  {%- when 'collection' -%}
-                    {%- render 'site-nav-mega', items: collections[block.settings.collection].products, iscollection: true, menu_name: block.settings.title, products_limit: block.settings.collection_products_limit, show_more_label: block.settings.show_more_collection_cta_label, show_more_url: block.settings.show_more_collection_cta_url, type: 'classic', shopify_attributes: block.shopify_attributes -%}
-                  
-                  {%- when 'mega-menu' -%}
-                    {%- render 'site-nav-mega', linklist: block.settings.linklist, menu_name: block.settings.title, show_promotion_1: block.settings.show_promotion_block_1, promotion_image_1: block.settings.promotion_image_1, promotion_image_link_1: block.settings.promotion_image_link_1, promotion_content_1: block.settings.promotion_content_1, show_promotion_2: block.settings.show_promotion_block_2, promotion_image_2: block.settings.promotion_image_2, promotion_image_link_2: block.settings.promotion_image_link_2, promotion_content_2: block.settings.promotion_content_2, promotion_width: block.settings.promotion_width, type: 'classic', shopify_attributes: block.shopify_attributes -%}
-                    {%- assign any_mega_menu_nav = true -%}
-
-                {%- endcase -%}
-              {%- endfor -%}
-
-            </ul>
-
-            {%- if any_mega_menu_nav -%}
-              <script src="{{ 'vendor-macy.js' | asset_url }}" defer></script>
-            {%- endif -%}
-
-          </nav>
-
-        </div>
-
-      </div>
-
-    </div>
-  </div>
 </main-header>
+
+<script>
+  (function() {
+    var header = document.getElementById('site-header');
+    if (!header) return;
+
+    var searchToggle = header.querySelector('[data-header-search-toggle]');
+    var searchForm = header.querySelector('[data-header-search-form]');
+    var menuList = header.querySelector('.header-menu-with-search');
+
+    if (!searchToggle || !searchForm || !menuList) return;
+
+    function openSearch() {
+      menuList.classList.add('header-menu--search-open');
+      var input = searchForm.querySelector('input[type="search"]');
+      if (input) {
+        input.focus();
+      }
+    }
+
+    function closeSearch() {
+      menuList.classList.remove('header-menu--search-open');
+    }
+
+    searchToggle.addEventListener('click', function() {
+      if (menuList.classList.contains('header-menu--search-open')) {
+        closeSearch();
+      } else {
+        openSearch();
+      }
+    });
+
+    document.addEventListener('keyup', function(event) {
+      if (event.key === 'Escape') {
+        closeSearch();
+      }
+    });
+  })();
+</script>
 
 <sidebar-drawer id="site-menu-sidebar" class="sidebar sidebar--right" tabindex="-1" role="dialog" aria-modal="true" style="display:none">
       
@@ -546,6 +614,12 @@
         }
       ],
       "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_icon",
+      "label": "Show search icon in main menu",
+      "default": true
     },
     {
       "type": "checkbox",

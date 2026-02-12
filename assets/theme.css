@@ -939,7 +939,7 @@ html[dir=ltr] .text-animation--underline-large {
   background-size: 0% 1px;
   background-repeat: no-repeat;
   display: inline;
-  padding-bottom: 3px;
+  padding-bottom: 4px;
   transition: all 175ms linear;
 }
 html[dir=rtl] .text-animation--underline-in-header {

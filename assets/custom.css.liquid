@@ -122,8 +122,8 @@ div.shopify-section.mount-announcement-bar {
 
 @media (min-width:1024px) {
 	div.header__top--logo-left {
-		grid-template-areas: "logo search account tokens cart" !important;
-	    grid-template-columns: auto repeat(4, minmax(max-content, 25px)) !important;
+		grid-template-areas: "logo header-container search account tokens cart" !important;
+	    grid-template-columns: minmax(max-content, 250px) auto repeat(4, minmax(max-content, 25px)) !important;
 	}
 
 	.icon-button.area--tokens {
@@ -147,6 +147,51 @@ justify-self: end;
 
 .grid-second-column {
 	grid-area: centre;
+}
+
+/* Header main-menu search icon + inline input */
+@media (min-width: 1024px) {
+  .header-menu-with-search .menu-item--search {
+    display: flex !important;
+    align-items: center;
+  }
+
+  .header-menu-with-search .menu-link--search {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .header-menu-with-search .menu-search-form {
+    display: none;
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .header-menu-with-search.header-menu--search-open > li:not(.menu-item--search) {
+    display: none;
+  }
+
+  .header-menu-with-search.header-menu--search-open .menu-item--search {
+    flex: 1 1 auto;
+  }
+
+  .header-menu-with-search.header-menu--search-open .menu-search-form {
+    display: block;
+    margin-left: 16px;
+  }
+
+  .header-menu-with-search .menu-search-form input[type="search"] {
+    width: 100%;
+    border-radius: 999px;
+    padding: 8px 18px;
+    border: 1px solid currentColor;
+    background: transparent;
+    outline: none;
+  }
 }
 
 .inline-token-price .toggle-icon {
