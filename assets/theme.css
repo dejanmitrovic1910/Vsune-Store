@@ -817,6 +817,9 @@ select {
   display: block;
   margin-bottom: 1rem;
 }
+.text-weight--thin {
+  font-weight: var(--font-weight-body-primary-thin);
+}
 .text-weight--medium {
   font-weight: var(--font-weight-body-primary-medium);
 }
@@ -3485,6 +3488,13 @@ product-recommendations.sidebar-widget {
 }
 .social-icons svg path {
   fill: var(--color-text-main);
+}
+.text-ellipse {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: inline-block;
+  width: 100%;
 }
 
 .main-go-top:before, .card__image svg, .card__image--background, .card__image--with-overlay:after, .lazy-image:not(.lazy-image--no-transition):before, .lazy-image:not(.lazy-image--no-transition):after, .svg-placeholder.svg-placeholder--background, video-background-element.lazy-image video {

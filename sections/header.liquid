@@ -224,13 +224,36 @@
                         class="menu-search-form"
                         data-header-search-form
                       >
-                        <input
-                          type="search"
-                          name="q"
-                          value="{{ search.terms | escape }}"
-                          placeholder="{{ 'general.breadcrumb.search' | t }}"
-                          aria-label="{{ 'general.breadcrumb.search' | t }}"
-                        >
+                        <div class="menu-search-field">
+                          <input
+                            type="search"
+                            name="q"
+                            value="{{ search.terms | escape }}"
+                            placeholder="{{ 'general.breadcrumb.search' | t }}"
+                            aria-label="{{ 'general.breadcrumb.search' | t }}"
+                          >
+                          <button
+                            type="button"
+                            class="menu-search-clear"
+                            aria-label="{{ 'general.accessibility_labels.clear_search' | t | default: 'Clear search' }}"
+                            data-header-search-clear
+                          >
+                            <span class="button__icon" role="img" aria-hidden="true">
+                              {%- render 'theme-symbols', icon: 'close' -%}
+                            </span>
+                          </button>
+                          <div class="v-divider"></div>
+                          <button
+                            type="submit"
+                            class="menu-search-submit"
+                            aria-label="{{ 'general.breadcrumb.search' | t }}"
+                            data-header-search-submit
+                          >
+                            <span class="button__icon" role="img" aria-hidden="true">
+                              {%- render 'theme-symbols', icon: 'search' -%}
+                            </span>
+                          </button>
+                        </div>
                       </form>
                     </li>
                   {%- endif -%}
@@ -414,38 +437,82 @@
 
 <script>
   (function() {
-    var header = document.getElementById('site-header');
-    if (!header) return;
+    function getHeaderElements(fromElement) {
+      var header = fromElement.closest('.site-header');
+      if (!header) return {};
 
-    var searchToggle = header.querySelector('[data-header-search-toggle]');
-    var searchForm = header.querySelector('[data-header-search-form]');
-    var menuList = header.querySelector('.header-menu-with-search');
+      return {
+        header: header,
+        menuList: header.querySelector('.header-menu-with-search'),
+        searchForm: header.querySelector('[data-header-search-form]'),
+        siteNavContainer: header.querySelector('.site-nav-container')
+      };
+    }
 
-    if (!searchToggle || !searchForm || !menuList) return;
+    function openSearchFor(els) {
+      if (!els.menuList || !els.searchForm) return;
 
-    function openSearch() {
-      menuList.classList.add('header-menu--search-open');
-      var input = searchForm.querySelector('input[type="search"]');
+      els.menuList.classList.add('header-menu--search-open');
+      var input = els.searchForm.querySelector('input[type="search"]');
       if (input) {
         input.focus();
       }
+      if (els.siteNavContainer) {
+        els.siteNavContainer.classList.add('site-nav-container--search-open');
+      }
     }
 
-    function closeSearch() {
-      menuList.classList.remove('header-menu--search-open');
+    function closeSearchFor(els) {
+      if (!els.menuList) return;
+
+      els.menuList.classList.remove('header-menu--search-open');
+      if (els.siteNavContainer) {
+        els.siteNavContainer.classList.remove('site-nav-container--search-open');
+      }
     }
 
-    searchToggle.addEventListener('click', function() {
-      if (menuList.classList.contains('header-menu--search-open')) {
-        closeSearch();
-      } else {
-        openSearch();
+    function closeAllSearchMenus() {
+      document.querySelectorAll('.header-menu-with-search.header-menu--search-open').forEach(function(menuList) {
+        menuList.classList.remove('header-menu--search-open');
+      });
+      document.querySelectorAll('.site-nav-container.site-nav-container--search-open').forEach(function(container) {
+        container.classList.remove('site-nav-container--search-open');
+      });
+    }
+
+    document.addEventListener('click', function(event) {
+      var toggle = event.target.closest('[data-header-search-toggle]');
+      if (toggle) {
+        event.preventDefault();
+        var els = getHeaderElements(toggle);
+        if (!els.menuList) return;
+
+        if (els.menuList.classList.contains('header-menu--search-open')) {
+          closeSearchFor(els);
+        } else {
+          closeAllSearchMenus();
+          openSearchFor(els);
+        }
+        return;
+      }
+
+      var clearButton = event.target.closest('[data-header-search-clear]');
+      if (clearButton) {
+        event.preventDefault();
+        var els = getHeaderElements(clearButton);
+        if (!els.searchForm) return;
+
+        var input = els.searchForm.querySelector('input[type="search"]');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
       }
     });
 
     document.addEventListener('keyup', function(event) {
-      if (event.key === 'Escape') {
-        closeSearch();
+      if (event.key === 'Escape' || event.keyCode === 27) {
+        closeAllSearchMenus();
       }
     });
   })();

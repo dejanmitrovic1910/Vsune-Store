@@ -12,7 +12,6 @@
     {% if show_more_url %} href="{{ show_more_url }}" {% endif %}
   >
     <span><span  class="{{ links_class }}">{{ menu_name | escape }}</span></span>
-    <span class="icon">{%- render 'theme-symbols', icon: 'chevron' -%}</span>
   </a>
 
   <ul class="submenu mega-menu" id="SiteNavLabel-{{ link.handle }}-{{ type }}">
@@ -207,9 +206,6 @@
                           </div>
 
                           <div class="mega-menu__content">
-                            <div class="mega-menu__title-row">
-                              <span class="mega-menu__title text-size--regular text-weight--bold">{{ childlink.title | escape }}</span>
-                            </div>
                             <ul class="mega-menu__level3">
                               {%- for grandlink in childlink.links -%}
                                 <li class="mega-menu__level3-item">
@@ -219,6 +215,14 @@
                                 </li>
                               {%- endfor -%}
                             </ul>
+                            <div class="mega-menu__title-row">
+                              <span class="mega-menu__title text-size--regular text-weight--medium">{{ childlink.title | escape }}</span>
+                            </div>
+                          </div>
+                          <div class="mega-menu__content origin">
+                            <div class="mega-menu__title-row">
+                              <span class="mega-menu__title text-size--xlarge text-weight--medium text-ellipse">{{ childlink.title | escape }}</span>
+                            </div>
                           </div>
                         {%- else -%}
                           <a class="mega-menu__image-link" href="{{ childlink.url }}">
@@ -231,7 +235,7 @@
                             </div>
                             <div class="mega-menu__content">
                               <div class="mega-menu__title-row">
-                                <span class="mega-menu__title text-size--regular text-weight--bold">{{ childlink.title | escape }}</span>
+                                <span class="mega-menu__title text-size--xlarge text-weight--medium text-ellipse">{{ childlink.title | escape }}</span>
                               </div>
                             </div>
                           </a>
