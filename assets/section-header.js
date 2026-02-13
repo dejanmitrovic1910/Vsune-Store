@@ -299,6 +299,7 @@ if ( typeof MainHeader !== 'function' ) {
 
 				const level1Items = submenu.querySelectorAll('.mega-menu__level1-item');
 				const panels = submenu.querySelectorAll('.mega-menu__panel');
+				const panelsWrapper = submenu.querySelector('.mega-menu__panels');
 
 				const setActivePanelEmptyState = (panel) => {
 					if (!panel) return;
@@ -335,12 +336,90 @@ if ( typeof MainHeader !== 'function' ) {
 						});
 					});
 				});
+
+				// Add / remove gradient state on main header + mega menu when hovered
+				const headerElement = this; // <main-header>
+				const visualHeader = headerElement.querySelector('.site-header');
+
+				const addMegaGradient = () => {
+					headerElement.classList.add('mega-menu-open');
+					if (visualHeader) {
+						visualHeader.classList.add('mega-menu-open');
+					}
+					// Also apply state to sticky header instance (desktop sticky header clone)
+					const stickyHeaderRoot = document.querySelector('.sticky-header');
+					if (stickyHeaderRoot) {
+						stickyHeaderRoot.classList.add('mega-menu-open');
+					}
+					submenu.classList.add('mega-menu-open');
+				};
+
+				const removeMegaGradient = () => {
+					headerElement.classList.remove('mega-menu-open');
+					if (visualHeader) {
+						visualHeader.classList.remove('mega-menu-open');
+					}
+					// Remove state from sticky header instance
+					const stickyHeaderRoot = document.querySelector('.sticky-header');
+					if (stickyHeaderRoot) {
+						stickyHeaderRoot.classList.remove('mega-menu-open');
+					}
+					submenu.classList.remove('mega-menu-open');
+				};
+
+				megaItem.addEventListener('mouseenter', addMegaGradient);
+				megaItem.addEventListener('mouseleave', removeMegaGradient);
 			});
+
+			// Collapse mega menu when cursor goes below the content line (desktop only)
+			const headerElement = this;
+			const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0;
+
+			this.MOUSEMOVE_MegaMenuHelper = (e) => {
+				// run only on desktop / non-touch
+				if ( isTouchDevice || window.innerWidth < 1024 ) {
+					document.body.classList.remove('mega-menu-below-line');
+					return;
+				}
+
+				// Prefer using the visible sticky header (if present), otherwise fall back to the main header
+				const stickyHeader = document.querySelector('.sticky-header.show');
+				const activeHeader = stickyHeader || headerElement;
+
+				const panelsWrapper = activeHeader.querySelector('.site-nav.style--classic .submenu.mega-menu .submenu-holder');
+				const headerRect = activeHeader.getBoundingClientRect();
+
+				// Fallback: if we don't have panels wrapper yet, use header bottom
+				if ( ! panelsWrapper ) {
+					if ( e.clientY > headerRect.bottom ) {
+						document.body.classList.add('mega-menu-below-line');
+					} else {
+						document.body.classList.remove('mega-menu-below-line');
+					}
+					return;
+				}
+
+				const panelsRect = panelsWrapper.getBoundingClientRect();
+				const closeLineY = panelsRect.bottom;
+
+				if ( e.clientY > closeLineY ) {
+					// Cursor is below the visual content line -> force-collapse mega menu
+					document.body.classList.add('mega-menu-below-line');
+				} else if ( e.clientY <= headerRect.bottom ) {
+					// Cursor went back into header area -> allow mega menu to open again
+					document.body.classList.remove('mega-menu-below-line');
+				}
+			};
+
+			window.addEventListener('mousemove', this.MOUSEMOVE_MegaMenuHelper);
 
 		}
 
 		unmount(){
 			window.removeEventListener('resize', this.RESIZE_SidebarHelper);
+			if ( this.MOUSEMOVE_MegaMenuHelper ) {
+				window.removeEventListener('mousemove', this.MOUSEMOVE_MegaMenuHelper);
+			}
 		}
 
 	}
