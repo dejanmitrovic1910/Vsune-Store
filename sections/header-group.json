@@ -80,27 +80,43 @@
     "header": {
       "type": "header",
       "blocks": {
+        "mega_menu_wkjcP7": {
+          "type": "mega-menu",
+          "settings": {
+            "title": "Mega menu",
+            "linklist": "sub-menu-wip",
+            "show_promotion_block_1": false,
+            "promotion_image_link_1": "",
+            "promotion_content_1": "<p>Lead customers to your best offers or great product stories.<br/><a href=\"#\">Learn more</a></p>",
+            "show_promotion_block_2": false,
+            "promotion_image_link_2": "",
+            "promotion_content_2": "<p>Lead customers to your best offers or great product stories.<br/><a href=\"#\">Learn more</a></p>",
+            "promotion_width": "fourth"
+          }
+        },
         "menu": {
           "type": "menu",
           "settings": {
-            "linklist": "main-menu"
+            "linklist": "wip-main-menu"
           }
         }
       },
       "block_order": [
+        "mega_menu_wkjcP7",
         "menu"
       ],
       "settings": {
         "logo_src": "shopify://shop_images/Visune_Logo_Black_White.png",
         "logo_height": 65,
         "alignment": "left",
+        "show_search_icon": true,
         "sticky_header": true,
-        "label_style": "inline",
+        "label_style": "tooltip",
         "custom_icon_select": "no-icon",
         "label_text": "",
         "custom_icon_link": "",
         "open_in_new_window": false,
-        "header_absolute_homepage": true,
+        "header_absolute_homepage": false,
         "header_absolute_collection": false,
         "header_absolute_custom": "",
         "color_text_header": "#ffffff",

@@ -99,7 +99,7 @@
   {% endstyle %}
 {%- endif -%}
 
-<main-header id="site-header" class="site-header site-header--border site-header--alignment-{{ section.settings.alignment }}  {% if header_absolute %} site-header--absolute {% if section.settings.show_header_border %} site-header--absolute-show-border {% endif %} {% endif %}" data-js-inert {% if section.settings.sticky_header %} data-sticky-header {% endif %}>
+<main-header id="site-header" class="site-header {% if header_absolute %} site-header--absolute {% if section.settings.show_header_border %} site-header--absolute-show-border {% endif %} {% endif %}" data-js-inert {% if section.settings.sticky_header %} data-sticky-header {% endif %}>
 
   <div class="header-container header-container--top">
     {% liquid

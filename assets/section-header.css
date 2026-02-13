@@ -10,13 +10,13 @@
   backdrop-filter: blur(30px) saturate(180%);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
 }
-.site-header::before {
+/* .site-header::before {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 30%, rgba(0, 0, 0, 0.1) 100%);
   pointer-events: none;
-}
+} */
 @media screen and (max-width: 1023px) {
   .site-header {
     padding-top: 0;
@@ -220,6 +220,7 @@
   border-radius: 40px;
   padding: 2px 17px 0;
   background: #fff;
+
 }
 
 .search-active .sticky-header {
@@ -530,7 +531,7 @@ search-form {
 }
 .site-nav.style--classic nav > ul {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   margin-inline-start: -1.25rem;
 }
 @media screen and (max-width: 1920px) {
@@ -598,7 +599,7 @@ search-form {
   z-index: 1;
   position: relative;
 }
-.site-nav.style--classic .submenu:after {
+/* .site-nav.style--classic .submenu:after {
   content: "";
   position: absolute;
   top: 0;
@@ -610,10 +611,10 @@ search-form {
     rgba(0, 0, 0, 0.1) 40%,
     rgba(0, 0, 0, 0.2) 100%
   );
+  backdrop-filter: blur(30px);
   z-index: 0;
   transition: height 100ms ease-in-out 40ms;
-  backdrop-filter: blur(30px);
-}
+} */
 html[dir=rtl] .site-nav.style--classic .submenu:after {
   right: 0;
 }
@@ -734,7 +735,7 @@ html[dir=ltr] .site-nav.style--classic .submenu.normal-menu .babymenu {
 }
 .site-nav.style--classic .submenu.mega-menu {
   width: 100%;
-  padding: calc(var(--header-vertical-space) * 4 / 3) 0 calc(var(--header-vertical-space) * 3 / 2);
+  padding: calc(var(--header-vertical-space) * 4 / 3) 0 70vh;
   display: none;
 }
 html[dir=rtl] .site-nav.style--classic .submenu.mega-menu {
@@ -947,14 +948,14 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   }
 }
 
-.mega-menu__image-wrapper img{
+/* .mega-menu__image-wrapper img{
   position: absolute;
   left: 50% !important;
   top: 0;
   transform: translateX(-50%);
   height: 100%;
   width: auto;
-}
+} */
 
 .site-nav.style--classic .submenu.mega-menu .mega-menu__image-link {
   position: relative;
