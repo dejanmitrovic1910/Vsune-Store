@@ -65,6 +65,8 @@
       "blog": "Blog",
       "account": {
         "title": "Account",
+        "log_in": "Log in",
+        "sign_up": "Sign up",
         "downloads": "Downloads",
         "addresses": "Addresses",
         "orders": "Orders"

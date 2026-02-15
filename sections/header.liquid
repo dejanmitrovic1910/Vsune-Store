@@ -346,14 +346,17 @@
 
 
           <a class="area--account icon-button icon-button--text-{{ section.settings.label_style }}" href="{{ account_redirection_url }}">
-        {%- else -%}
-          <a class="area--account icon-button icon-button--text-{{ section.settings.label_style }}" href="{{ routes.account_login_url }}">
-        {%- endif -%}
           <span class="button__icon" role="img" aria-hidden="true">{%- render 'theme-symbols', icon: 'account' -%}</span>
           {%- if section.settings.label_style != 'none' -%}
             <span class="icon-button__text {% if section.settings.label_style == 'inline' %} text-animation--underline-in-header {% endif %}">{{ 'general.breadcrumb.account.title' | t }}</span>
           {%- endif -%}
         </a>
+        {%- else -%}
+        <div class="header-auth-buttons area--account">
+          <a href="{{ routes.account_login_url }}" class="header-auth-btn header-auth-btn--login">{{ 'general.breadcrumb.account.log_in' | t }}</a>
+          <a href="{{ routes.account_register_url }}" class="header-auth-btn header-auth-btn--signup">{{ 'general.breadcrumb.account.sign_up' | t }}</a>
+        </div>
+        {%- endif -%}
 
         {%- if customer and customer.metafields.absolute.team.value.system.id -%}
           <a class="area--acount-download icon-button icon-button--text-{{ section.settings.label_style }}" href="{{ routes.account_url }}">
@@ -371,13 +374,8 @@
 
       {%- endif -%}
 
-      {%- assign shouldHideCartIcon = false -%}
-      {%- unless customer -%}
-        {%- assign shouldHideCartIcon = true -%}
-      {%- endunless -%}
-      {%- unless cart.empty? -%}
-        {%- assign shouldHideCartIcon = false -%}
-      {%- endunless -%}
+      {%- if customer -%}
+      {%- assign shouldHideCartIcon = cart.empty? -%}
       <a 
         class="no-js-hidden area--cart icon-button icon-button--text-{{ section.settings.label_style }}{% if shouldHideCartIcon %} visually-hidden{% endif %}"
         {% if settings.cart_action == 'overlay' and template != 'cart' %} 
@@ -408,6 +406,7 @@
           (<span data-header-cart-count aria-hidden="true">{{ cart.item_count }}</span>)
         </a>
       </noscript>
+      {%- endif -%}
 
 {%- assign headerTokenValue = 0 -%}
       {%- if customer -%}
@@ -418,10 +417,12 @@
       {%- endif -%}
       {%- endif -%}
 
+      {%- if customer -%}
        <a class="icon-button icon-button--text-inline area--tokens" href="/pages/pricing">
 <span class="button__icon" role="img" aria-hidden="true">{%- render 'icon-token-symbol' -%}</span><span class="icon-button__text icon-button__text-show-in-sticky text-animation--underline-in-header" id="desktopHeaderTokens">{{ headerTokenValue }}
   </span>
   </a>
+      {%- endif -%}
 
 
       <button data-js-sidebar-handle class="mobile-menu-button hide lap-show area--menu" aria-expanded="false" aria-controls="site-menu-sidebar">
@@ -572,27 +573,28 @@
               {%- endfor -%}
 
               {%- if shop.customer_accounts_enabled -%}
+                {%- if customer -%}
                 <li id="menu-item-account">
                   <a class="menu-link no-focus-link  text-weight--bold text-size--large" href="{%- liquid
-                    if customer
-                      
-
                             assign account_redirection_url = '/account/'
                             if customer.metafields.absolute.team.value.system.id
                               assign account_redirection_url = '/community/account/?id=' | append: customer.metafields.absolute.team.value.system.id | append: '&amp;cid=' | append: customer.id
                             endif
-
                             echo account_redirection_url
-
-                    else
-                    echo routes.account_login_url
-                    endif
                   -%}">
                     <span style="display: inline-flex; align-items: center;">
                       {{ 'general.breadcrumb.account.title' | t }}
                     </span>
                   </a>
                 </li>
+                {%- else -%}
+                <li id="menu-item-account">
+                  <a class="menu-link no-focus-link text-weight--bold text-size--large" href="{{ routes.account_login_url }}">{{ 'general.breadcrumb.account.log_in' | t }}</a>
+                </li>
+                <li>
+                  <a class="menu-link no-focus-link text-weight--bold text-size--large" href="{{ routes.account_register_url }}">{{ 'general.breadcrumb.account.sign_up' | t }}</a>
+                </li>
+                {%- endif -%}
                 {% if customer %}
                 <li>
                   <a class="menu-link no-focus-link  text-weight--bold text-size--large" href="{{ routes.account_url }}">

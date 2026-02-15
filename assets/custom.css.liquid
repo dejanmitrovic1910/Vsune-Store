@@ -126,6 +126,12 @@ div.shopify-section.mount-announcement-bar {
 	    grid-template-columns: minmax(max-content, 250px) auto repeat(4, minmax(max-content, 25px)) !important;
 	}
 
+	/* When logged out: only logo, nav, search, account — place account at right end */
+	div.header__top--logo-left.notloggedin {
+		grid-template-areas: "logo header-container search . account" !important;
+		grid-template-columns: minmax(max-content, 250px) auto minmax(max-content, 25px) 1fr minmax(max-content, 25px) !important;
+	}
+
 	.icon-button.area--tokens {
 		display: flex;
 	}
@@ -474,6 +480,47 @@ collection-gallery .product-item img {
 }
 
 /*** end customer account ***/
+
+/*** header auth buttons (log in / sign up when logged out) ***/
+.header-auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: end;
+}
+.header-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.header-auth-btn--login {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #000;
+}
+.header-auth-btn--login:hover {
+  background-color: #f5f5f5;
+  border-color: #000;
+  color: #000;
+}
+.header-auth-btn--signup {
+  background-color: #000;
+  color: #fff;
+  border: 1px solid #000;
+}
+.header-auth-btn--signup:hover {
+  background-color: #333;
+  color: #fff;
+  border-color: #333;
+}
+/*** end header auth buttons ***/
 
 /*** Subscription tiers ***/
 
@@ -1499,8 +1546,8 @@ body.template-customers-register .header__top a.area--cart.icon-button {
 @media (min-width: 1024px) {
     body.template-customers-login div.header__top--logo-left,
     body.template-customers-register div.header__top--logo-left {
-        grid-template-areas: "logo search account tokens" !important;
-        grid-template-columns: auto repeat(3, minmax(max-content, 25px)) !important;
+        grid-template-areas: "logo header-container search account tokens cart" !important;
+	    grid-template-columns: minmax(max-content, 250px) auto repeat(4, minmax(max-content, 25px)) !important;
 
     }
 }

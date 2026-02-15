@@ -10,11 +10,44 @@
   backdrop-filter: blur(30px) saturate(180%);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
 }
+
+body.mega-menu-open .sticky-header.show {
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body.mega-menu-open::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background-color: hsla(0, 0%, 100%, .8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  z-index: 99;
+}
+body.mega-menu-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 30%, rgba(0, 0, 0, 0.1) 100%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  z-index: 99;
+}
+
+body.mega-menu-open .site-header {
+  background: transparent;
+}
+
 /* .site-header.mega-menu-open::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 30%, rgba(0, 0, 0, 0.1) 100%);
+  background: linear-gradient(to left, rgba(0,0,0, 0) 0%, rgba(0,0,0, 0.04) 30%, rgba(0,0,0, 0.1) 100%);
   pointer-events: none;
 } */
 @media screen and (max-width: 1023px) {
@@ -553,6 +586,7 @@ search-form {
 }
 .site-nav.style--classic nav > ul > li {
   flex-shrink: 0;
+  font-family: "Saans-Light";
 }
 .site-nav.style--classic nav > ul > li > .menu-link {
   outline-offset: -0.3125rem;
@@ -585,7 +619,7 @@ search-form {
   align-items: center;
 }
 .site-nav.style--classic .submenu {
-  background: rgba(255, 255, 255, 0.9);
+  background: transparent;
   position: absolute;
   opacity: 0;
   visibility: hidden;
@@ -639,18 +673,6 @@ html[dir=ltr] .site-nav.style--classic .submenu:after {
   opacity: 1;
   visibility: visible;
   transition: opacity 10ms linear, visibility 10ms linear;
-}
-
-/* Force-collapse header submenus when cursor goes below the defined line */
-body.mega-menu-below-line .site-nav.style--classic .submenu {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-body.mega-menu-below-line .site-nav.style--classic .submenu .submenu-holder {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  transform: translateY(5px) !important;
 }
 
 .no-touchevents .site-nav.style--classic .has-submenu:hover .submenu:after,
@@ -877,6 +899,7 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
 
 .site-nav.style--classic .submenu.mega-menu .mega-menu__level1-item {
   position: relative;
+  font-family: "Saans-Light";
 }
 
 .site-nav.style--classic .submenu.mega-menu .mega-menu__level1-item .menu-link {
@@ -996,12 +1019,38 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   z-index: 1;
 }
 
+.site-nav.style--classic .submenu.mega-menu .mega-menu__image-wrapper--link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
 .site-nav.style--classic .submenu.mega-menu .mega-menu__image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.site-nav.style--classic .submenu.mega-menu .mega-menu__image--default {
+  opacity: 1;
+  z-index: 1;
+}
+
+.site-nav.style--classic .submenu.mega-menu .mega-menu__image--hover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
 }
 
 .site-nav.style--classic .submenu.mega-menu .mega-menu__image-wrapper .lazy-image--background {
@@ -1009,11 +1058,15 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   inset: 0;
   width: 100%;
   height: 100%;
+  transition: opacity 0.3s ease;
+  opacity: 1;
 }
 
 .site-nav.style--classic .submenu.mega-menu .mega-menu__image--placeholder {
   width: 100%;
   height: 100%;
+  transition: opacity 0.3s ease;
+  opacity: 1;
 }
 
 .site-nav.style--classic .submenu.mega-menu .mega-menu__content {
@@ -1077,6 +1130,12 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   box-sizing: border-box;
 }
 
+.site-nav.style--classic .submenu.mega-menu .mega-menu__content .mega-menu__title-row[href] {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
 .site-nav.style--classic .submenu.mega-menu .mega-menu__title {
   display: inline-block;
   color: #fff !important;
@@ -1101,6 +1160,31 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
 }
 .mega-menu__level3-item{
   padding: 8px 12px;
+}
+
+/* Hide third level3 item by default */
+.site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(3) {
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+/* Show third level3 item on hover */
+.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:hover ~ .mega-menu__level3-item:nth-child(3),
+.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(1):hover ~ .mega-menu__level3-item:nth-child(3),
+.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(2):hover ~ .mega-menu__level3-item:nth-child(3),
+.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(3):hover {
+  opacity: 1;
+  visibility: visible;
+}
+
+.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:hover ~ .mega-menu__level3-item:nth-child(3) .menu-link,
+.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(1):hover ~ .mega-menu__level3-item:nth-child(3) .menu-link,
+.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(2):hover ~ .mega-menu__level3-item:nth-child(3) .menu-link,
+.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(3):hover .menu-link {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
 }
 
 /* When there are only one or two columns, keep card width and let empty space show */

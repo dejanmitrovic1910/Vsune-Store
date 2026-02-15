@@ -6,6 +6,10 @@ input, :before, :after, * {
   box-sizing: border-box;
 }
 
+body {
+  position: relative;
+}
+
 audio, canvas, progress, video {
   display: inline-block;
   vertical-align: baseline;

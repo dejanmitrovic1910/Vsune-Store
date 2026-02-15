@@ -24,17 +24,17 @@ if ( typeof MainHeader !== 'function' ) {
 
 				const stickyHeader = document.createElement('div');
 				stickyHeader.classList = 'sticky-header site-header'
-				let areaTokenHTML = '';
-				if(this.querySelector('.area--tokens')) {
-					areaTokenHTML = this.querySelector('.area--tokens').outerHTML
-				}
+				const areaTokenEl = this.querySelector('.area--tokens');
+				const areaCartEl = this.querySelector('.area--cart');
+				const areaAccountEl = this.querySelector('.area--account, .header-auth-buttons.area--account');
 				stickyHeader.innerHTML = `<div class="header__bottom header-container container--large portable-hide">
 					${this.querySelector('.header__bottom').innerHTML}
 					<div style="display:flex;gap:15px;">
 						${this.querySelector('.area--custom-icon') ? this.querySelector('.area--custom-icon').outerHTML : ''}
 						${this.querySelector('.area--search').outerHTML}
-						${areaTokenHTML}
-						${this.querySelector('.area--cart').outerHTML}
+						${areaAccountEl ? areaAccountEl.outerHTML : ''}
+						${areaTokenEl ? areaTokenEl.outerHTML : ''}
+						${areaCartEl ? areaCartEl.outerHTML : ''}
 					</div>
 				</div>
 				<div class="site-header element--hide-on-portable-plus">
@@ -342,6 +342,7 @@ if ( typeof MainHeader !== 'function' ) {
 				const visualHeader = headerElement.querySelector('.site-header');
 
 				const addMegaGradient = () => {
+					document.body.classList.add('mega-menu-open');
 					headerElement.classList.add('mega-menu-open');
 					if (visualHeader) {
 						visualHeader.classList.add('mega-menu-open');
@@ -355,6 +356,7 @@ if ( typeof MainHeader !== 'function' ) {
 				};
 
 				const removeMegaGradient = () => {
+					document.body.classList.remove('mega-menu-open');
 					headerElement.classList.remove('mega-menu-open');
 					if (visualHeader) {
 						visualHeader.classList.remove('mega-menu-open');
@@ -369,57 +371,82 @@ if ( typeof MainHeader !== 'function' ) {
 
 				megaItem.addEventListener('mouseenter', addMegaGradient);
 				megaItem.addEventListener('mouseleave', removeMegaGradient);
+
+				// Handle level 3 item hover to swap images
+				const level3Items = submenu.querySelectorAll('.mega-menu__level3-item');
+				level3Items.forEach(level3Item => {
+					const column = level3Item.closest('.mega-menu__column');
+					const imageWrapper = column?.querySelector('.mega-menu__image-wrapper');
+					if (!imageWrapper) return;
+
+					const level3ImageUrl = level3Item.getAttribute('data-level3-image-url');
+					const level2ImageUrl = level3Item.getAttribute('data-level2-image-url') || imageWrapper.getAttribute('data-level2-image-url');
+
+					level3Item.addEventListener('mouseenter', () => {
+						// Determine which image to show: level 3 if available, else level 2, else nothing
+						let imageUrlToShow = '';
+						if (level3ImageUrl && level3ImageUrl !== '') {
+							imageUrlToShow = level3ImageUrl;
+						} else if (level2ImageUrl && level2ImageUrl !== '') {
+							imageUrlToShow = level2ImageUrl;
+						}
+
+						if (imageUrlToShow) {
+							// Find or create the hover image element
+							let hoverImageElement = imageWrapper.querySelector('.mega-menu__image--hover');
+							if (!hoverImageElement) {
+								// Create new image element for hover state
+								hoverImageElement = document.createElement('div');
+								hoverImageElement.className = 'mega-menu__image mega-menu__image--hover';
+								imageWrapper.appendChild(hoverImageElement);
+							}
+							hoverImageElement.style.backgroundImage = `url(${imageUrlToShow})`;
+							hoverImageElement.style.opacity = '1';
+							
+							// Hide default image (could be lazy-image div or placeholder)
+							const defaultImage = imageWrapper.querySelector('.mega-menu__image--default, .lazy-image--background, .mega-menu__image--placeholder');
+							if (defaultImage) {
+								defaultImage.style.opacity = '0';
+							}
+						}
+					});
+
+					level3Item.addEventListener('mouseleave', () => {
+						// Reset to default image
+						const hoverImage = imageWrapper.querySelector('.mega-menu__image--hover');
+						if (hoverImage) {
+							hoverImage.style.opacity = '0';
+						}
+						const defaultImage = imageWrapper.querySelector('.mega-menu__image--default, .lazy-image--background, .mega-menu__image--placeholder');
+						if (defaultImage) {
+							defaultImage.style.opacity = '1';
+						}
+					});
+				});
+
+				// Reset image when leaving the column
+				const columns = submenu.querySelectorAll('.mega-menu__column.has-third');
+				columns.forEach(column => {
+					column.addEventListener('mouseleave', () => {
+						const imageWrapper = column.querySelector('.mega-menu__image-wrapper');
+						if (!imageWrapper) return;
+						
+						const hoverImage = imageWrapper.querySelector('.mega-menu__image--hover');
+						if (hoverImage) {
+							hoverImage.style.opacity = '0';
+						}
+						const defaultImage = imageWrapper.querySelector('.mega-menu__image--default, .lazy-image--background, .mega-menu__image--placeholder');
+						if (defaultImage) {
+							defaultImage.style.opacity = '1';
+						}
+					});
+				});
 			});
-
-			// Collapse mega menu when cursor goes below the content line (desktop only)
-			const headerElement = this;
-			const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0;
-
-			this.MOUSEMOVE_MegaMenuHelper = (e) => {
-				// run only on desktop / non-touch
-				if ( isTouchDevice || window.innerWidth < 1024 ) {
-					document.body.classList.remove('mega-menu-below-line');
-					return;
-				}
-
-				// Prefer using the visible sticky header (if present), otherwise fall back to the main header
-				const stickyHeader = document.querySelector('.sticky-header.show');
-				const activeHeader = stickyHeader || headerElement;
-
-				const panelsWrapper = activeHeader.querySelector('.site-nav.style--classic .submenu.mega-menu .submenu-holder');
-				const headerRect = activeHeader.getBoundingClientRect();
-
-				// Fallback: if we don't have panels wrapper yet, use header bottom
-				if ( ! panelsWrapper ) {
-					if ( e.clientY > headerRect.bottom ) {
-						document.body.classList.add('mega-menu-below-line');
-					} else {
-						document.body.classList.remove('mega-menu-below-line');
-					}
-					return;
-				}
-
-				const panelsRect = panelsWrapper.getBoundingClientRect();
-				const closeLineY = panelsRect.bottom;
-
-				if ( e.clientY > closeLineY ) {
-					// Cursor is below the visual content line -> force-collapse mega menu
-					document.body.classList.add('mega-menu-below-line');
-				} else if ( e.clientY <= headerRect.bottom ) {
-					// Cursor went back into header area -> allow mega menu to open again
-					document.body.classList.remove('mega-menu-below-line');
-				}
-			};
-
-			window.addEventListener('mousemove', this.MOUSEMOVE_MegaMenuHelper);
 
 		}
 
 		unmount(){
 			window.removeEventListener('resize', this.RESIZE_SidebarHelper);
-			if ( this.MOUSEMOVE_MegaMenuHelper ) {
-				window.removeEventListener('mousemove', this.MOUSEMOVE_MegaMenuHelper);
-			}
 		}
 
 	}
