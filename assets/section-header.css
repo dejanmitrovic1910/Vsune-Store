@@ -1162,30 +1162,6 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   padding: 8px 12px;
 }
 
-/* Hide third level3 item by default */
-.site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(3) {
-  opacity: 0.5;
-  transition: opacity 0.2s ease;
-}
-
-/* Show third level3 item on hover */
-.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:hover ~ .mega-menu__level3-item:nth-child(3),
-.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(1):hover ~ .mega-menu__level3-item:nth-child(3),
-.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(2):hover ~ .mega-menu__level3-item:nth-child(3),
-.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(3):hover {
-  opacity: 1;
-  visibility: visible;
-}
-
-.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:hover ~ .mega-menu__level3-item:nth-child(3) .menu-link,
-.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(1):hover ~ .mega-menu__level3-item:nth-child(3) .menu-link,
-.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(2):hover ~ .mega-menu__level3-item:nth-child(3) .menu-link,
-.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__level3-item:nth-child(3):hover .menu-link {
-  background-color: rgba(255, 255, 255, 0.3);
-  border-radius: 4px;
-  transform: scale(1.05);
-  transition: all 0.2s ease;
-}
 
 /* When there are only one or two columns, keep card width and let empty space show */
 .site-nav.style--classic .submenu.mega-menu .mega-menu__columns:has(> .mega-menu__column:nth-child(1):last-child),
