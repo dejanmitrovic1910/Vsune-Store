@@ -126,8 +126,8 @@ div.shopify-section.mount-announcement-bar {
 
 @media (min-width:1024px) {
 	div.header__top--logo-left {
-		grid-template-areas: "logo header-container search account tokens cart" !important;
-	    grid-template-columns: minmax(max-content, 250px) auto repeat(4, minmax(max-content, 25px)) !important;
+		grid-template-areas: "logo header-container account tokens cart" !important;
+	    grid-template-columns: minmax(max-content, 250px) auto repeat(3, minmax(max-content, 25px)) !important;
 	}
 
 	/* When logged out: only logo, nav, search, account — place account at right end */
@@ -164,6 +164,7 @@ justify-self: end;
   .header-menu-with-search .menu-item--search {
     display: flex !important;
     align-items: center;
+	z-index: 1000;
   }
 
   .header-menu-with-search .menu-link--search {
@@ -174,27 +175,35 @@ justify-self: end;
     display: inline-flex;
     align-items: center;
   }
+  .site-header.site-header--search-open  .header-container--bottom .site-nav-container .link-list {
+    position: relative;
+    overflow: hidden;
+  }
 
   .header-menu-with-search .menu-search-form {
-    display: none;
-    width: 100%;
+    position: absolute;
+	left: 34px;
+    top: 0;
+    height: 100%;
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    box-sizing: content-box;
+	background: #fff;
+  }
+
+  .site-header.site-header--search-open .header-menu-with-search .menu-search-form {
+    width: calc(100% - 20px);
+    transition: width 0.25s ease-out;
   }
 
   .header-menu-with-search .menu-search-field {
     position: relative;
     width: 100%;
-  }
-
-  .header-menu-with-search.header-menu--search-open > li:not(.menu-item--search) {
-    display: none;
-  }
-
-  .header-menu-with-search.header-menu--search-open .menu-item--search {
-    flex: 1 1 auto;
-  }
-
-  .header-menu-with-search.header-menu--search-open .menu-search-form {
-    display: block;
+    min-width: 200px;
   }
 
   .header-menu-with-search .menu-search-form input[type="search"] {
@@ -240,10 +249,6 @@ justify-self: end;
     height: 12px;
   }
 
-  .site-nav-container--search-open {
-    width: 100%;
-	max-width: 500px;
-  }
 }
 
 .inline-token-price .toggle-icon {
