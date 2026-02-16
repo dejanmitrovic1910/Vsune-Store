@@ -21,9 +21,9 @@ body.mega-menu-open::before {
   position: absolute;
   inset: 0;
   height: 100%;
-  background-color: hsla(0, 0%, 100%, .8);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background-color: hsla(0, 0%, 100%, .7);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   z-index: 99;
 }
@@ -75,6 +75,9 @@ body.mega-menu-open .site-header {
   .site-header--border:after {
     max-width: 100%;
   }
+}
+.site-header.site-header--absolute .site-nav-container{
+  background: transparent;
 }
 .site-header.site-header--absolute {
   position: absolute;
@@ -1008,6 +1011,9 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   overflow: hidden;
 }
 
+.site-nav.style--classic .submenu.mega-menu .has-third .mega-menu__image-wrapper {
+  transform: translateX(calc(-50% + 96px));
+}
 .site-nav.style--classic .submenu.mega-menu .mega-menu__image-wrapper {
   position: absolute;
   top: 0;

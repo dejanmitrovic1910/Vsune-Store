@@ -68,6 +68,10 @@ div.shopify-section.mount-announcement-bar {
   pointer-events: none;
 }
 
+.d-none {
+	display: none !important;
+}
+
 .card .button--active {
 	background-color: #51CE0F;
 	border-color: #51CE0F;
@@ -128,8 +132,8 @@ div.shopify-section.mount-announcement-bar {
 
 	/* When logged out: only logo, nav, search, account — place account at right end */
 	div.header__top--logo-left.notloggedin {
-		grid-template-areas: "logo header-container search . account" !important;
-		grid-template-columns: minmax(max-content, 250px) auto minmax(max-content, 25px) 1fr minmax(max-content, 25px) !important;
+		grid-template-areas: "logo header-container account" !important;
+		grid-template-columns: minmax(max-content, 250px) auto minmax(max-content, 200px) !important;
 	}
 
 	.icon-button.area--tokens {
@@ -204,10 +208,9 @@ justify-self: end;
   }
 
   .header-menu-with-search .menu-search-field input[type="search"] {
-    padding-right: 76px;
+    padding-right: 50px;
   }
 
-  .header-menu-with-search .menu-search-submit,
   .header-menu-with-search .menu-search-clear {
     position: absolute;
     top: 50%;
@@ -225,15 +228,9 @@ justify-self: end;
   }
 
   .header-menu-with-search .menu-search-clear {
-    right: 40px;
-  }
- 
-  .header-menu-with-search .menu-search-submit{
     right: 8px;
   }
 
-  .header-menu-with-search .menu-search-submit .button__icon,
-  .header-menu-with-search .menu-search-submit .button__icon svg,
   .header-menu-with-search .menu-search-clear .button__icon {
     width: 18px;
     height: 18px;
@@ -1357,8 +1354,6 @@ body.modal-opened .main-content {
 @media screen and (max-width: 1023px) {
 	div.header__top--logo-left.notloggedin {
 		grid-template-areas: "logo cart search menu" !important;
-
-
 	}
 }
 

@@ -242,17 +242,6 @@
                               {%- render 'theme-symbols', icon: 'close' -%}
                             </span>
                           </button>
-                          <div class="v-divider"></div>
-                          <button
-                            type="submit"
-                            class="menu-search-submit"
-                            aria-label="{{ 'general.breadcrumb.search' | t }}"
-                            data-header-search-submit
-                          >
-                            <span class="button__icon" role="img" aria-hidden="true">
-                              {%- render 'theme-symbols', icon: 'search' -%}
-                            </span>
-                          </button>
                         </div>
                       </form>
                     </li>
@@ -320,7 +309,7 @@
         </a>
       {%- endif -%}
 
-      <a href="{{ routes.search_url }}" class="area--search  icon-button icon-button--text-{{ section.settings.label_style }} {% if section.settings.show_search_icon %} visually-hidden {% endif %}" 
+      <a href="{{ routes.search_url }}" class="area--search  icon-button icon-button--text-{{ section.settings.label_style }} {% if section.settings.show_search_icon %} d-none {% endif %}" 
         title="{{ 'general.accessibility_labels.open_search' | t }}"
         data-js-open-search-drawer data-js-sidebar-handle
         aria-expanded="false" aria-controls="site-search-sidebar" role="button"
@@ -501,12 +490,12 @@
       if (clearButton) {
         event.preventDefault();
         var els = getHeaderElements(clearButton);
-        if (!els.searchForm) return;
+        if (!els.menuList) return;
 
-        var input = els.searchForm.querySelector('input[type="search"]');
+        closeSearchFor(els);
+        var input = els.searchForm && els.searchForm.querySelector('input[type="search"]');
         if (input) {
           input.value = '';
-          input.focus();
         }
       }
     });

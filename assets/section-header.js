@@ -383,30 +383,31 @@ if ( typeof MainHeader !== 'function' ) {
 					const level2ImageUrl = level3Item.getAttribute('data-level2-image-url') || imageWrapper.getAttribute('data-level2-image-url');
 
 					level3Item.addEventListener('mouseenter', () => {
-						// Determine which image to show: level 3 if available, else level 2, else nothing
-						let imageUrlToShow = '';
+						// Only show hover image when level 3 has its own image; otherwise keep default (level 2) image visible
 						if (level3ImageUrl && level3ImageUrl !== '') {
-							imageUrlToShow = level3ImageUrl;
-						} else if (level2ImageUrl && level2ImageUrl !== '') {
-							imageUrlToShow = level2ImageUrl;
-						}
-
-						if (imageUrlToShow) {
-							// Find or create the hover image element
+							// Level 3 has image: show it in the hover layer
 							let hoverImageElement = imageWrapper.querySelector('.mega-menu__image--hover');
 							if (!hoverImageElement) {
-								// Create new image element for hover state
 								hoverImageElement = document.createElement('div');
 								hoverImageElement.className = 'mega-menu__image mega-menu__image--hover';
 								imageWrapper.appendChild(hoverImageElement);
 							}
-							hoverImageElement.style.backgroundImage = `url(${imageUrlToShow})`;
+							hoverImageElement.style.backgroundImage = `url(${level3ImageUrl})`;
 							hoverImageElement.style.opacity = '1';
-							
-							// Hide default image (could be lazy-image div or placeholder)
+
 							const defaultImage = imageWrapper.querySelector('.mega-menu__image--default, .lazy-image--background, .mega-menu__image--placeholder');
 							if (defaultImage) {
 								defaultImage.style.opacity = '0';
+							}
+						} else {
+							// Level 3 has no image: hide hover layer, keep default (level 2) image visible
+							const hoverImage = imageWrapper.querySelector('.mega-menu__image--hover');
+							if (hoverImage) {
+								hoverImage.style.opacity = '0';
+							}
+							const defaultImage = imageWrapper.querySelector('.mega-menu__image--default, .lazy-image--background, .mega-menu__image--placeholder');
+							if (defaultImage) {
+								defaultImage.style.opacity = '1';
 							}
 						}
 					});
