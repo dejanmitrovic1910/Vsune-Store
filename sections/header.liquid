@@ -213,6 +213,7 @@
                         type="button"
                         class="menu-link menu-link--is-icon menu-link--search no-focus-link"
                         aria-label="{{ 'general.breadcrumb.search' | t }}"
+                        data-header-search-toggle
                       >
                         <span class="button__icon" role="img" aria-hidden="true">{%- render 'theme-symbols', icon: 'search' -%}</span>
                       </button>
@@ -331,10 +332,19 @@
         {%- endif -%}
 
         {%- if needs_wrapper -%}<div class="header_account_sections">{%- endif -%}
-
+          {%- if customer and customer.metafields.absolute.team.value.system.id -%}
+            <a class="area--acount-download icon-button icon-button--text-{{ section.settings.label_style }}" href="{{ routes.account_url }}">
+              <span class="button__icon button__icon--bottom" role="img" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2570 2570" width="2570" height="2570"><path d="m1285 1927.5-803.1-803.1 224.9-232.9 417.6 417.6V0h321.2v1309.1l417.6-417.6 224.9 232.9zM321.2 2570c-88.3 0-164-31.5-226.9-94.4C31.5 2412.7 0 2337.1 0 2248.8v-481.9h321.2v481.9h1927.5v-481.9h321.2v481.9c0 88.3-31.5 164-94.4 226.9s-138.5 94.4-226.9 94.4H321.2Z"/></svg>
+              </span>
+              {%- if section.settings.label_style != 'none' -%}
+              <span class="icon-button__text {% if section.settings.label_style == 'inline' %} text-animation--underline-in-header {% endif %}">{{ 'general.breadcrumb.account.downloads' | t }}</span>
+            {%- endif -%}
+            </a>
+          {%- endif -%}
 
           <a class="area--account icon-button icon-button--text-{{ section.settings.label_style }}" href="{{ account_redirection_url }}">
-          <span class="button__icon" role="img" aria-hidden="true">{%- render 'theme-symbols', icon: 'account' -%}</span>
+          <span class="button__icon button__icon--bottom" role="img" aria-hidden="true">{%- render 'theme-symbols', icon: 'account' -%}</span>
           {%- if section.settings.label_style != 'none' -%}
             <span class="icon-button__text {% if section.settings.label_style == 'inline' %} text-animation--underline-in-header {% endif %}">{{ 'general.breadcrumb.account.title' | t }}</span>
           {%- endif -%}
@@ -346,26 +356,14 @@
         </div>
         {%- endif -%}
 
-        {%- if customer and customer.metafields.absolute.team.value.system.id -%}
-          <a class="area--acount-download icon-button icon-button--text-{{ section.settings.label_style }}" href="{{ routes.account_url }}">
-            <span class="button__icon" role="img" aria-hidden="true">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2570 2570" width="2570" height="2570"><path d="m1285 1927.5-803.1-803.1 224.9-232.9 417.6 417.6V0h321.2v1309.1l417.6-417.6 224.9 232.9zM321.2 2570c-88.3 0-164-31.5-226.9-94.4C31.5 2412.7 0 2337.1 0 2248.8v-481.9h321.2v481.9h1927.5v-481.9h321.2v481.9c0 88.3-31.5 164-94.4 226.9s-138.5 94.4-226.9 94.4H321.2Z"/></svg>
-            </span>
-            {%- if section.settings.label_style != 'none' -%}
-            <span class="icon-button__text {% if section.settings.label_style == 'inline' %} text-animation--underline-in-header {% endif %}">{{ 'general.breadcrumb.account.downloads' | t }}</span>
-          {%- endif -%}
-          </a>
-        {%- endif -%}
-
         {%- if needs_wrapper -%}</div>{%- endif -%}
 
 
       {%- endif -%}
 
       {%- if customer -%}
-      {%- assign shouldHideCartIcon = cart.empty? -%}
       <a 
-        class="no-js-hidden area--cart icon-button icon-button--text-{{ section.settings.label_style }}{% if shouldHideCartIcon %} visually-hidden{% endif %}"
+        class="no-js-hidden area--cart icon-button icon-button--text-{{ section.settings.label_style }}"
         {% if settings.cart_action == 'overlay' and template != 'cart' %} 
           data-js-sidebar-handle aria-expanded="false" aria-controls="site-cart-sidebar" role="button"
         {% else %}
@@ -374,7 +372,7 @@
         title="{{ 'general.accessibility_labels.open_cart' | t }}" tabindex="0"
       >
         <span class="visually-hidden">{{ 'general.accessibility_labels.open_cart' | t }}</span>
-        <span class="button__icon" role="img" aria-hidden="true">{%- render 'theme-symbols', icon: 'cart' -%}</span>
+        <span class="button__icon button__icon--bottom" role="img" aria-hidden="true">{%- render 'theme-symbols', icon: 'cart' -%}</span>
         
         {%- if section.settings.label_style != 'none' -%}
           <span class="icon-button__text {% if section.settings.label_style == 'inline' %} text-animation--underline-in-header {% endif %}">{{ 'general.breadcrumb.cart' | t }}</span>
@@ -407,7 +405,7 @@
 
       {%- if customer -%}
        <a class="icon-button icon-button--text-inline area--tokens" href="/pages/pricing">
-<span class="button__icon" role="img" aria-hidden="true">{%- render 'icon-token-symbol' -%}</span><span class="icon-button__text icon-button__text-show-in-sticky text-animation--underline-in-header" id="desktopHeaderTokens">{{ headerTokenValue }}
+<span class="button__icon button__icon--bottom" role="img" aria-hidden="true">{%- render 'icon-token-symbol' -%}</span><span class="icon-button__text icon-button__text-show-in-sticky text-animation--underline-in-header p-0" id="desktopHeaderTokens">{{ headerTokenValue }}
   </span>
   </a>
       {%- endif -%}
@@ -477,15 +475,6 @@
       var searchItem = header.querySelector('.header-menu-with-search .menu-item--search');
       if (!searchItem) return;
       var els = getHeaderElements(searchItem);
-
-      searchItem.addEventListener('mouseenter', function() {
-        cancelCloseSearch();
-        openSearchFor(els);
-      });
-
-      searchItem.addEventListener('mouseleave', function() {
-        scheduleCloseSearch(els);
-      });
 
       var form = header.querySelector('[data-header-search-form]');
       if (form) {

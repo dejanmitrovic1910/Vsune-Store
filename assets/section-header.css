@@ -276,7 +276,7 @@ body.mega-menu-open .site-header {
   position: relative;
   display: grid;
   align-items: center;
-  gap: 1.25rem;
+  gap: 12px;
 }
 @media screen and (max-width: 767px) {
   .header__top.active .area--cart,
@@ -378,7 +378,7 @@ body.mega-menu-open .site-header {
 .icon-button--text-inline {
   display: flex;
   align-items: center;
-  gap: 0.4375rem;
+  gap: 2px;
 }
 .icon-button--text-inline .icon-button__text {
   font-weight: var(--font-weight-body-primary);
@@ -401,6 +401,9 @@ html[lang=ko] .icon-button--text-inline .icon-button__text, html[lang=ja] .icon-
 .icon-button--text-tooltip {
   position: relative;
   z-index: 11;
+}
+.header__top .icon-button--text-tooltip .icon-button__text {
+  display: none;
 }
 .icon-button--text-tooltip .icon-button__text {
   font-size: calc(11px / 16 * var(--base-body-primary-size) + 0px);
@@ -477,6 +480,11 @@ html[dir=rtl] .icon-button__label {
   transition: all ease 550ms;
   cursor: pointer;
 }
+.icon-button .button__icon.button__icon--bottom {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
 html[dir=rtl] .icon-button .button__icon {
   right: 0;
 }
@@ -494,8 +502,8 @@ html[dir=ltr] .icon-button .button__icon {
   transform: translate(-50%, -50%);
 }
 .icon-button .button__icon svg {
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
 }
 .icon-button .button__icon svg * {
   transition: all 175ms linear;

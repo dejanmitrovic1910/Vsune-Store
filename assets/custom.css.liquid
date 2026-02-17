@@ -126,14 +126,14 @@ div.shopify-section.mount-announcement-bar {
 
 @media (min-width:1024px) {
 	div.header__top--logo-left {
-		grid-template-areas: "logo header-container account tokens cart" !important;
-	    grid-template-columns: minmax(max-content, 250px) auto repeat(3, minmax(max-content, 25px)) !important;
+		grid-template-areas: "logo header-container account cart tokens" !important;
+	    grid-template-columns: minmax(max-content, 200px) auto repeat(3, minmax(max-content, 25px)) !important;
 	}
 
 	/* When logged out: only logo, nav, search, account — place account at right end */
 	div.header__top--logo-left.notloggedin {
 		grid-template-areas: "logo header-container account" !important;
-		grid-template-columns: minmax(max-content, 250px) auto minmax(max-content, 200px) !important;
+		grid-template-columns: minmax(max-content, 20px) auto minmax(max-content, 200px) !important;
 	}
 
 	.icon-button.area--tokens {
@@ -182,22 +182,28 @@ justify-self: end;
 
   .header-menu-with-search .menu-search-form {
     position: absolute;
-	left: 34px;
-    top: 0;
-    height: 100%;
-    width: 0;
-    min-width: 0;
-    overflow: hidden;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    box-sizing: content-box;
-	background: #fff;
-  }
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+	max-width: 200px;
 
-  .site-header.site-header--search-open .header-menu-with-search .menu-search-form {
-    width: calc(100% - 20px);
-    transition: width 0.25s ease-out;
+	overflow: hidden;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	background: #fff;
+	opacity: 0;
+	pointer-events: none;
+	border-radius: 999px;
+}
+
+.site-header.site-header--search-open .header-menu-with-search .menu-search-form {
+	transition: max-width 0.25s ease-out, opacity 0.2s ease-out;
+    max-width: 100%;
+	opacity: 1;
+	pointer-events: auto;
   }
 
   .header-menu-with-search .menu-search-field {
@@ -209,21 +215,19 @@ justify-self: end;
   .header-menu-with-search .menu-search-form input[type="search"] {
     width: 100%;
     border-radius: 999px;
-    padding: 7px 18px;
+    padding: 7px 50px;
     border: none;
     background: transparent;
     outline: none;
 	box-shadow: none !important;
   }
 
-  .header-menu-with-search .menu-search-field input[type="search"] {
-    padding-right: 50px;
-  }
-
   .header-menu-with-search .menu-search-clear {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 0;
+    bottom: 0;
+    right: 0;
+    margin: auto 0;
     border: 0;
     background: none;
     padding: 0;
@@ -234,16 +238,11 @@ justify-self: end;
     height: 28px;
     cursor: pointer;
     color: inherit;
+    line-height: 0;
   }
 
-  .header-menu-with-search .menu-search-clear {
-    right: 8px;
-  }
 
-  .header-menu-with-search .menu-search-clear .button__icon {
-    width: 18px;
-    height: 18px;
-  }
+  .header-menu-with-search .menu-search-clear .button__icon,
   .header-menu-with-search .menu-search-clear .button__icon svg {
     width: 12px;
     height: 12px;
@@ -2384,7 +2383,7 @@ fill: #000;
 
 .header_account_sections {
 	display: flex;	
-	gap: 25px;
+	gap: 12px;
 }
 
 .removeMember .button__text {
@@ -2428,7 +2427,10 @@ fill: #000;
 
 
 .area--acount-download.icon-button .button__icon svg {
-	width: 20px;
-	height: 20px;
+	width: 18px;
+	height: 18px;
+}
 
+.p-0 {
+	padding: 0 !important;
 }
