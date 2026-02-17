@@ -247,27 +247,29 @@
                             </a>
 
                             <div class="mega-menu__content">
-                              <ul class="mega-menu__level3">
-                                {%- for grandlink in childlink.links -%}
-                                  {%- liquid
-                                    assign level3_image_url = ''
-                                    assign grand_collection = grandlink.object
-                                    if grand_collection and grand_collection.image
-                                      assign level3_image_url = grand_collection.image | image_url: width: 1200
-                                    elsif grand_collection and grand_collection.featured_image
-                                      assign level3_image_url = grand_collection.featured_image | image_url: width: 1200
-                                    endif
-                                  -%}
-                                  <li class="mega-menu__level3-item" data-level3-image-url="{{ level3_image_url }}" data-level2-image-url="{{ level2_image_url }}">
-                                    <a href="{{ grandlink.url }}" class="menu-link no-focus-link {{ links_weight }}">
-                                      <span><span class="{{ links_class }}">{{ grandlink.title | escape }}</span></span>
-                                    </a>
-                                  </li>
-                                {%- endfor -%}
-                              </ul>
-                              <a href="{{ childlink.url }}" class="mega-menu__title-row">
-                                <span class="mega-menu__title text-size--regular text-weight--medium">{{ childlink.title | escape }}</span>
-                              </a>
+                              <div class="mega-menu__content-inner">
+                                <ul class="mega-menu__level3">
+                                  {%- for grandlink in childlink.links -%}
+                                    {%- liquid
+                                      assign level3_image_url = ''
+                                      assign grand_collection = grandlink.object
+                                      if grand_collection and grand_collection.image
+                                        assign level3_image_url = grand_collection.image | image_url: width: 1200
+                                      elsif grand_collection and grand_collection.featured_image
+                                        assign level3_image_url = grand_collection.featured_image | image_url: width: 1200
+                                      endif
+                                    -%}
+                                    <li class="mega-menu__level3-item" data-level3-image-url="{{ level3_image_url }}" data-level2-image-url="{{ level2_image_url }}">
+                                      <a href="{{ grandlink.url }}" class="menu-link no-focus-link {{ links_weight }}">
+                                        <span><span class="{{ links_class }}">{{ grandlink.title | escape }}</span></span>
+                                      </a>
+                                    </li>
+                                  {%- endfor -%}
+                                </ul>
+                                <a href="{{ childlink.url }}" class="mega-menu__title-row">
+                                  <span class="mega-menu__title text-size--regular text-weight--medium">{{ childlink.title | escape }}</span>
+                                </a>
+                              </div>
                             </div>
                             <div class="mega-menu__content origin">
                               <a href="{{ childlink.url }}" class="mega-menu__title-row">

@@ -11,6 +11,11 @@
   -webkit-backdrop-filter: blur(30px) saturate(180%);
 }
 
+.site-header.site-header--search-open {
+  backdrop-filter: blur(30px) saturate(180%);
+  background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 30%, rgba(0, 0, 0, 0.1) 100%);
+}
+
 body.mega-menu-open .sticky-header.show {
   box-shadow: none;
   backdrop-filter: none;
@@ -801,12 +806,14 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   --mega-menu-panels-height: 401px;
   --mega-menu-expanded-width: 587px;
   --mega-menu-collapsed-width: 300px;
+  --mega-menu-third-content-width: 192px;
 }
 @media screen and (max-width: 1280px) {
   .site-header {
     --mega-menu-panels-height: 273px;
     --mega-menu-expanded-width: 400px;
     --mega-menu-collapsed-width: 220px;
+    --mega-menu-third-content-width: 131px;
   }
 }
 
@@ -950,7 +957,7 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  background-color: var(--mega-menu-panel-bg, #f5f5f5);
+  background-color: #f5f5f5;
   border-radius: 24px;
   overflow: hidden;
   overflow-x: hidden;
@@ -1012,7 +1019,7 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
 }
 
 .site-nav.style--classic .submenu.mega-menu .has-third .mega-menu__image-wrapper {
-  transform: translateX(calc(-50% + 96px));
+  transform: translateX(calc(-50% + (var(--mega-menu-third-content-width) / 2)));
 }
 .site-nav.style--classic .submenu.mega-menu .mega-menu__image-wrapper {
   position: absolute;
@@ -1077,11 +1084,17 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
 
 .site-nav.style--classic .submenu.mega-menu .mega-menu__content {
   position: absolute;
+  z-index: 10;
+}
+.site-nav.style--classic .submenu.mega-menu .mega-menu__content-inner {
+  position: absolute;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   z-index: 10;
   justify-content: space-between;
+  padding: 15px 5px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .site-nav.style--classic .submenu.mega-menu .mega-menu__column.has-third .mega-menu__content.origin {
@@ -1096,23 +1109,49 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   opacity: 0;
   transition: all 300ms ease 50ms;
 }
-.site-nav.style--classic .submenu.mega-menu .mega-menu__column.has-third .mega-menu__content {
-  left: 0;
+/* Third-level content panel: expand by width (direction depends on column position relative to expanded) */
+.site-nav.style--classic .submenu.mega-menu .mega-menu__column.has-third .mega-menu__content:not(.origin) {
   top: 0;
   bottom: 0;
-  padding: 15px 5px;
   background: var(--mega-menu-panel-bg);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  transition: transform 300ms ease 50ms;
-  width: 192px;
+  transition: width 350ms ease 50ms;
+  width: 0;
+  overflow-x: hidden;
   overflow-y: auto;
-  transform: translateX(-100%);
 }
 
-.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__column.has-third:hover .mega-menu__content,
-.site-nav.style--classic .submenu.mega-menu .mega-menu__column.has-third.is-expanded .mega-menu__content {
-  transform: translateX(0);
+/* Direction set by JS from previous column: expand left to right */
+.site-nav.style--classic .submenu.mega-menu .mega-menu__column.has-third.expand-from-left .mega-menu__content:not(.origin) {
+  left: 0;
+  right: auto;
+}
+
+/* Direction set by JS: expand right to left */
+.site-nav.style--classic .submenu.mega-menu .mega-menu__column.has-third.expand-from-right .mega-menu__content:not(.origin) {
+  left: auto;
+  right: calc(100% - var(--mega-menu-third-content-width));
+}
+
+.no-touchevents .site-nav.style--classic .submenu.mega-menu .mega-menu__column.has-third:hover .mega-menu__content:not(.origin),
+.site-nav.style--classic .submenu.mega-menu .mega-menu__column.has-third.is-expanded .mega-menu__content:not(.origin) {
+  width: var(--mega-menu-third-content-width);
+}
+.mega-menu__content-inner {
+  width: var(--mega-menu-third-content-width);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.expand-from-left .mega-menu__content-inner{
+  left: 0;
+  right: auto;
+}
+.expand-from-right .mega-menu__content-inner{
+  left: auto;
+  right: 0;
 }
 
 .site-nav.style--classic .submenu.mega-menu .mega-menu__column:not(.has-third) .mega-menu__content,

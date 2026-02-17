@@ -329,10 +329,20 @@ if ( typeof MainHeader !== 'function' ) {
 					const columns = panel.querySelectorAll('.mega-menu__column');
 					if (columns.length < 2) return;
 
-					columns.forEach(col => {
+					columns.forEach((col, currentIndex) => {
 						col.addEventListener('mouseenter', () => {
-							columns.forEach(c => c.classList.remove('is-expanded'));
+							const expandedCol = panel.querySelector('.mega-menu__column.is-expanded');
+							const previousIndex = expandedCol ? Array.from(columns).indexOf(expandedCol) : -1;
+							// Moving right (or first open): content expands left to right. Moving left: content expands right to left.
+							const expandFromLeft = previousIndex < 0 || currentIndex >= previousIndex;
+
+							columns.forEach(c => {
+								c.classList.remove('is-expanded', 'expand-from-right', 'expand-from-left');
+							});
 							col.classList.add('is-expanded');
+							if (col.classList.contains('has-third')) {
+								col.classList.add(expandFromLeft ? 'expand-from-right' : 'expand-from-left');
+							}
 						});
 					});
 				});
