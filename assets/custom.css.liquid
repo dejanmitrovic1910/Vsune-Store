@@ -131,6 +131,8 @@ div.shopify-section.mount-announcement-bar {
 	}
 
 	/* When logged out: only logo, nav, search, account — place account at right end */
+	body.template-customers-login div.header__top--logo-left.notloggedin,
+    body.template-customers-register div.header__top--logo-left.notloggedin,
 	div.header__top--logo-left.notloggedin {
 		grid-template-areas: "logo header-container account" !important;
 		grid-template-columns: minmax(max-content, 20px) auto minmax(max-content, 200px) !important;
@@ -175,7 +177,8 @@ justify-self: end;
     display: inline-flex;
     align-items: center;
   }
-  .site-header.site-header--search-open  .header-container--bottom .site-nav-container .link-list {
+  body.site-header--search-open .site-header .site-nav-container .link-list,
+  body.site-header--search-open .site-header .header-container--bottom .site-nav-container .link-list {
     position: relative;
     overflow: hidden;
   }
@@ -199,7 +202,7 @@ justify-self: end;
 	border-radius: 999px;
 }
 
-.site-header.site-header--search-open .header-menu-with-search .menu-search-form {
+body.site-header--search-open .header-menu-with-search .menu-search-form {
 	transition: max-width 0.25s ease-out, opacity 0.2s ease-out;
     max-width: 100%;
 	opacity: 1;

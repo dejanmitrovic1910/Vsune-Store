@@ -238,28 +238,24 @@
                                 assign level2_image_url = image_source | image_url: width: 1200
                               endif
                             -%}
-                            <a href="{{ childlink.url }}" class="mega-menu__image-wrapper mega-menu__image-wrapper--link" data-level2-image-url="{{ level2_image_url }}">
-                              {%- if image_source -%}
-                                {%- render 'lazy-image', image: image_source, alt: childlink.title, type: 'background', class: 'mega-menu__image mega-menu__image--default' -%}
-                              {%- else -%}
-                                {{ 'image' | placeholder_svg_tag: 'mega-menu__image--placeholder' }}
-                              {%- endif -%}
-                            </a>
-
                             <div class="mega-menu__content">
                               <div class="mega-menu__content-inner">
                                 <ul class="mega-menu__level3">
                                   {%- for grandlink in childlink.links -%}
                                     {%- liquid
                                       assign level3_image_url = ''
+                                      assign level3_bg_color = ''
                                       assign grand_collection = grandlink.object
                                       if grand_collection and grand_collection.image
                                         assign level3_image_url = grand_collection.image | image_url: width: 1200
                                       elsif grand_collection and grand_collection.featured_image
                                         assign level3_image_url = grand_collection.featured_image | image_url: width: 1200
                                       endif
+                                      if grand_collection and grand_collection.metafields.custom.default_color != blank
+                                        assign level3_bg_color = grand_collection.metafields.custom.default_color
+                                      endif
                                     -%}
-                                    <li class="mega-menu__level3-item" data-level3-image-url="{{ level3_image_url }}" data-level2-image-url="{{ level2_image_url }}">
+                                    <li class="mega-menu__level3-item" data-level3-image-url="{{ level3_image_url }}" data-level2-image-url="{{ level2_image_url }}"{% if level3_bg_color != '' %} data-level3-bg-color="{{ level3_bg_color }}"{% endif %}>
                                       <a href="{{ grandlink.url }}" class="menu-link no-focus-link {{ links_weight }}">
                                         <span><span class="{{ links_class }}">{{ grandlink.title | escape }}</span></span>
                                       </a>
@@ -271,11 +267,18 @@
                                 </a>
                               </div>
                             </div>
-                            <div class="mega-menu__content origin">
-                              <a href="{{ childlink.url }}" class="mega-menu__title-row">
-                                <span class="mega-menu__title text-size--xlarge text-weight--medium text-ellipse remove-line-height-space--small">{{ childlink.title | escape }}</span>
-                              </a>
-                            </div>
+                            <a href="{{ childlink.url }}" class="mega-menu__image-wrapper mega-menu__image-wrapper--link" data-level2-image-url="{{ level2_image_url }}">
+                              {%- if image_source -%}
+                                {%- render 'lazy-image', image: image_source, alt: childlink.title, type: 'background', class: 'mega-menu__image mega-menu__image--default' -%}
+                              {%- else -%}
+                                {{ 'image' | placeholder_svg_tag: 'mega-menu__image--placeholder' }}
+                              {%- endif -%}
+                              <div class="mega-menu__content origin">
+                                <span class="mega-menu__title-row">
+                                  <span class="mega-menu__title text-size--xlarge text-weight--medium text-ellipse remove-line-height-space--small">{{ childlink.title | escape }}</span>
+                                </span>
+                              </div>
+                            </a>
                           {%- else -%}
                             <a class="mega-menu__image-link" href="{{ childlink.url }}">
                               <div class="mega-menu__image-wrapper">

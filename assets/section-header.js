@@ -27,14 +27,16 @@ if ( typeof MainHeader !== 'function' ) {
 				const areaTokenEl = this.querySelector('.area--tokens');
 				const areaCartEl = this.querySelector('.area--cart');
 				const areaAccountEl = this.querySelector('.area--account, .header-auth-buttons.area--account');
+				const areaDownloadEl = this.querySelector('.area--acount-download');
 				stickyHeader.innerHTML = `<div class="header__bottom header-container container--large portable-hide">
 					${this.querySelector('.header__bottom').innerHTML}
-					<div style="display:flex;gap:15px;">
+					<div style="display:flex;gap:12px;">
 						${this.querySelector('.area--custom-icon') ? this.querySelector('.area--custom-icon').outerHTML : ''}
 						${this.querySelector('.area--search').outerHTML}
+						${areaDownloadEl ? areaDownloadEl.outerHTML : ''}
 						${areaAccountEl ? areaAccountEl.outerHTML : ''}
-						${areaTokenEl ? areaTokenEl.outerHTML : ''}
 						${areaCartEl ? areaCartEl.outerHTML : ''}
+						${areaTokenEl ? areaTokenEl.outerHTML : ''}
 					</div>
 				</div>
 				<div class="site-header element--hide-on-portable-plus">
@@ -48,6 +50,19 @@ if ( typeof MainHeader !== 'function' ) {
 					elm.setAttribute('aria-controls', `${elm.getAttribute('aria-controls')}-sticky`);
 				});
 
+				// Align sticky site-nav with main header when logo is left: offset by logo column width + gap
+				const mainHeaderTop = this.querySelector('.header__top');
+				const isLogoLeft = mainHeaderTop && mainHeaderTop.classList.contains('header__top--logo-left');
+				const HEADER_GRID_GAP = 12;
+				const updateStickyNavOffset = () => {
+					if (!isLogoLeft) return;
+					const logoArea = this.querySelector('.header__top .area--logo');
+					const offset = logoArea ? logoArea.offsetWidth + HEADER_GRID_GAP : 0;
+					stickyHeader.style.setProperty('--sticky-nav-offset', offset + 'px');
+				};
+				updateStickyNavOffset();
+				window.addEventListener('resize', updateStickyNavOffset);
+
 				window.lst = window.scrollY;
 				window.lhp = 0;
 
@@ -59,6 +74,7 @@ if ( typeof MainHeader !== 'function' ) {
 					var st = window.scrollY;
 					if ( ( st <= 0 || ( window.innerWidth >= 1024 ? stickyHeaderDeskBound.getBoundingClientRect().top >= 0 : stickyHeaderMobileBound.getBoundingClientRect().top >= 0 ) ) && stickyHeader.classList.contains('show') ) {
 						stickyHeader.classList.remove('show');
+						this.style.zIndex = '';
 						return;
 					}
 
@@ -70,14 +86,17 @@ if ( typeof MainHeader !== 'function' ) {
 						if ( st == 0 && stickyHeader.classList.contains('show') ) {
 
 							stickyHeader.classList.remove('show');
+							this.style.zIndex = '';
 
 						} else if ( st <= lst && ! stickyHeader.classList.contains('show') ) {
 
 							window.lhp = stickyHeader.offsetTop;
 							stickyHeader.classList.add('show');
+							this.style.zIndex = '90';
 
 						} else if ( st > lst && stickyHeader.classList.contains('show') ) {
 							stickyHeader.classList.remove('show');
+							this.style.zIndex = '';
 						}
 
 					} 
@@ -382,17 +401,31 @@ if ( typeof MainHeader !== 'function' ) {
 				megaItem.addEventListener('mouseenter', addMegaGradient);
 				megaItem.addEventListener('mouseleave', removeMegaGradient);
 
-				// Handle level 3 item hover to swap images
+				// Handle level 3 link hover to swap images and content background (hover the text/link, not the whole li)
 				const level3Items = submenu.querySelectorAll('.mega-menu__level3-item');
 				level3Items.forEach(level3Item => {
+					const link = level3Item.querySelector('a.menu-link');
+					if (!link) return;
 					const column = level3Item.closest('.mega-menu__column');
 					const imageWrapper = column?.querySelector('.mega-menu__image-wrapper');
+					const contentEl = level3Item.closest('.mega-menu__content:not(.origin)');
 					if (!imageWrapper) return;
 
 					const level3ImageUrl = level3Item.getAttribute('data-level3-image-url');
 					const level2ImageUrl = level3Item.getAttribute('data-level2-image-url') || imageWrapper.getAttribute('data-level2-image-url');
+					const level3BgColor = level3Item.getAttribute('data-level3-bg-color');
 
-					level3Item.addEventListener('mouseenter', () => {
+					const clearContentBackground = () => {
+						if (contentEl) {
+							contentEl.style.background = '';
+						}
+					};
+
+					link.addEventListener('mouseenter', () => {
+						// Content background: use 3rd level collection metafield color when hovering that item
+						if (contentEl && level3BgColor && level3BgColor !== '') {
+							contentEl.style.background = level3BgColor;
+						}
 						// Only show hover image when level 3 has its own image; otherwise keep default (level 2) image visible
 						if (level3ImageUrl && level3ImageUrl !== '') {
 							// Level 3 has image: show it in the hover layer
@@ -422,7 +455,8 @@ if ( typeof MainHeader !== 'function' ) {
 						}
 					});
 
-					level3Item.addEventListener('mouseleave', () => {
+					link.addEventListener('mouseleave', () => {
+						clearContentBackground();
 						// Reset to default image
 						const hoverImage = imageWrapper.querySelector('.mega-menu__image--hover');
 						if (hoverImage) {
@@ -435,20 +469,24 @@ if ( typeof MainHeader !== 'function' ) {
 					});
 				});
 
-				// Reset image when leaving the column
+				// Reset image and content background when leaving the column
 				const columns = submenu.querySelectorAll('.mega-menu__column.has-third');
 				columns.forEach(column => {
 					column.addEventListener('mouseleave', () => {
 						const imageWrapper = column.querySelector('.mega-menu__image-wrapper');
-						if (!imageWrapper) return;
-						
-						const hoverImage = imageWrapper.querySelector('.mega-menu__image--hover');
-						if (hoverImage) {
-							hoverImage.style.opacity = '0';
+						if (imageWrapper) {
+							const hoverImage = imageWrapper.querySelector('.mega-menu__image--hover');
+							if (hoverImage) {
+								hoverImage.style.opacity = '0';
+							}
+							const defaultImage = imageWrapper.querySelector('.mega-menu__image--default, .lazy-image--background, .mega-menu__image--placeholder');
+							if (defaultImage) {
+								defaultImage.style.opacity = '1';
+							}
 						}
-						const defaultImage = imageWrapper.querySelector('.mega-menu__image--default, .lazy-image--background, .mega-menu__image--placeholder');
-						if (defaultImage) {
-							defaultImage.style.opacity = '1';
+						const contentEl = column.querySelector('.mega-menu__content:not(.origin)');
+						if (contentEl) {
+							contentEl.style.background = '';
 						}
 					});
 				});

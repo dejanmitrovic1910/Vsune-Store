@@ -334,9 +334,7 @@
         {%- if needs_wrapper -%}<div class="header_account_sections">{%- endif -%}
           {%- if customer and customer.metafields.absolute.team.value.system.id -%}
             <a class="area--acount-download icon-button icon-button--text-{{ section.settings.label_style }}" href="{{ routes.account_url }}">
-              <span class="button__icon button__icon--bottom" role="img" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2570 2570" width="2570" height="2570"><path d="m1285 1927.5-803.1-803.1 224.9-232.9 417.6 417.6V0h321.2v1309.1l417.6-417.6 224.9 232.9zM321.2 2570c-88.3 0-164-31.5-226.9-94.4C31.5 2412.7 0 2337.1 0 2248.8v-481.9h321.2v481.9h1927.5v-481.9h321.2v481.9c0 88.3-31.5 164-94.4 226.9s-138.5 94.4-226.9 94.4H321.2Z"/></svg>
-              </span>
+              <span class="button__icon button__icon--bottom" role="img" aria-hidden="true">{%- render 'theme-symbols', icon: 'download' -%}</span>
               {%- if section.settings.label_style != 'none' -%}
               <span class="icon-button__text {% if section.settings.label_style == 'inline' %} text-animation--underline-in-header {% endif %}">{{ 'general.breadcrumb.account.downloads' | t }}</span>
             {%- endif -%}
@@ -438,7 +436,7 @@
 
     function openSearchFor(els) {
       if (!els.header || !els.searchForm) return;
-      els.header.classList.add('site-header--search-open');
+      document.body.classList.add('site-header--search-open');
       var input = els.searchForm.querySelector('input[type="search"]');
       if (input) {
         input.focus();
@@ -446,14 +444,11 @@
     }
 
     function closeSearchFor(els) {
-      if (!els.header) return;
-      els.header.classList.remove('site-header--search-open');
+      document.body.classList.remove('site-header--search-open');
     }
 
     function closeAllSearchMenus() {
-      document.querySelectorAll('.site-header.site-header--search-open').forEach(function(header) {
-        header.classList.remove('site-header--search-open');
-      });
+      document.body.classList.remove('site-header--search-open');
     }
 
     var searchCloseTimeout;
@@ -495,7 +490,11 @@
         var els = getHeaderElements(toggle);
         if (els.header && els.searchForm) {
           cancelCloseSearch();
-          openSearchFor(els);
+          if (document.body.classList.contains('site-header--search-open')) {
+            closeSearchFor(els);
+          } else {
+            openSearchFor(els);
+          }
         }
         return;
       }
