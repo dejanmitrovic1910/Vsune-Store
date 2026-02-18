@@ -78,7 +78,7 @@
       ],
       "name": "Animated card banner",
       "settings": {
-        "margin_top": 140,
+        "margin_top": 0,
         "auto_slide_seconds": 4
       }
     },
@@ -434,6 +434,7 @@
         "products_number": 13,
         "products_per_page": 8,
         "collection": "decorations",
+        "show_compare_at_price": false,
         "gutter_decrease": false,
         "seo_h_tag": "h2"
       }
