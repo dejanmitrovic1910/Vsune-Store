@@ -208,8 +208,8 @@
 
                         {%- liquid
                           assign column_bg_color = '#f5f5f5'
-                          if child_collection and child_collection.metafields.custom.default_color != blank
-                            assign column_bg_color = child_collection.metafields.custom.default_color
+                          if child_collection and child_collection.metafields.custom.basic_color != blank
+                            assign column_bg_color = child_collection.metafields.custom.basic_color
                           endif
 
                           assign column_has_third = false
@@ -251,8 +251,8 @@
                                       elsif grand_collection and grand_collection.featured_image
                                         assign level3_image_url = grand_collection.featured_image | image_url: width: 1200
                                       endif
-                                      if grand_collection and grand_collection.metafields.custom.default_color != blank
-                                        assign level3_bg_color = grand_collection.metafields.custom.default_color
+                                      if grand_collection and grand_collection.metafields.custom.basic_color != blank
+                                        assign level3_bg_color = grand_collection.metafields.custom.basic_color
                                       endif
                                     -%}
                                     <li class="mega-menu__level3-item" data-level3-image-url="{{ level3_image_url }}" data-level2-image-url="{{ level2_image_url }}"{% if level3_bg_color != '' %} data-level3-bg-color="{{ level3_bg_color }}"{% endif %}>
@@ -263,7 +263,7 @@
                                   {%- endfor -%}
                                 </ul>
                                 <a href="{{ childlink.url }}" class="mega-menu__title-row">
-                                  <span class="mega-menu__title text-size--regular text-weight--medium">{{ childlink.title | escape }}</span>
+                                  <span class="mega-menu__title text-size--regular text-weight--medium text-ellipse">All {{ childlink.title | escape }}</span>
                                 </a>
                               </div>
                             </div>
