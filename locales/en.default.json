@@ -593,7 +593,13 @@
       "thank_you_processing": "Thank you - your downloads are being prepared",
       "processing": "Processing",
       "processing_units": "Processing purchased Units",
-      "contact_for_more": "Contact us for additional downloads"
+      "contact_for_more": "Contact us for additional downloads",
+      "search_placeholder": "Search downloads…",
+      "filter_all_software": "All software",
+      "sort_name_az": "Name A–Z",
+      "sort_name_za": "Name Z–A",
+      "no_downloads_match": "No downloads match your search or filter.",
+      "view_all": "View all"
     },
     "purchase": {
       "token": "Unit",

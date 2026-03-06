@@ -184,3 +184,67 @@
   width: 100%;
   background: none;
 }
+
+/* Downloads page: search, filter, sort toolbar */
+.downloads-toolbar {
+  margin-bottom: var(--gutter-regular);
+}
+.downloads-toolbar__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter-regular);
+  align-items: flex-end;
+}
+.downloads-toolbar__search {
+  flex: 1;
+  min-width: 12rem;
+}
+.downloads-toolbar__input,
+.downloads-toolbar__select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-borders-main);
+  border-radius: var(--border-radius-buttons, 0.25rem);
+  font-size: 1rem;
+  background: var(--color-background-main);
+}
+.downloads-toolbar__filter,
+.downloads-toolbar__sort {
+  min-width: 10rem;
+}
+.downloads-toolbar__label {
+  display: block;
+  padding-bottom: 0.25rem;
+  font-size: 0.875rem;
+}
+.downloads-no-results {
+  padding: var(--gutter-regular);
+  margin-bottom: var(--gutter-regular);
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: var(--border-radius-widgets);
+  text-align: center;
+}
+@media screen and (max-width: 767px) {
+  .downloads-toolbar__row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .downloads-toolbar__search {
+    min-width: 0;
+  }
+  .downloads-toolbar__filter,
+  .downloads-toolbar__sort {
+    min-width: 0;
+  }
+}
+
+/* Downloads: default 6 visible, "View all" reveals full list (no pagination) */
+.downloadRow--view-all-hidden {
+  display: none;
+}
+.downloadGroup.show-all .downloadRow--view-all-hidden {
+  display: revert;
+}
+.downloadGroup.show-all .downloadGroup_viewAll {
+  display: none;
+}

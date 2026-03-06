@@ -28,10 +28,20 @@ body.mega-menu-open::before {
   inset: 0;
   height: 100%;
   background-color: hsla(0, 0%, 100%, .7);
-  -webkit-backdrop-filter: blur(30px);
-  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(100px);
+  backdrop-filter: blur(100px);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   z-index: 99;
+}
+body.site-header--search-open.dark-mode::before,
+body.mega-menu-open.dark-mode::before {
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(200px);
+  -webkit-backdrop-filter: blur(200px);
+}
+body.site-header--search-open .sticky-header.dark-mode,
+body.mega-menu-open .sticky-header.dark-mode {
+  backdrop-filter: none;
 }
 body.site-header--search-open::after,
 body.mega-menu-open::after {
@@ -41,7 +51,7 @@ body.mega-menu-open::after {
   height: 100%;
   background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 30%, rgba(0, 0, 0, 0.1) 100%);
   -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(30px);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   z-index: 99;
 }
@@ -85,8 +95,19 @@ body.mega-menu-open .site-header {
     max-width: 100%;
   }
 }
-.site-header.site-header--absolute .site-nav-container{
-  background: transparent;
+.mega-menu-open .sticky-header.dark-mode .site-nav-container,
+.site-header--search-open .sticky-header.dark-mode .site-nav-container,
+.mega-menu-open .site-header.site-header--absolute .site-nav-container,
+.site-header--search-open .site-header.site-header--absolute .site-nav-container {
+  background: #000;
+}
+.sticky-header.dark-mode .menu-search-form,
+.site-header--absolute .header-menu-with-search .menu-search-form{
+  background: #000;
+}
+.sticky-header.dark-mode .menu-search-field input::placeholder,
+.site-header--absolute .header-menu-with-search .menu-search-form input::placeholder{
+  color: var(--color-text-header);
 }
 .site-header.site-header--absolute {
   position: absolute;
@@ -264,6 +285,12 @@ body.mega-menu-open .site-header {
   z-index: 10;
 }
 
+.site-header--absolute .site-nav-container {
+  background: transparent;
+}
+.sticky-header.dark-mode .site-nav-container {
+  background: transparent;
+}
 .site-nav-container {
   border-radius: 40px;
   padding: 2px 17px 0;
@@ -1152,7 +1179,6 @@ body.header-loaded .site-nav.style--classic .submenu.mega-menu {
   z-index: 10;
   justify-content: space-between;
   padding: 15px 5px;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* has-third content-inner: in flow so it gets clipped by content width; flex so title-row stays fixed and level3 fills rest */
@@ -1478,6 +1504,10 @@ html[dir=ltr] .menu-promotion {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+}
+.sticky-header.dark-mode {
+  background: transparent;
+  backdrop-filter: blur(30px);
 }
 html[dir=rtl] .sticky-header {
   right: 0;

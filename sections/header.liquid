@@ -78,6 +78,13 @@
       color: {{ color_text_header }};
     }
     @media screen and (min-width: 1024px) {
+      .sticky-header.dark-mode,
+      #site-header.site-header--absolute,
+      #site-header.site-header--absolute .link-list > li > .menu-link,
+      #site-header.site-header--absolute .link-list > li > .menu-search-form,
+      #site-header.site-header--absolute .link-list > li > .submenu.mega-menu,
+      #site-header.site-header--absolute .icon-button,
+      #site-header.site-header--absolute .mobile-menu-button svg path,
       #site-header:not(:hover) .link-list > li > .menu-link,
       #site-header:not(:hover) .icon-button,
       #site-header:not(:hover) .mobile-menu-button svg path {
@@ -437,6 +444,9 @@
     function openSearchFor(els) {
       if (!els.header || !els.searchForm) return;
       document.body.classList.add('site-header--search-open');
+      if (els.header.classList.contains('site-header--absolute') || els.header.classList.contains('dark-mode')) {
+        document.body.classList.add('dark-mode');
+      }
       var input = els.searchForm.querySelector('input[type="search"]');
       if (input) {
         input.focus();
@@ -445,10 +455,16 @@
 
     function closeSearchFor(els) {
       document.body.classList.remove('site-header--search-open');
+      if (!document.body.classList.contains('mega-menu-open')) {
+        document.body.classList.remove('dark-mode');
+      }
     }
 
     function closeAllSearchMenus() {
       document.body.classList.remove('site-header--search-open');
+      if (!document.body.classList.contains('mega-menu-open')) {
+        document.body.classList.remove('dark-mode');
+      }
     }
 
     var searchCloseTimeout;

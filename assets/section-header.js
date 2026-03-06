@@ -23,7 +23,10 @@ if ( typeof MainHeader !== 'function' ) {
 			if ( this.hasAttribute('data-sticky-header') ) {
 
 				const stickyHeader = document.createElement('div');
-				stickyHeader.classList = 'sticky-header site-header'
+				stickyHeader.classList = 'sticky-header site-header';
+				if ( this.classList.contains('site-header--absolute') ) {
+					stickyHeader.classList.add('dark-mode');
+				}
 				const areaTokenEl = this.querySelector('.area--tokens');
 				const areaCartEl = this.querySelector('.area--cart');
 				const areaAccountEl = this.querySelector('.area--account, .header-auth-buttons.area--account');
@@ -377,11 +380,15 @@ if ( typeof MainHeader !== 'function' ) {
 						visualHeader.classList.add('mega-menu-open');
 					}
 					// Also apply state to sticky header instance (desktop sticky header clone)
-					const stickyHeaderRoot = document.querySelector('.sticky-header');
+					let stickyHeaderRoot = document.querySelector('.sticky-header');
 					if (stickyHeaderRoot) {
 						stickyHeaderRoot.classList.add('mega-menu-open');
 					}
 					submenu.classList.add('mega-menu-open');
+					const shouldDarkMode = headerElement.classList.contains('site-header--absolute') || (stickyHeaderRoot && stickyHeaderRoot.classList.contains('dark-mode'));
+					if (shouldDarkMode) {
+						document.body.classList.add('dark-mode');
+					}
 				};
 
 				const removeMegaGradient = () => {
@@ -396,6 +403,10 @@ if ( typeof MainHeader !== 'function' ) {
 						stickyHeaderRoot.classList.remove('mega-menu-open');
 					}
 					submenu.classList.remove('mega-menu-open');
+					const shouldRemoveDarkMode = (headerElement.classList.contains('site-header--absolute') || (stickyHeaderRoot && stickyHeaderRoot.classList.contains('dark-mode'))) && !document.body.classList.contains('site-header--search-open');
+					if (shouldRemoveDarkMode) {
+						document.body.classList.remove('dark-mode');
+					}
 				};
 
 				megaItem.addEventListener('mouseenter', addMegaGradient);

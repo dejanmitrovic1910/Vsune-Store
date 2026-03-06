@@ -2749,6 +2749,7 @@ textarea:focus-visible,
 select:focus-visible {
   box-shadow: 0 0 0 0.1875rem var(--color-secondary-background-main);
 }
+.sticky-header.dark-mode .menu-search-field input,
 .site-header-container input,
 .site-header-container textarea,
 .site-header-container select {
