@@ -596,10 +596,17 @@
       "contact_for_more": "Contact us for additional downloads",
       "search_placeholder": "Search downloads…",
       "filter_all_software": "All software",
+      "sort_recent": "Recent Purchases",
       "sort_name_az": "Name A–Z",
       "sort_name_za": "Name Z–A",
       "no_downloads_match": "No downloads match your search or filter.",
-      "view_all": "View all"
+      "view_all": "View all",
+      "view_less": "View less",
+      "label_search": "Search:",
+      "label_category": "Category:",
+      "label_sort_by": "Sort by:",
+      "search_placeholder_resources": "Search for resources",
+      "select_category": "Select a category"
     },
     "purchase": {
       "token": "Unit",

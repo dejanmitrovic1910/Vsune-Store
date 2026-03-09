@@ -18,34 +18,32 @@
 
 
 <div class="container--large container--vertical-space-small">
-	<div class="header-grid grid grid--layout grid-2 gutter-bottom--regular">
+	<div class="header-grid grid grid--layout grid-2 gutter-bottom--regular downloads-header" {{ thisCustomersTeamReference }}>
 		<h1 class="heading-size--page-title">{{ 'token_management.account.downloads' | t }}</h1>
-		<a class="text-link--has-icon" href="{{ routes.account_logout_url }}">
-			{% render 'theme-symbols' icon: 'close-small' %}
-			<span>{{ 'customers.login_page.form_logout_button' | t }}</span>
-		</a>
-	</div>
-
-
-	{% if customer.metafields.absolute.account_type == 'Viewer' %}
-		<span class="alert alert--error alert--icon">
-			<span class="alert__icon">
-				{%- render 'theme-symbols', icon: 'info' -%}
+		{%- unless customer.metafields.absolute.account_type == 'Viewer' or customer.metafields.absolute.account_type == 'Removed' -%}
+			{%- if shop.metaobjects.team[thisCustomersTeamReference].download_variants != blank or hasSuccessAttribute -%}
+				<p class="downloads-intro">{{ 'token_management.account.download_owned_variants' | t }}</p>
+			{%- endif -%}
+		{%- endunless -%}
+		{% if customer.metafields.absolute.account_type == 'Viewer' %}
+			<span class="alert download-alert--error">
+				<span class="download-alert__icon">
+					{%- render 'theme-symbols', icon: 'download-error' -%}
+				</span>
+				<span>{{ 'token_management.account.account_permission_level_blocked' | t }}</span>
 			</span>
-			<span>{{ 'token_management.account.account_permission_level_blocked' | t }}</span>
-		</span>
-	{% elsif customer.metafields.absolute.account_type == 'Removed' %}
-		<span class="alert alert--error alert--icon">
-			<span class="alert__icon">
-				{%- render 'theme-symbols', icon: 'info' -%}
+		{% elsif customer.metafields.absolute.account_type == 'Removed' %}
+			<span class="alert download-alert--error">
+				<span class="download-alert__icon">
+					{%- render 'theme-symbols', icon: 'download-error' -%}
+				</span>
+				<span>{{ 'token_management.account.account_permission_level_removed_html' | t }}</span>
 			</span>
-			<span>{{ 'token_management.account.account_permission_level_removed_html' | t }}</span>
-		</span>
-	
 		
-
-	{% endif %}
-
+			
+	
+		{% endif %}
+	</div>
 
 	{%- assign hasSuccessAttribute = false -%}
 	{%- assign successfulVariants = '' -%}
@@ -71,7 +69,6 @@
 							{%- assign foundThisVariant = false -%}
 									{%- assign thisTitle = thisVariantValues[1] -%}
 									{%- assign thisImage = thisVariantValues[2] -%}
-							{% paginate shop.metaobjects.team[thisCustomersTeamReference].download_variants.value by 7 %}
 							{%- for thisDownload in shop.metaobjects.team[thisCustomersTeamReference].download_variants.value -%}
 								{%- assign thisVariantCheckID = thisVariantValues[0] | plus: 0 -%}
 								{%- if thisDownload.variant == thisVariantCheckID -%}
@@ -79,7 +76,6 @@
 									{%- break -%}
 								{%- endif -%}
 							{%- endfor -%}
-							{%- endpaginate -%}
 
 
 
@@ -90,7 +86,7 @@
 								{%- assign missingDownloadIDs = missingDownloadIDs | append: thisVariantCheckID -%}
 
 								{%- capture 'processingDownloadsOutput' -%}{{ processingDownloadsOutput }}
-								<li class="downloadRow td grid grid--layout grid-3" id="downloadsProcessingOutput_{{thisVariantCheckID}}"><img src="{{ thisImage | file_img_url: '128x' }}" alt="">
+								<li class="downloadRow td grid grid--layout grid-3" id="downloadsProcessingOutput_{{thisVariantCheckID}}" data-product-name="{{ thisTitle | strip | downcase }}"><img src="{{ thisImage | file_img_url: '128x' }}" alt="">
 									<p>{{ thisTitle }}</p>
 									<div class="buttons"><div class="button button--fake button--loader button--outline working">
  <span class="button__preloader">
@@ -152,10 +148,65 @@
                         <span>{{ 'cart.downloads.single_failed' | t }}</span>
                       </div>
 
+		{%- assign downloadsArraySize = shop.metaobjects.team[thisCustomersTeamReference].download_variants.value.count -%}
+		{%- assign category_options_sorted = '' | split: ',' -%}
+		{%- if downloadsArraySize > 0 -%}
+			{%- comment -%} Collect unique category names from product metafield my_fields.catagory for category filter {%- endcomment -%}
+			{%- assign category_options_delimited = '|||' -%}
+			{%- for thisDownloadCat in shop.metaobjects.team[thisCustomersTeamReference].download_variants.value -%}
+				{%- assign thisProductCat = thisDownloadCat.product -%}
+				{%- if thisProductCat -%}
+					{%- assign cat_value = thisProductCat.metafields.my_fields.catagory.value -%}
+					{%- if cat_value != blank -%}
+						{%- assign cat_values_split = cat_value | split: ',' -%}
+						{%- for cat_name in cat_values_split -%}
+							{%- assign cat_title = cat_name | strip -%}
+							{%- if cat_title != '' -%}
+								{%- assign check_str = cat_title | prepend: '|||' | append: '|||' -%}
+								{%- unless category_options_delimited contains check_str -%}
+									{%- assign category_options_delimited = category_options_delimited | append: cat_title | append: '|||' -%}
+								{%- endunless -%}
+							{%- endif -%}
+						{%- endfor -%}
+					{%- endif -%}
+				{%- endif -%}
+			{%- endfor -%}
+			{%- assign category_options_array = category_options_delimited | split: '|||' -%}
+			{%- assign category_options_sorted = category_options_array | uniq | sort -%}
+		{%- endif -%}
+
+		<p class="downloads-no-results" id="downloadsNoResults" style="display: none;">{{ 'token_management.account.no_downloads_match' | t }}</p>
 		<div class="account-table download-account-table">
 			<div class="thead">
-				<div class="tr orders">
+				<div class="tr orders" id="downloadsToolbar" style="display: none;">
 					<span class="th">Item</span>
+					<div class="downloads-toolbar downloads-toolbar--in-head">
+						<div class="downloads-toolbar__row">
+							<div class="downloads-toolbar__search">
+								<label for="downloadsSearch" class="downloads-toolbar__label">{{ 'token_management.account.label_search' | t }}</label>
+								<input type="search" id="downloadsSearch" class="downloads-toolbar__field" placeholder="{{ 'token_management.account.search_placeholder_resources' | t }}" aria-label="{{ 'token_management.account.search_placeholder_resources' | t }}">
+							</div>
+							<div class="downloads-toolbar__filter">
+								<label for="downloadsFilter" class="downloads-toolbar__label">{{ 'token_management.account.label_category' | t }}</label>
+								<select id="downloadsFilter" class="downloads-toolbar__field downloadVariantDropdown downloadVariantDropdown__2" aria-label="{{ 'token_management.account.select_category' | t }}">
+									<option value="">{{ 'token_management.account.select_category' | t }}</option>
+									{%- for option_name in category_options_sorted -%}
+										{%- if option_name != '' -%}
+											<option value="{{ option_name | escape }}">{{ option_name | escape }}</option>
+										{%- endif -%}
+									{%- endfor -%}
+								</select>
+							</div>
+							<div class="downloads-toolbar__sort">
+								<label for="downloadsSort" class="downloads-toolbar__label">{{ 'token_management.account.label_sort_by' | t }}</label>
+								<select id="downloadsSort" class="downloads-toolbar__field downloadVariantDropdown downloadVariantDropdown__2" aria-label="Sort downloads">
+									<option value="recent">{{ 'token_management.account.sort_recent' | t }}</option>
+									<option value="name-az">{{ 'token_management.account.sort_name_az' | t }}</option>
+									<option value="name-za">{{ 'token_management.account.sort_name_za' | t }}</option>
+								</select>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 			<div class="tbody">
@@ -171,11 +222,10 @@
 				{%- assign thisRemainingCreditsMoney = thisRemainingCredits | times: 100 -%}
 
 
-				{%- assign downloadsArraySize = shop.metaobjects.team[thisCustomersTeamReference].download_variants.value.count -%}
+				{%- assign rendered_download_count = 0 -%}
+				{%- assign show_view_all_downloads = false -%}
 
 				{%- if downloadsArraySize > 0 -%}
-			
-					{% paginate shop.metaobjects.team[thisCustomersTeamReference].download_variants.value by 7 %}
 						{%- for thisDownload in shop.metaobjects.team[thisCustomersTeamReference].download_variants.value -%}
 							{%- assign thisProduct = nil -%}
 							
@@ -251,9 +301,35 @@
 										{%- endfor -%}
 									{%- endunless -%}
 
-									<li class="downloadRow td grid grid--layout grid-3" id="downloadsOutput_{{ thisDownloadVariantString }}">
+									{%- assign rendered_download_count = rendered_download_count | plus: 1 -%}
+									{%- if rendered_download_count > 6 -%}
+										{%- assign show_view_all_downloads = true -%}
+									{%- endif -%}
+									{%- assign softwareOptionsList = '' -%}
+									{%- assign allPossibleVariantsArrayForOptions = allPossibleVariants | split: '|||' -%}
+									{%- for optVariant in allPossibleVariantsArrayForOptions -%}
+										{%- assign optParts = optVariant | split: '___' -%}
+										{%- assign optTitle = optParts[1] | strip -%}
+										{%- if optTitle != '' -%}
+											{%- unless softwareOptionsList == '' -%}{%- assign softwareOptionsList = softwareOptionsList | append: '|||' -%}{%- endunless -%}
+											{%- assign softwareOptionsList = softwareOptionsList | append: optTitle -%}
+										{%- endif -%}
+									{%- endfor -%}
+									{%- assign productCategoryList = '' -%}
+									{%- assign cat_metafield_value = thisProduct.metafields.my_fields.catagory.value -%}
+									{%- if cat_metafield_value != blank -%}
+										{%- assign cat_parts = cat_metafield_value | split: ',' -%}
+										{%- for cat_part in cat_parts -%}
+											{%- assign cat_stripped = cat_part | strip -%}
+											{%- if cat_stripped != '' -%}
+												{%- unless productCategoryList == '' -%}{%- assign productCategoryList = productCategoryList | append: '|||' -%}{%- endunless -%}
+												{%- assign productCategoryList = productCategoryList | append: cat_stripped -%}
+											{%- endif -%}
+										{%- endfor -%}
+									{%- endif -%}
+									<li class="downloadRow td grid grid--layout grid-3{% if rendered_download_count > 6 %} downloadRow--view-all-hidden{% endif %}" id="downloadsOutput_{{ thisDownloadVariantString }}" data-product-name="{{ productName | strip | downcase }}" data-software="{{ variantName | strip }}" data-software-options="{{ softwareOptionsList | escape }}" data-collections="{{ productCategoryList | escape }}" data-recent-order="{{ rendered_download_count | minus: 1 }}">
 										{{ thisProduct.featured_image | image_url: width: 128 | image_tag }}
-										<p>{{ productName }}</p>
+										<p class='download-product-name'>{{ productName }}</p>
 
 
 									
@@ -353,16 +429,15 @@
 							
 
 						{%- endfor -%}
-						{% if paginate.pages > 1 %}
-							<li class="downloadGroup_pagination">
-								{% render 'pagination', paginate: paginate %}
-							</li>
-						{% endif %}
-					{%- endpaginate -%}
 		{%- endif -%}
 				</ul>
 			</div>
 		</div>
+		{%- if show_view_all_downloads -%}
+			<div class="downloads-view-all" id="downloadsViewAllWrap">
+				<button type="button" class="button button--outline" id="downloadsViewAllBtn" data-label-view-all="{{ 'token_management.account.view_all' | t }}" data-label-view-less="{{ 'token_management.account.view_less' | t }}">{{ 'token_management.account.view_all' | t }}</button>
+			</div>
+		{%- endif -%}
 		
 	{%- endif -%}
 	{%- endunless -%}
@@ -597,8 +672,9 @@ downloadUpdatedCheckTimer = setInterval(getLatestDownloads, 350);
 {%- endif -%}
 
 function updateDownloadDropdown(e) {
+	var row = e.target.closest('.downloadRow');
 	// hide all buttons in this row except the new active:
-	const allRowsButtons = e.target.closest('.downloadRow').querySelectorAll('.downloadButtonGroup');
+	const allRowsButtons = row.querySelectorAll('.downloadButtonGroup');
 	if (allRowsButtons.length > 0) {
 		for (i = 0; i < allRowsButtons.length; i++) {
 			if(allRowsButtons[i].getAttribute('data-variant') == e.target.value) {
@@ -608,6 +684,9 @@ function updateDownloadDropdown(e) {
 			}
 		}
 	}
+	var opt = e.target.options[e.target.selectedIndex];
+	if (opt && opt.textContent) row.setAttribute('data-software', opt.textContent.trim());
+	if (typeof window.applySearchFilterSort === 'function') window.applySearchFilterSort();
 }
 
 function initDownloadDropdowns() {
@@ -619,6 +698,144 @@ function initDownloadDropdowns() {
 	}
 }
 initDownloadDropdowns();
+
+(function() {
+	var viewAllBtn = document.getElementById('downloadsViewAllBtn');
+	if (viewAllBtn) {
+		var group = document.querySelector('.download-account-table .downloadGroup');
+		var wrap = document.getElementById('downloadsViewAllWrap');
+		var labelViewAll = viewAllBtn.getAttribute('data-label-view-all') || 'View all';
+		var labelViewLess = viewAllBtn.getAttribute('data-label-view-less') || 'View less';
+		viewAllBtn.addEventListener('click', function() {
+			if (group) group.classList.toggle('show-all');
+			if (wrap) wrap.classList.toggle('is-expanded');
+			var isExpanded = wrap && wrap.classList.contains('is-expanded');
+			viewAllBtn.textContent = isExpanded ? labelViewLess : labelViewAll;
+		});
+	}
+})();
+
+(function() {
+	var toolbar = document.getElementById('downloadsToolbar');
+	var searchInput = document.getElementById('downloadsSearch');
+	var filterSelect = document.getElementById('downloadsFilter');
+	var sortSelect = document.getElementById('downloadsSort');
+	var noResultsEl = document.getElementById('downloadsNoResults');
+	var downloadGroup = document.querySelector('.download-account-table .downloadGroup');
+	var viewAllWrap = document.getElementById('downloadsViewAllWrap');
+	var viewAllBtn = document.getElementById('downloadsViewAllBtn');
+
+	if (!downloadGroup || !toolbar) return;
+
+	function getDataRows() {
+		return Array.prototype.slice.call(downloadGroup.querySelectorAll('.downloadRow'));
+	}
+
+	function getSortKey(row) {
+		var name = (row.getAttribute('data-product-name') || '').toLowerCase();
+		return name;
+	}
+
+	function applySearchFilterSort() {
+		var query = (searchInput && searchInput.value) ? searchInput.value.trim().toLowerCase() : '';
+		var softwareFilter = (filterSelect && filterSelect.value) ? filterSelect.value : '';
+		var sortValue = (sortSelect && sortSelect.value) ? sortSelect.value : 'recent';
+
+		var rows = getDataRows();
+		var visible = [];
+		for (var i = 0; i < rows.length; i++) {
+			var row = rows[i];
+			var name = (row.getAttribute('data-product-name') || '');
+			var collectionsStr = (row.getAttribute('data-collections') || '').trim();
+			var matchSearch = !query || name.indexOf(query) !== -1;
+			var matchFilter = true;
+			if (softwareFilter) {
+				var filterLower = softwareFilter.trim().toLowerCase();
+				if (collectionsStr) {
+					var collections = collectionsStr.split('|||');
+					matchFilter = collections.some(function(c) { return (c || '').trim().toLowerCase() === filterLower; });
+				} else {
+					matchFilter = false;
+				}
+			}
+			if (matchSearch && matchFilter) {
+				visible.push(row);
+			} else {
+				row.style.display = 'none';
+			}
+		}
+
+		visible.sort(function(a, b) {
+			if (sortValue === 'recent') {
+				var aOrder = parseInt(a.getAttribute('data-recent-order'), 10);
+				var bOrder = parseInt(b.getAttribute('data-recent-order'), 10);
+				if (isNaN(aOrder)) aOrder = 0;
+				if (isNaN(bOrder)) bOrder = 0;
+				return aOrder - bOrder;
+			}
+			var aKey = getSortKey(a);
+			var bKey = getSortKey(b);
+			if (sortValue === 'name-za') {
+				if (aKey > bKey) return -1;
+				if (aKey < bKey) return 1;
+				return 0;
+			}
+			if (aKey < bKey) return -1;
+			if (aKey > bKey) return 1;
+			return 0;
+		});
+
+		for (var j = 0; j < visible.length; j++) visible[j].style.display = '';
+		var paginationLi = downloadGroup.querySelector('.downloadGroup_pagination');
+		var hidden = [];
+		for (var r = 0; r < rows.length; r++) {
+			if (visible.indexOf(rows[r]) === -1) hidden.push(rows[r]);
+		}
+		for (var j = 0; j < visible.length; j++) downloadGroup.appendChild(visible[j]);
+		for (var h = 0; h < hidden.length; h++) downloadGroup.appendChild(hidden[h]);
+		if (paginationLi) downloadGroup.appendChild(paginationLi);
+
+		if (noResultsEl) noResultsEl.style.display = visible.length === 0 ? 'block' : 'none';
+
+		/* View all / View less: apply to the current filtered+sorted visible set (first 6 shown, rest hidden until "View all") */
+		var allRowsInGroup = downloadGroup.querySelectorAll('.downloadRow');
+		var isExpanded = viewAllWrap && viewAllWrap.classList.contains('is-expanded');
+		for (var vi = 0; vi < allRowsInGroup.length; vi++) {
+			if (vi < visible.length) {
+				if (vi >= 6 && !isExpanded) {
+					allRowsInGroup[vi].classList.add('downloadRow--view-all-hidden');
+				} else {
+					allRowsInGroup[vi].classList.remove('downloadRow--view-all-hidden');
+				}
+			} else {
+				allRowsInGroup[vi].classList.remove('downloadRow--view-all-hidden');
+			}
+		}
+		if (viewAllWrap) {
+			viewAllWrap.style.display = visible.length > 6 ? '' : 'none';
+			if (visible.length <= 6 && viewAllWrap.classList.contains('is-expanded')) {
+				viewAllWrap.classList.remove('is-expanded');
+				if (downloadGroup) downloadGroup.classList.remove('show-all');
+			}
+		}
+		if (viewAllBtn) {
+			var labelViewAll = viewAllBtn.getAttribute('data-label-view-all') || 'View all';
+			var labelViewLess = viewAllBtn.getAttribute('data-label-view-less') || 'View less';
+			viewAllBtn.textContent = isExpanded ? labelViewLess : labelViewAll;
+		}
+	}
+
+	var rows = getDataRows();
+	if (rows.length > 0) {
+		toolbar.style.display = '';
+		applySearchFilterSort();
+		window.applySearchFilterSort = applySearchFilterSort;
+
+		if (searchInput) searchInput.addEventListener('input', applySearchFilterSort);
+		if (filterSelect) filterSelect.addEventListener('change', applySearchFilterSort);
+		if (sortSelect) sortSelect.addEventListener('change', applySearchFilterSort);
+	}
+})();
 
 </script>
 
@@ -633,6 +850,11 @@ initDownloadDropdowns();
         "label": "Email domains to block",
         "info": "These won't see the Teams section"
       }
-    ]
+    ],
+	"presets": [
+		{
+			"name": "downloads"
+		}
+	]
   }
 {% endschema %}

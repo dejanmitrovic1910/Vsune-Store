@@ -69,8 +69,6 @@
 								</span>
 							{%- else -%}
 								{%- if request.path == '/account' -%} 
-									<span class="breadcrumb__link"><a href="/community/account/?id={{ customer.metafields.absolute.team.value.system.id }}&amp;cid={{ customer.id }}"><span class="text-animation--underline-thin">{{ 'general.breadcrumb.account.title' | t }}</span></a></span>
-									<span class="breadcrumb__separator">/</span>
 									<span class="breadcrumb__current">{{ 'general.breadcrumb.account.downloads' | t }}</span>
 								{%- else -%}
 									<span class="breadcrumb__current">{{ 'general.breadcrumb.account.title' | t }}</span>

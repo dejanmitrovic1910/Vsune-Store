@@ -11,6 +11,10 @@ a.button {
 	align-items: baseline;
 	display: flex;
 }
+.downloads-header.grid {
+	flex-direction: column;
+	gap: 0;
+}
 
 .header-grid  h1 {
 	margin: 0;
@@ -972,7 +976,9 @@ body.headerSpacing #main {
 }
 
 body.template-customers-account .account-table .tr.orders {
-	grid-template-columns: 1fr 1fr 1fr;
+	grid-template-columns: auto 1fr;
+	gap: var(--gutter-regular);
+	align-items: center;
 }
 
 .account-table .td--button {
@@ -1307,7 +1313,7 @@ body.modal-opened .main-content {
 .account-table .tbody.downloadGroup {
 	transition: all ease 500ms;
 	gap: 0;
-	max-height: 5000px;
+	/* max-height: 5000px; */
 	overflow:hidden;
 }
 
@@ -1380,9 +1386,9 @@ body.modal-opened .main-content {
 	.account-table.download-account-table .button {
 		min-width: 122px;
 	}
-    .account-table.download-account-table .thead {
+    div.account-table.download-account-table .thead {
         display: block;
-
+		padding: var(--gutter-regular);
     }
 
     .account-table.download-account-table .button__text {
@@ -1393,7 +1399,7 @@ body.modal-opened .main-content {
 
 	}
 	.account-table.download-account-table .thead .tr .th {
-	padding: 0 var(--gutter-small);
+	padding: 0;
 	}
     .account-table.download-account-table .td:first-child {
     	background: #fff;

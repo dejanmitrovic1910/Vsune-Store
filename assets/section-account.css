@@ -4,6 +4,43 @@
   border-bottom: solid var(--color-borders-main) 1px;
 }
 
+.account-table.download-account-table .thead {
+  height: auto;
+  padding: calc(var(--gutter-regular) / 3) calc(var(--gutter-regular) / 2);
+}
+.account-table.download-account-table .thead .tr.orders {
+  padding: 0;
+}
+.downloads-intro {
+  text-align: right;
+  color: var(--color-text-main);
+  margin-bottom: 0;
+  width: 100%;
+}
+.download-alert--error{
+  background-color: #FFCDCD;
+  border-color: rgb(255, 0, 0, 0.3);
+  color: #000;
+  width: 100%;
+  margin-top: 11px;
+  margin-bottom: 0;
+}
+.download-alert__icon {
+  width: 1.3125rem;
+  height: 1.3125rem;
+  margin-inline-end: 0.75rem;
+  display: inline-flex;
+  float: left;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  position: relative;
+  top: 0;
+}
+.download-product-name {
+  text-decoration: underline;
+}
+
 .account-widget, .account-table {
   width: 100%;
   border: solid var(--color-borders-main) 1px;
@@ -84,6 +121,10 @@
   .account-table .tr.orders {
     grid-template-columns: 100%;
   }
+  .account-table.download-account-table .thead .tr.orders {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
 }
 .account-table .tr.order {
   grid-template-columns: 4fr 1fr 1fr 5.625rem;
@@ -101,6 +142,9 @@
     border-radius: var(--border-radius-cards);
     margin-bottom: var(--gutter-large);
     gap: 0;
+  }
+  .account-table .thead .tr {
+    border: none;
   }
 }
 .account-table .tr:not(:last-child) {
@@ -189,33 +233,43 @@
 .downloads-toolbar {
   margin-bottom: var(--gutter-regular);
 }
+.downloads-toolbar--in-head {
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 0;
+}
 .downloads-toolbar__row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--gutter-regular);
-  align-items: flex-end;
+  align-items: center;
+  justify-content: flex-end;
 }
-.downloads-toolbar__search {
-  flex: 1;
-  min-width: 12rem;
-}
-.downloads-toolbar__input,
-.downloads-toolbar__select {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--color-borders-main);
-  border-radius: var(--border-radius-buttons, 0.25rem);
-  font-size: 1rem;
-  background: var(--color-background-main);
-}
+.downloads-toolbar__search,
 .downloads-toolbar__filter,
 .downloads-toolbar__sort {
   min-width: 10rem;
+  max-width: 16rem;
+  flex: 1;
+  min-width: 0;
+}
+/* Same design for search and filter/sort fields; search has no dropdown icon (it's an input) */
+.downloads-toolbar__field {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-borders-main);
+  border-radius: var(--border-radius-forms);
+  font-size: 1rem;
+}
+.downloads-toolbar__search .downloads-toolbar__field {
+  background-image: none;
+  padding-right: 0.75rem;
 }
 .downloads-toolbar__label {
   display: block;
   padding-bottom: 0.25rem;
   font-size: 0.875rem;
+  color: var(--color-text-main);
 }
 .downloads-no-results {
   padding: var(--gutter-regular);
@@ -240,11 +294,12 @@
 
 /* Downloads: default 6 visible, "View all" reveals full list (no pagination) */
 .downloadRow--view-all-hidden {
-  display: none;
+  display: none !important;
 }
 .downloadGroup.show-all .downloadRow--view-all-hidden {
-  display: revert;
+  display: flex !important;
 }
-.downloadGroup.show-all .downloadGroup_viewAll {
-  display: none;
+.downloads-view-all {
+  margin-top: var(--gutter-regular);
+  text-align: center;
 }
