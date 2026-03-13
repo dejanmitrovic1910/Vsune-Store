@@ -15,58 +15,57 @@
         "card_Uhzmde": {
           "type": "card",
           "settings": {
-            "video": "shopify://files/videos/Audi - The Domino Act.mp4",
             "image": "shopify://shop_images/Website_Banner_Layout_Export.jpg",
             "title": "Hundreds of Assets, Infinite Possibilites",
             "content": "<p>Join thousands of designers already accelerating their workflows using our enterprise-grade product visualisation service.</p>",
             "basic_color": "#d9ff00",
             "second_color": "#333333",
             "button_1_text": "Sign Up for Free",
-            "button_1_link": "",
+            "button_1_link": "shopify://pages/subscription",
             "button_2_text": "All Resources",
-            "button_2_link": "",
+            "button_2_link": "shopify://collections/all",
             "mini_image": "shopify://shop_images/Visune_-_Technical_Fabric_Pack_2_MAT053__Slingbag_Promo.jpg",
             "mini_title": "Technical Fabrics 2",
             "mini_content": "15 high-fidelity technical fabrics built with ultra-detailed, seamless fabric weaves",
-            "mini_button_product": "",
+            "mini_button_product": "technical-fabric-pack-2",
             "mini_button_text": "Explore"
           }
         },
         "card_bmVrNn": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Visune-SandStudio_STU159_SamsungPromo.jpg",
-            "title": "Hundreds of Assets, Infinite Possibilites",
-            "content": "<p>Join thousands of designers already accelerating their workflows using our enterprise-grade product visualisation service.</p>",
-            "basic_color": "#e8323f",
+            "image": "shopify://shop_images/Visune_-_European_Wood_MAT036_Shell_Chair_PROMO_Flipped.jpg",
+            "title": "Create the renders your designs deserve",
+            "content": "<p>Our scenes are built by professional 3D artists with years experience visualising  products, furniture and vehicles. We did the work so you don't have to.</p>",
+            "basic_color": "#b44426",
             "second_color": "#ffffff",
-            "button_1_text": "Sign Up for Free",
-            "button_1_link": "",
+            "button_1_text": "Explore our scenes",
+            "button_1_link": "shopify://collections/scenes",
             "button_2_text": "",
             "button_2_link": "",
-            "mini_image": "shopify://shop_images/Visune-SandStudio_STU159__FineSand_Desert_Day.jpg",
-            "mini_title": "Sand Studio",
-            "mini_content": "Sand Studio combines PBR textures and procedural nodes to produce endless variations of sweeping dunes.",
-            "mini_button_product": "airport-tarmac",
+            "mini_image": "shopify://shop_images/Visune-ScoopStudio_Gen2_STU127__FullLighting_HighAngle_8fb28249-23e9-4b3f-aa24-bd233231f950.jpg",
+            "mini_title": "Scoop Studio (Gen2)",
+            "mini_content": "Our go-to studio scene for realistic scoop-based product and furniture photography.",
+            "mini_button_product": "scoop-studio-gen2",
             "mini_button_text": "Explore"
           }
         },
         "card_bcbzbY": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Visune-FlagshipInterior_INT151__DiningArea.jpg",
-            "title": "Hundreds of Assets, Infinite Possibilites",
-            "content": "<p>Join thousands of designers already accelerating their workflows using our enterprise-grade product visualisation service.</p>",
-            "basic_color": "#d6e45b",
-            "second_color": "#333333",
-            "button_1_text": "Sign Up for Free",
-            "button_1_link": "",
-            "button_2_text": "All Resources",
+            "image": "shopify://shop_images/Visune_-_Flagship_Interior_INT151__Fred_Ash_Dining_Chair_Promo_f67da2c1-d8ae-4202-a71a-41430c82faa0.jpg",
+            "title": "Do what you do best: Design",
+            "content": "<p>Our library is there to accelerate your workflow and free up more of your time for design. </p>",
+            "basic_color": "#e4562e",
+            "second_color": "#ffffff",
+            "button_1_text": "Shop Interior Scenes",
+            "button_1_link": "shopify://collections/interior",
+            "button_2_text": "",
             "button_2_link": "",
             "mini_image": "shopify://shop_images/Visune-FlagshipInterior_INT151__Lounge.jpg",
             "mini_title": "Østerbro Townhouse",
             "mini_content": "This scene combines warm, natural lighting with rich wooden tones to create a sophisticated space. ",
-            "mini_button_product": "",
+            "mini_button_product": "osterbro-townhouse",
             "mini_button_text": "Explore"
           }
         }
@@ -79,7 +78,7 @@
       "name": "Animated card banner",
       "settings": {
         "margin_top": 0,
-        "auto_slide_seconds": 4
+        "auto_slide_seconds": 6
       }
     },
     "slideshow_VCBUEi": {
@@ -207,19 +206,101 @@
         "remove_margin": false
       }
     },
+    "1737983601e9d6523b": {
+      "type": "apps",
+      "blocks": {
+        "logolicious_app_block_PRFYeR": {
+          "type": "shopify://apps/logolicious/blocks/app-block/fa8a9c52-9a2b-4452-9900-ea0c41834d57",
+          "settings": {
+            "slot": "2",
+            "logoColorScheme": "grayscale",
+            "customLogoColor": "#333333",
+            "showLogoTitles": "disabled",
+            "maxLogoWidth": 200,
+            "maxLogoHeight": 60,
+            "gap": 45,
+            "sliderHeading": "Join thousands of designers and accelerate your visualisation workflow",
+            "sliderSubHeading": "",
+            "headingMarginBottom": 30,
+            "headingColorScheme": "default",
+            "headingColor": "#333333",
+            "sliderHeadingAlignment": "center",
+            "interval": 0,
+            "speed": 2000,
+            "moveType": "logo",
+            "moveDirection": "ltr",
+            "showArrows": "false",
+            "arrowColor": "#121212",
+            "showDots": "false",
+            "pageDotsMarginTop": 24,
+            "dotColor": "#121212",
+            "blockBackground": "rgba(0,0,0,0)",
+            "blockPaddingTop": 50,
+            "blockPaddingBottom": 0
+          }
+        }
+      },
+      "block_order": [
+        "logolicious_app_block_PRFYeR"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "remove_margin": true
+      }
+    },
+    "1773392232826bf420": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_87f61e1_4nBPtc": {
+          "type": "ai_gen_block_87f61e1",
+          "settings": {
+            "heading": "<p>Join thousands of designers and <br/> accelerate your visualisation workflow</p>",
+            "heading_alignment": "center",
+            "heading_size": 40,
+            "heading_color": "#000000",
+            "heading_spacing": 40,
+            "logo_1": "shopify://shop_images/Google_15cf49cb-7381-407d-a99d-a7b9a431209b.png",
+            "logo_2": "shopify://shop_images/Logitech_b9b8ec09-ed24-4d6f-9ad5-cb86186bdf43.png",
+            "logo_3": "shopify://shop_images/On_d47aad6e-c578-44c0-a224-dfce2639b95d.png",
+            "logo_4": "shopify://shop_images/Sonos_5bbd54c9-8f71-4c22-b967-6129930370c7.png",
+            "logo_5": "shopify://shop_images/P_G_c865cc63-98b1-4cf3-8d9f-da0e3f8e1295.png",
+            "logo_6": "shopify://shop_images/SharkNinja_d3dcb9ae-c6be-40c5-9c7f-e6eedd2d106d.png",
+            "logo_7": "shopify://shop_images/Spectrum_023cdd95-2c90-494b-81ee-c2e461da78b6.png",
+            "logo_8": "shopify://shop_images/Huawei_68140e41-2885-4289-aec2-0fb4a0a20afc.png",
+            "logo_max_height": 60,
+            "logo_spacing": 60,
+            "logo_hue": 0,
+            "logo_brightness": 0,
+            "logo_opacity": 0.2,
+            "scroll_speed": 30,
+            "max_width": 1300,
+            "block_spacing_top": 60,
+            "block_spacing_bottom": 10,
+            "background_color": "#ffffff",
+            "desktop_width_percent": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_87f61e1_4nBPtc"
+      ],
+      "settings": {}
+    },
     "1664890690ce59ddd2": {
       "type": "promotion-cards",
       "blocks": {
         "1664890690c0b1684f-0": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/Visune_-_Sofa_Fabrics_MAT026_-_Modern_Lakehouse_PROMO-Web_JPEG-2.jpg",
+            "image": "shopify://shop_images/Visune_-_Wall_Mounted_Shelving_Diorama_INT125__Smart_Air_Purifier_4_Compact_by_Xiaomi_Promo_b2a4445a-7567-435a-808e-7cf6c41b11b1.jpg",
             "caption": "",
             "title": "Interiors",
             "subtitle": "View your products in situ with our custom-made interior scenes. We did the hard work so you don’t have to.",
             "button_label": "Shop interiors",
             "button_link": "shopify://collections/interior",
-            "color_background_main": "#ede8e5",
+            "color_background_main": "#f2f2f2",
             "color_text_main": "#36302b",
             "color_borders_main": "#ffffff",
             "color_hide_borders": true,
@@ -249,8 +330,8 @@
             "caption": "",
             "title": "Decorations",
             "subtitle": "Complete your scenes with furnishings, products and decorative items, all ready to drag and drop into your scenes.",
-            "button_label": "Shop decorations",
-            "button_link": "shopify://collections/decorations",
+            "button_label": "Shop Models",
+            "button_link": "shopify://collections/models",
             "color_background_main": "#ede8e5",
             "color_text_main": "#000000",
             "color_borders_main": "#ffffff",
@@ -425,15 +506,15 @@
       ],
       "name": "Featured Resources",
       "settings": {
-        "heading": "Featured collection",
-        "subheading": "Share your <strong>best</strong> offers",
+        "heading": "Go-to Resources",
+        "subheading": "Our top picks for industrial, furniture and automotive design",
         "section_heading_size": "text-size--regular",
         "section_heading_layout": "section-heading--left section-heading--one-row",
         "show_view_all": true,
         "layout": "grid-2 grid-lap-1 grid-tiny-1",
-        "products_number": 13,
-        "products_per_page": 8,
-        "collection": "decorations",
+        "products_number": 16,
+        "products_per_page": 4,
+        "collection": "shop-by-industry-homepage-collection",
         "show_compare_at_price": false,
         "gutter_decrease": false,
         "seo_h_tag": "h2"
@@ -445,9 +526,9 @@
         "card_fgkDmA": {
           "type": "card",
           "settings": {
-            "reviewer_name": "John Doe",
-            "role": "Creative Director, Place",
-            "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>",
+            "reviewer_name": "James Melia",
+            "role": "Creative Director, Blond",
+            "content": "<p><em>\"Visune's assets allow the team to contextualise their designs with ease and efficiency. We would highly recommend to freelance industrial designers, studios and art directors working in Keyshot.\"</em></p>",
             "background_color": "#000000",
             "text_color": "#ffffff"
           }
@@ -455,9 +536,9 @@
         "card_L4ctVR": {
           "type": "card",
           "settings": {
-            "reviewer_name": "John Doe",
-            "role": "Creative Director, Place",
-            "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>",
+            "reviewer_name": "Mark Reilly",
+            "role": "Co-founder, Beta Design Office",
+            "content": "<p><em>\"Visune library of resources has been extremely valuable to our process at beta. It saves time and cost which allows us to work more efficiently and to a higher standard.\"</em></p>",
             "background_color": "#000000",
             "text_color": "#ffffff"
           }
@@ -469,7 +550,7 @@
             "role": "",
             "content": "",
             "background_color": "#000000",
-            "background_image": "shopify://shop_images/Visune_-_Breakout_Lobby_INT153__La_Isla_Office_Sofa_by_Sancal_Promo.jpg",
+            "background_image": "shopify://shop_images/Visune_-_Design_Studio_Desktop_iMac_Mockup_-_Scoop_Studio_Cropped.jpg",
             "text_color": "#ffffff"
           }
         }
@@ -484,7 +565,7 @@
         "title": "Supporting 10,000+ designers",
         "section_heading_size": "text-size--large",
         "seo_h_tag": "h2",
-        "card_border_radius": 16,
+        "card_border_radius": 20,
         "gutter_decrease": false
       }
     },
@@ -719,48 +800,6 @@
         "padding_bottom": 50
       }
     },
-    "1737983601e9d6523b": {
-      "type": "apps",
-      "blocks": {
-        "logolicious_app_block_PRFYeR": {
-          "type": "shopify://apps/logolicious/blocks/app-block/fa8a9c52-9a2b-4452-9900-ea0c41834d57",
-          "settings": {
-            "slot": "1",
-            "logoColorScheme": "normal",
-            "customLogoColor": "#333333",
-            "showLogoTitles": "disabled",
-            "maxLogoWidth": 240,
-            "maxLogoHeight": 60,
-            "gap": 60,
-            "sliderHeading": "",
-            "sliderSubHeading": "",
-            "headingMarginBottom": 0,
-            "headingColorScheme": "default",
-            "headingColor": "#333333",
-            "sliderHeadingAlignment": "center",
-            "interval": 0,
-            "speed": 2000,
-            "moveType": "logo",
-            "moveDirection": "ltr",
-            "showArrows": "false",
-            "arrowColor": "#121212",
-            "showDots": "false",
-            "pageDotsMarginTop": 24,
-            "dotColor": "#121212",
-            "blockBackground": "#52ce9f",
-            "blockPaddingTop": 20,
-            "blockPaddingBottom": 20
-          }
-        }
-      },
-      "block_order": [
-        "logolicious_app_block_PRFYeR"
-      ],
-      "settings": {
-        "full_width": true,
-        "remove_margin": true
-      }
-    },
     "a1a95b68-2af9-4b83-8a87-accdbb86ff12": {
       "type": "shop-the-look",
       "blocks": {
@@ -964,6 +1003,8 @@
   "order": [
     "animated_card_banner_nFGJC8",
     "slideshow_VCBUEi",
+    "1737983601e9d6523b",
+    "1773392232826bf420",
     "1664890690ce59ddd2",
     "1664349396209e8e9d",
     "1694010504a2bdcda8",
@@ -976,7 +1017,6 @@
     "countdown_iECM8n",
     "dfedcc72-e3eb-4aa4-8126-9ed33da9aa1e",
     "rich_text_9Rfa4c",
-    "1737983601e9d6523b",
     "a1a95b68-2af9-4b83-8a87-accdbb86ff12",
     "166266065378da2b75",
     "testimonials_kqYgVV",
