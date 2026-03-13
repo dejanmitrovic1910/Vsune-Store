@@ -1208,6 +1208,10 @@ p {
   margin-top: var(--container-vertical-space);
 }
 
+.container--vertical-space-mini {
+  margin-top: clamp(1.8rem, var(--container-vertical-space), 3.375rem);
+}
+
 .container--vertical-space-small {
   margin-top: clamp(2.5rem, var(--container-vertical-space), 4.375rem);
 }

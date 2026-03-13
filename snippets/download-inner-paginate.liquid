@@ -1,4 +1,6 @@
-{%- for thisInnerDownload in shop.metaobjects.team[thisCustomersTeamReference].download_variants.value -%}
+{%- assign team_obj_inner = shop.metaobjects.team[thisCustomersTeamReference] -%}
+{%- paginate team_obj_inner.download_variants.value by 250 -%}
+{%- for thisInnerDownload in team_obj_inner.download_variants.value -%}
   {%- assign thisInnerProduct = nil -%}
   {%- assign thisInnerProduct = thisInnerDownload.product -%}
   {%- if thisInnerProduct.id == thisProduct.id -%}
@@ -18,4 +20,5 @@
     {%- endunless -%}
   {%- endif -%}
 {%- endfor -%}
+{%- endpaginate -%}
 {{variantsAlreadyAccountedFor | strip }}:::::{{purchasedVariantsWithDownloads | strip }}:::::{{duplicateHandle | strip}}
