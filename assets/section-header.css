@@ -24,14 +24,16 @@ body.mega-menu-open .sticky-header.show {
 body.site-header--search-open::before,
 body.mega-menu-open::before {
   content: '';
-  position: absolute;
+  position: fixed;
   inset: 0;
+  width: 100%;
   height: 100%;
   background-color: hsla(0, 0%, 100%, .7);
   -webkit-backdrop-filter: blur(100px);
   backdrop-filter: blur(100px);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   z-index: 99;
+  pointer-events: none;
 }
 body.site-header--search-open.dark-mode::before,
 body.mega-menu-open.dark-mode::before {
@@ -46,14 +48,16 @@ body.mega-menu-open .sticky-header.dark-mode {
 body.site-header--search-open::after,
 body.mega-menu-open::after {
   content: '';
-  position: absolute;
+  position: fixed;
   inset: 0;
+  width: 100%;
   height: 100%;
   background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.04) 30%, rgba(0, 0, 0, 0.1) 100%);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(30px);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   z-index: 99;
+  pointer-events: none;
 }
 
 body.site-header--search-open .site-header,

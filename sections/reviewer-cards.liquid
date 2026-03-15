@@ -46,7 +46,7 @@
   #shopify-section-{{ section.id }} .reviewer-cards__card-content {
     position: relative;
     z-index: 1;
-    padding: 40px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -56,12 +56,13 @@
     background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
   }
   #shopify-section-{{ section.id }} .reviewer-cards__name {
-    font-weight: 700;
+    font-weight: 500;
     margin-bottom: 0.25rem;
   }
   #shopify-section-{{ section.id }} .reviewer-cards__role {
     opacity: 0.9;
     margin-bottom: 24px;
+    font-weight: 500;
   }
   #shopify-section-{{ section.id }} .reviewer-cards__content {
     line-height: 1.5;
@@ -70,15 +71,31 @@
   #shopify-section-{{ section.id }} .reviewer-cards__content p {
     margin: 0 0 0.5em;
   }
+  #shopify-section-{{ section.id }} .reviewer-cards__content em {
+    font-style: normal;
+  }
   #shopify-section-{{ section.id }} .reviewer-cards__content p:last-child {
     margin-bottom: 0;
+  }
+  #shopify-section-{{ section.id }} .section-heading__title {
+    font-size: {{ section.settings.heading_font_size_mobile }}px;
+  }
+  @media screen and (min-width: 550px) {
+    #shopify-section-{{ section.id }} .section-heading__title {
+      font-size: {{ section.settings.heading_font_size_tablet }}px;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .section-heading__title {
+      font-size: {{ section.settings.heading_font_size_desktop }}px;
+    }
   }
 {%- endstyle -%}
 
 <div class="container--large container--vertical-space{% if section.settings.gutter_decrease %}-small{% endif %} remove-empty-space">
   {%- if section.settings.title != blank -%}
     <div class="section-heading section-heading--center section-heading--two-rows gutter-bottom--large">
-      <{{ section.settings.seo_h_tag }} class="section-heading__title text-font--secondary {{ section.settings.section_heading_size }} " style="padding-bottom: 0.25em;">
+      <{{ section.settings.seo_h_tag }} class="section-heading__title text-font--secondary" style="padding-bottom: 0.25em;">
         {{ section.settings.title | escape }}
       </{{ section.settings.seo_h_tag }}>
     </div>
@@ -122,7 +139,7 @@
               <div class="reviewer-cards__role text-size--larger">{{ block.settings.role | escape }}</div>
             {%- endunless -%}
             {%- unless block.settings.content == blank -%}
-              <div class="reviewer-cards__content reviewer-cards__content rte">{{ block.settings.content }}</div>
+              <div class="reviewer-cards__content rte">{{ block.settings.content }}</div>
             {%- endunless -%}
           </div>
         </div>
@@ -147,14 +164,34 @@
       "default": "Supporting 10,000+ designers"
     },
     {
-      "type": "select",
-      "id": "section_heading_size",
-      "label": "Heading size",
-      "options": [
-        { "value": "text-size--regular", "label": "Regular" },
-        { "value": "text-size--large", "label": "Large" }
-      ],
-      "default": "text-size--regular"
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Heading font size (desktop)",
+      "min": 14,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_tablet",
+      "label": "Heading font size (tablet)",
+      "min": 14,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading font size (mobile)",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
     },
     {
       "type": "select",

@@ -368,7 +368,7 @@
                   muted
                   loop
                   playsinline
-                  {% if main_poster != blank %}poster="{{ main_poster | image_url: width: 1310 }}"{% endif %}
+                  {% if main_poster != blank %}poster="{{ main_poster | image_url: width: 800 }}"{% endif %}
                   aria-label="{{ block.settings.title | escape }}"
                   width="1310"
                   height="854"
@@ -380,6 +380,14 @@
               {%- elsif block.settings.image != blank -%}
                 <img
                   src="{{ block.settings.image | image_url: width: 1310 }}"
+                  srcset="
+                    {{ block.settings.image | image_url: width: 360 }} 360w,
+                    {{ block.settings.image | image_url: width: 600 }} 600w,
+                    {{ block.settings.image | image_url: width: 800 }} 800w,
+                    {{ block.settings.image | image_url: width: 1000 }} 1000w,
+                    {{ block.settings.image | image_url: width: 1310 }} 1310w
+                  "
+                  sizes="(max-width: 749px) 100vw, 1310px"
                   alt="{{ block.settings.title | escape }}"
                   loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
                   width="1310"
@@ -434,7 +442,7 @@
                         muted
                         loop
                         playsinline
-                        {% if mini_poster != blank %}poster="{{ mini_poster | image_url: width: 144 }}"{% endif %}
+                        {% if mini_poster != blank %}poster="{{ mini_poster | image_url: width: 250 }}"{% endif %}
                         aria-hidden="true"
                         width="72"
                       >
@@ -446,7 +454,7 @@
                   {%- elsif block.settings.mini_image != blank -%}
                     <div class="animated-card-banner__mini-media">
                       <img
-                        src="{{ block.settings.mini_image | image_url: width: 144 }}"
+                        src="{{ block.settings.mini_image | image_url: width: 250 }}"
                         alt=""
                         width="72"
                       >
