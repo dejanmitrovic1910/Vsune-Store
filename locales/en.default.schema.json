@@ -2919,7 +2919,8 @@
             "label": "Heading size",
             "option_1": "Regular",
             "option_2": "Large",
-            "option_3": "Small"
+            "option_3": "Small",
+            "option_4": "Larger"
           },
           "alignment": {
             "label": "Text alignment",

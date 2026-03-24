@@ -1,52 +1,58 @@
 {{ 'component-toggle.css' | asset_url | stylesheet_tag }}
 
-<div class="container--large container--vertical-space{% if section.settings.gutter_decrease %}-small{% endif %}">
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    --content-toggles-bg: {{ section.settings.color_background }};
+    --content-toggles-text: {{ section.settings.color_text }};
+    --content-toggles-divider: {{ section.settings.color_text | color_modify: 'alpha', 0.25 }};
+  }
+{%- endstyle -%}
 
-  {%- render 'section-heading', heading: section.settings.heading, subheading: section.settings.subheading, heading_size: section.settings.section_heading_size, section_layout: section.settings.section_heading_layout, button: section.settings.cta_label, button_label: section.settings.cta_label, link: section.settings.cta_url, seo_h_tag: section.settings.seo_h_tag -%}
+<div class="content-toggles__panel-wrap">
+  <div id="element-{{ section.id }}" class="content-toggles__panel"{% if section.blocks.size > 0 %} itemscope itemtype="https://schema.org/FAQPage"{% endif %}>
 
-  <div class="{%- if section.settings.form_enable -%} faq-layout grid--no-stretch {%- endif -%}">
+    {%- render 'section-heading', heading: section.settings.heading, subheading: section.settings.subheading, heading_size: section.settings.section_heading_size, section_layout: section.settings.section_heading_layout, button: section.settings.cta_label, button_label: section.settings.cta_label, link: section.settings.cta_url, seo_h_tag: section.settings.seo_h_tag -%}
 
-    <div class="faq-items">
-      <div>
-        {%- if section.blocks.size > 0 -%}
-          <toggle-group>
-            {%- for block in section.blocks -%}
-              <toggle-tab class="toggle toggle--faq {% if forloop.index == 1 and section.settings.open_first %}opened{% endif %}" 
-                data-togglepack-alternate
-                {{ block.shopify_attributes }}
-              >
+    <div class="{%- if section.settings.form_enable -%} faq-layout grid--no-stretch {%- endif -%}">
 
-                <p>{{ products.metafields.my_fields.category }}</p>
-                <div class="toggle__title" data-js-title tabindex="0" aria-expanded="false" role="button" aria-controls="toggle-{{ block.id }}">
-                  
-                  <div class="toggle__heading">
+      <div class="faq-items">
+        <div>
+          {%- if section.blocks.size > 0 -%}
+            <toggle-group>
+              {%- for block in section.blocks -%}
+                <toggle-tab class="toggle toggle--faq {% if forloop.index == 1 and section.settings.open_first %}opened{% endif %}" 
+                  data-togglepack-none
+                  {{ block.shopify_attributes }}
+                  {% if section.blocks.size > 0 %}itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"{% endif %}
+                >
 
-                    <span class="text-weight--bold">{{ block.settings.title | escape }}</span>
-                
-                    {%- if block.settings.subtitle != empty or block.settings.icon != 'no-icon' -%}
-                      <div class="toggle__subtitle">
-                        {%- liquid
-                          if block.settings.icon != 'no-icon'
-                            render 'icon-pack', icon: block.settings.icon
-                          endif 
-                        -%}
-                        {%- unless block.settings.subtitle == blank -%}
-                          <span class="text-size--small">{{ block.settings.subtitle | escape }}</span>
-                        {%- endunless -%}
-                      </div>
+                  <div class="toggle__title" data-js-title tabindex="0" aria-expanded="false" role="button" aria-controls="toggle-{{ block.id }}">
+                    <div class="toggle__heading">
+                      <span itemprop="name" class="text-size--larger">{{ block.settings.title | escape }}</span>
+                      {%- if block.settings.subtitle != empty or block.settings.icon != 'no-icon' -%}
+                        <div class="toggle__subtitle">
+                          {%- liquid
+                            if block.settings.icon != 'no-icon'
+                              render 'icon-pack', icon: block.settings.icon
+                            endif 
+                          -%}
+                          {%- unless block.settings.subtitle == blank -%}
+                            <span class="text-size--small">{{ block.settings.subtitle | escape }}</span>
+                          {%- endunless -%}
+                        </div>
+                      {%- endif -%}
+                    </div>
+
+                    {%- if block.settings.button_label != blank -%}
+                      <a href="{{ block.settings.button_link }}" class="pill pill--large pill--outline">{{ block.settings.button_label | escape }}</a>
                     {%- endif -%}
 
+                    <span class="toggle__icon toggle__icon-chevron-wrap">{%- render 'theme-symbols', icon: 'chevron-down-circle' -%}</span>
                   </div>
 
-                  {%- if block.settings.button_label != blank -%}
-                    <a href="{{ block.settings.button_link }}" class="pill pill--large pill--outline">{{ block.settings.button_label | escape }}</a>
-                  {%- endif -%}
-
-                </div>
-
-                <div id="toggle-{{ block.id }}" data-js-content class="toggle__content rte remove-empty-space" role="region">
-                  
-                  {{ block.settings.body }}
+                  <div id="toggle-{{ block.id }}" data-js-content class="toggle__content rte remove-empty-space" role="region" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                    <span itemprop="text" class="visually-hidden">{{ block.settings.body | strip_html }}</span>
+                    {{ block.settings.body }}
 
                   {%- liquid
                     unless block.settings.image == blank
@@ -141,10 +147,11 @@
 
     {%- endif -%}
 
+    </div>
+  
+    {%- render 'section-footer', button: section.settings.cta_label, button_label: section.settings.cta_label, link: section.settings.cta_url -%}
+
   </div>
-  
-  {%- render 'section-footer', button: section.settings.cta_label, button_label: section.settings.cta_label, link: section.settings.cta_url -%}
-  
 </div>
 
 <script src="{{ 'component-toggle.js' | asset_url }}" defer></script>
@@ -182,6 +189,10 @@
           {
             "value": "text-size--large",
             "label": "t:sections.bundle-extra-words.sections.headings.size.option_2"
+          },
+          {
+            "value": "h2-default",
+            "label": "t:sections.bundle-extra-words.sections.headings.size.option_4"
           }
         ],
         "default": "text-size--regular"
@@ -208,6 +219,22 @@
           }
         ],
         "default": "section-heading--left section-heading--one-row"
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Section background",
+        "default": "transparent"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Section text",
+        "default": "#000"
       },
       {
         "type": "text",
@@ -262,16 +289,6 @@
 				"label": "t:sections.faq.settings.open_first.label",
         "default": false
 			},
-      {
-        "type": "header",
-        "content": "t:sections.bundle-extra-words.sections.headings.gutter.label"
-      },
-      {
-        "type": "checkbox",
-        "id": "gutter_decrease",
-        "label": "t:sections.bundle-extra-words.sections.headings.gutter.content",
-        "default": false
-      },
       {
         "type": "header",
         "content": "t:sections.refactor_words.seo.name"

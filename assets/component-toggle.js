@@ -8,7 +8,11 @@ if ( typeof ToggleTab !== 'function' ) {
 
 			this.titleEl = this.querySelector('[data-js-title]');
 			this.contentEl = this.querySelector('[data-js-content]');
-			this.titleEl.innerHTML = `${this.titleEl.innerHTML}${this.hasAttribute('data-togglepack-alternate') ? KROWN.settings.symbols.toggle_pack_alternate : KROWN.settings.symbols.toggle_pack}`;
+			var pack = '';
+			if ( ! this.hasAttribute('data-togglepack-none') ) {
+				pack = this.hasAttribute('data-togglepack-chevron') ? (KROWN.settings.symbols.toggle_pack_chevron || KROWN.settings.symbols.toggle_pack_alternate) : (this.hasAttribute('data-togglepack-alternate') ? KROWN.settings.symbols.toggle_pack_alternate : KROWN.settings.symbols.toggle_pack);
+				this.titleEl.innerHTML = `${this.titleEl.innerHTML}${pack}`;
+			}
 
 			this.titleEl.addEventListener('click',this.onClickHandler.bind(this));
 			this.titleEl.addEventListener('keydown', e=>{

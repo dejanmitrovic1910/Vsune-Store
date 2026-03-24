@@ -62,10 +62,12 @@
         "template--18077632758078__16b2dba1-91cf-41a2-aace-f1795a74fd4b-1677675595b001aa13-2"
       ],
       "settings": {
-        "heading": "",
+        "heading": "Questions? Answers.",
         "subheading": "",
         "section_heading_size": "text-size--regular",
-        "section_heading_layout": "section-heading--left section-heading--one-row",
+        "section_heading_layout": "section-heading--center section-heading--two-rows",
+        "color_background": "#000000",
+        "color_text": "#ffffff",
         "cta_label": "",
         "cta_url": "",
         "form_enable": true,

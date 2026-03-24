@@ -113,6 +113,65 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "content_toggles_AxQbfm": {
+      "type": "content-toggles",
+      "blocks": {
+        "text_r3b4KD": {
+          "type": "text",
+          "settings": {
+            "title": "What are Units?",
+            "subtitle": "",
+            "icon": "no-icon",
+            "button_label": "",
+            "button_link": "",
+            "body": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </p>"
+          }
+        },
+        "text_TNqPYj": {
+          "type": "text",
+          "settings": {
+            "title": "Delivery details",
+            "subtitle": "Question subtitle",
+            "icon": "no-icon",
+            "button_label": "",
+            "button_link": "",
+            "body": "<p>Let your customers know if you offer free delivery for certain types of orders</p><p>Link to your <a href=\"#\">offers page</a>.</p>"
+          }
+        },
+        "text_gWyh43": {
+          "type": "text",
+          "settings": {
+            "title": "Returns details",
+            "subtitle": "Question subtitle",
+            "icon": "no-icon",
+            "button_label": "",
+            "button_link": "",
+            "body": "<p>Show customers how much time they have for testing your products</p><p>Link to your <a href=\"#\">returns policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_r3b4KD",
+        "text_TNqPYj",
+        "text_gWyh43"
+      ],
+      "name": "t:sections.local-extra-words.sections.content-toggles.name",
+      "settings": {
+        "heading": "Questions? Answers.",
+        "subheading": "",
+        "section_heading_size": "h2-default",
+        "section_heading_layout": "section-heading--center section-heading--two-rows",
+        "color_background": "#000000",
+        "color_text": "#ffffff",
+        "cta_label": "",
+        "cta_url": "",
+        "form_enable": false,
+        "form_title": "Contact form",
+        "style": "outline",
+        "open_first": false,
+        "seo_h_tag": "h2"
+      }
     }
   },
   "order": [
@@ -120,6 +179,7 @@
     "5c261152-9ddc-42ae-8cce-bd28f67bcffe",
     "169104818118c0be4d",
     "absolute_subscribe_tiers_WJjtze",
-    "rich_text_pKKWV4"
+    "rich_text_pKKWV4",
+    "content_toggles_AxQbfm"
   ]
 }

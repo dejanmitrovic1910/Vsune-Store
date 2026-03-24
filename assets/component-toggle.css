@@ -5,6 +5,124 @@ toggle-tab {
 toggle-tab + toggle-tab {
   border-top: 1px solid var(--color-borders-main);
 }
+
+.content-toggles__panel-wrap {
+  background-color: var(--content-toggles-bg);
+  color: var(--content-toggles-text);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.content-toggles__panel {
+  padding: 2.5rem 0;
+  border-radius: 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.content-toggles__panel .section-heading__title,
+.content-toggles__panel .section-heading__subheading,
+.content-toggles__panel .toggle__heading,
+.content-toggles__panel .toggle__content {
+  color: inherit;
+}
+
+.content-toggles__panel .section-heading__subheading.text-color--opacity {
+  opacity: 0.85;
+}
+
+/* Full-width FAQ area and dividers */
+.content-toggles__panel .faq-items {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  box-sizing: border-box;
+  border-top: 1px solid var(--content-toggles-divider, rgba(255, 255, 255, 0.25));
+}
+@media screen and (min-width: 768px) {
+  .content-toggles__panel .faq-items {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+.content-toggles__panel .faq-items toggle-tab {
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  width: calc(100% + 3rem);
+  max-width: none;
+  box-sizing: border-box;
+}
+@media screen and (min-width: 768px) {
+  .content-toggles__panel .faq-items toggle-tab {
+    margin-left: -2.5rem;
+    margin-right: -2.5rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+    width: calc(100% + 5rem);
+  }
+}
+
+.content-toggles__panel toggle-tab + toggle-tab {
+  border-top-color: var(--content-toggles-divider, rgba(255, 255, 255, 0.25));
+}
+
+.content-toggles__panel toggle-tab:last-child {
+  border-bottom: 1px solid var(--content-toggles-divider, rgba(255, 255, 255, 0.25));
+}
+
+.content-toggles__panel .toggle__icon-chevron-wrap {
+  grid-area: toggle-icon;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  margin-left: auto;
+  color: inherit;
+}
+
+.content-toggles__panel .toggle__icon-chevron-wrap .toggle__icon-chevron {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease;
+  color: inherit;
+}
+
+.content-toggles__panel .toggle--faq.opened .toggle__icon-chevron-wrap .toggle__icon-chevron {
+  transform: rotate(180deg);
+}
+
+.content-toggles__panel .toggle__icon-chevron-wrap svg {
+  color: inherit;
+}
+
+.content-toggles__panel .toggle__icon-chevron-wrap circle,
+.content-toggles__panel .toggle__icon-chevron-wrap path {
+  stroke: currentColor;
+}
+
+.content-toggles__panel .toggle--faq .toggle__title {
+  grid-template-columns: 1fr max-content 2rem;
+  grid-template-areas: "heading button toggle-icon";
+}
+.content-toggles__panel .toggle--faq .toggle__title .toggle__heading {
+  grid-area: heading;
+}
+.content-toggles__panel .toggle--faq .toggle__title .pill {
+  grid-area: button;
+}
+.content-toggles__panel .toggle--faq .toggle__title .toggle__icon-chevron-wrap {
+  grid-area: toggle-icon;
+}
+@media screen and (max-width: 767px) {
+  .content-toggles__panel .toggle--faq .toggle__title {
+    grid-template-columns: 1fr 2rem;
+    grid-template-areas: "heading toggle-icon" "button .";
+  }
+}
 toggle-tab .toggle__icon--minus {
   display: none;
 }
@@ -33,15 +151,15 @@ toggle-tab.opened .toggle__title + .toggle__content {
   align-items: center;
   justify-content: space-between;
 }
-toggle-group .toggle:first-child .toggle__title {
+/* toggle-group .toggle:first-child .toggle__title {
   padding-top: 0;
-}
+} */
 .toggle__title .toggle__icon {
   flex-shrink: 0;
 }
 .toggle__title .toggle__icon svg * {
   transition: all 100ms linear;
-  fill: var(--color-text-main);
+  fill: transparent;
 }
 .toggle__title + .toggle__content {
   padding-bottom: 1.1875rem;
@@ -56,9 +174,10 @@ toggle-group .toggle:first-child .toggle__title {
   transition: all 100ms linear;
 }
 .toggle--faq .toggle__content {
-  padding-inline-start: 2.0625rem;
+  padding-inline-end: 4.0625rem;
   padding-bottom: var(--gutter-regular);
   border-top: solid 1px var(--color-borders-main);
+  line-height: 1.2;
 }
 .toggle--faq .toggle__content figure {
   max-width: 100%;
@@ -104,6 +223,7 @@ toggle-group .toggle:first-child .toggle__title {
 .toggle--faq .toggle__heading span {
   display: inline-block;
   width: 100%;
+  font-weight: 500;
 }
 .toggle--faq .toggle__icon-alternate {
   grid-area: toggle-icon;

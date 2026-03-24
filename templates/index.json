@@ -563,7 +563,9 @@
       "name": "Reviewer cards",
       "settings": {
         "title": "Supporting 10,000+ designers",
-        "section_heading_size": "text-size--large",
+        "heading_font_size_desktop": 28,
+        "heading_font_size_tablet": 24,
+        "heading_font_size_mobile": 20,
         "seo_h_tag": "h2",
         "card_border_radius": 20,
         "gutter_decrease": false
